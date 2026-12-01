@@ -1,8 +1,8 @@
 {
  "pack": "shizuoka",
  "name": "静岡県 公立高校入試 大問1（放送）",
- "version": "p-40019eeec216",
- "built": "2026-11-28 20:43",
+ "version": "p-cbf85fb6eddc",
+ "built": "2026-12-02 02:13",
  "note": "台本・設問・図・音声はすべてオリジナル（過去問の文・音声は使わない）。放送の順と秒数は令和8年度の実測（型の仕様 §4-2）。",
  "sources": [
   {
@@ -1369,51 +1369,51 @@
    "audio": {
     "main": {
      "file": "audio/sz1-008.m4a",
-     "sec": 32.902,
-     "bytes": 167759,
-     "sha256": "91c35dd3d7d1039a723b64d624ad5f90b32f46bc4ce637db312b591f68966405",
+     "sec": 32.878,
+     "bytes": 167274,
+     "sha256": "a2b9f0988f4aec32b4f0e6cf1d97d88848b89210feec75d1d4c959ffef47dec5",
      "segments": [
       {
        "who": "B",
        "kind": "dialog",
        "text": "Yuki, my parents are coming to Japan next month.",
        "start": 0.2,
-       "sec": 3.899
+       "sec": 3.898
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "That's great! When will they arrive?",
-       "start": 4.749,
-       "sec": 3.666
+       "start": 4.748,
+       "sec": 3.668
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "On May third. We'll stay in Tokyo for a week, and then go to Hamamatsu.",
-       "start": 9.065,
-       "sec": 6.233
+       "start": 9.067,
+       "sec": 6.215
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "So you'll go to Hamamatsu on May tenth?",
-       "start": 15.948,
-       "sec": 3.142
+       "start": 15.931,
+       "sec": 3.141
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "We planned that, but my father has to work that day. So we'll go the next day.",
-       "start": 19.74,
-       "sec": 6.184
+       "start": 19.722,
+       "sec": 6.187
       },
       {
        "who": "N",
        "kind": "question",
        "text": "When will Emma's family go to Hamamatsu?",
-       "start": 29.724,
-       "sec": 2.978
+       "start": 29.709,
+       "sec": 2.968
       }
      ]
     }

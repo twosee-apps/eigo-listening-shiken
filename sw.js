@@ -4,10 +4,10 @@
 // - 保存した音声に Range 要求が来たら、保存した全体から切り出して 206 で返す（iPhone の Safari 対策）。
 //   ふだんの再生はアプリが保存から Blob を作って流す（app.js の audioUrl）。206 はその手前の受け皿。
 // - packs/index.json だけはネットを先に見る（新しい版に気づくため）。つながらなければ保存から。
-const SHELL = "eigo-shell-93440ca430";
+const SHELL = "eigo-shell-5963077ec9";
 const SHELL_FILES = ["./", "index.html", "app.css", "app.js", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 // 画面のファイルごとの中身の sha256（tools\bump_shell.py と公開の写しの道具が書く）。"./" は index.html と同じ中身
-const SHELL_SHA = {"index.html":"f851bd360835a9ebeee48bb256d8654bbc0e814f0688555069a8a530e5cc00d7","app.css":"3807ab03a55370c97c2de002c75ac62a02caa2bfed1701e9367469b569c3d675","app.js":"e036fce3a714995e52dccc891ce72a4a5d737fde942ecce7bf2078924ac3fd7e","manifest.webmanifest":"57bab0ad8a2e0b5b967bb0c4f162d228b585d49a111769e866ea6141a9ed04cc","icon-192.png":"ddadcf2cb2ac0ef24426f83b53596767ca2dd5018bb8ddc246f7aee1e64e55ed","icon-512.png":"4e985a3261b71ac617bec925e31f28858a4d7922e8476e8eba6aae95fd55dbba"};
+const SHELL_SHA = {"index.html":"f851bd360835a9ebeee48bb256d8654bbc0e814f0688555069a8a530e5cc00d7","app.css":"2492a4085faedc7e5251706f431cd304264e889a26a9e9fcf142723247abc638","app.js":"94a2c6ca645bf43a73915bcdbaa812529240a9b13059bf34df549163adf6d9d5","manifest.webmanifest":"57bab0ad8a2e0b5b967bb0c4f162d228b585d49a111769e866ea6141a9ed04cc","icon-192.png":"ddadcf2cb2ac0ef24426f83b53596767ca2dd5018bb8ddc246f7aee1e64e55ed","icon-512.png":"4e985a3261b71ac617bec925e31f28858a4d7922e8476e8eba6aae95fd55dbba"};
 const hex = async r => Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", await r.arrayBuffer())), x => x.toString(16).padStart(2, "0")).join("");
 
 self.addEventListener("install", e => {

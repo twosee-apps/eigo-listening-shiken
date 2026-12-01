@@ -1,7 +1,7 @@
 // 英語リスニング 第1弾の本体（全体設計 v3 §2・§5・§6・型の仕様 §4-2・§5）。
 // 素の JS（ビルドなし）。audio 要素1つを使い回し、検証済みの音声を Blob で流す。
 "use strict";
-const APP_VER = "93440ca430";
+const APP_VER = "5963077ec9";
 const KEY = "eigo-listening-v1";
 const DB_NAME = "eigo-listening-db";
 const DB_VER = 1;
@@ -90,8 +90,8 @@ const TXT = {
   verChanged: "問題が新しくなったため、この音声を流せません。ホームに戻って始め直してください。",
   audioGone: "この音声を読み込めませんでした。ネットにつないで、ホームの「保存し直す」を押してください。",
   stall: "音声が途中で止まりました。▶ を押すと、最初から流し直します。",
-  draftQ: id => `問題（${id}）の自己採点が途中です。`,
-  draftExam: no => `本番 NO.${no} の自己採点が途中です。`,
+  draftQ: id => `「${titleOf(id) || id}」は、自分で採点が途中です。`,
+  draftExam: no => `本番の形 No.${no} は、自分で採点が途中です。`,
   draftNote: "「記録して閉じる」を押すと、まだ採点していない質問は0点として記録します。",
   draftGo: "続ける",
   draftClose: "記録して閉じる",
@@ -1597,7 +1597,7 @@ function render() {
   tabs.classList.toggle("hide", noTabs);
   app.classList.toggle("noTab", noTabs);
   for (const b of tabs.querySelectorAll("button")) b.classList.toggle("on", b.dataset.tab === TAB);
-  if (!PACK) { app.innerHTML = vRoBanner() + `<div class="stack"><div class="lab">LOADING</div><h1>読み込み中</h1><p class="sub" id="loadErr"></p></div>`; mountPlayer(""); return; }
+  if (!PACK) { app.innerHTML = vRoBanner() + `<div class="stack"><h1>読み込み中</h1><p class="sub" id="loadErr"></p></div>`; mountPlayer(""); return; }
   const html = { home: vHome, practice: vPractice, flow: vFlow, settings: vSettings, q: vQ, end: vEnd, examIntro: vExamIntro, exam: vExam, examEnd: vExamEnd, flowPlay: vFlowPlay, shadow: vShadow }[V.name]();
   app.innerHTML = vRoBanner() + html;
   mountPlayer(inQ ? vPlayer() : "");
@@ -1631,23 +1631,24 @@ function vHome() {
   const w = weekStats();
   const boxN = Object.keys(S.rec).filter(id => ITEMS[id] && inBox(id)).length;
   const dueN = Object.keys(S.rec).filter(id => ITEMS[id] && isDue(id)).length;
+  const nextDue = Object.keys(S.rec).filter(id => ITEMS[id] && inBox(id)).map(id => S.rec[id].box.due).sort()[0] || "";
   const dis = isOwner ? "" : " disabled";
   return `<div class="stack">
-    <div class="row"><div><div class="lab">LISTENING · SHIZUOKA</div><h1>今日の練習</h1></div><span class="gap"></span>
+    <div class="row"><div><div class="lab">静岡県の入試リスニング</div><h1>ホーム</h1></div><span class="gap"></span>
       <button class="btn sm ghost" data-act="settings" aria-label="設定">設定</button></div>
     ${vSaveNotice()}
     ${vDraft()}
     <div class="today">
-      <div class="lab">TODAY</div>
+      <h2 style="margin:0">今日の3問<span class="sub" style="font-size:14px;font-weight:400">（めやす 約5分）</span></h2>
       <div class="row"><span class="bignum">${t.ids.length - left.length}<span class="sub" style="font-size:20px"> / ${t.ids.length}</span></span><span class="gap"></span>
-        <span class="sub">${dueN ? `復習 ${dueN}問を含む` : "対話 2問＋スピーチ 1セット"}</span></div>
-      <button class="btn pri big" data-act="today"${dis}>${left.length ? (left.length === t.ids.length ? "はじめる" : "つづける") : "もう1回（別の問題）"}</button>
+        <span class="sub">${left.length ? (dueN ? `復習 ${dueN}問を含む` : "対話 2問＋スピーチ 1話") : "今日の3問はおわり"}</span></div>
+      <button class="btn pri big" data-act="today"${dis}>${left.length ? (left.length === t.ids.length ? "はじめる" : "つづける") : "もう3問（別の問題）"}</button>
     </div>
     <div class="stats">
-      <div class="card"><div class="lab">THIS WEEK</div><b>${w.min}<span class="sub"> 分</span></b><span class="sub">聞いた時間</span></div>
-      <div class="card"><div class="lab">SOLVED</div><b>${w.n}<span class="sub"> 問</span></b><span class="sub">今週解いた数</span></div>
+      <div class="card"><div class="lab">今週</div><b>${w.min}<span class="sub"> 分</span></b><span class="sub">聞いた時間</span></div>
+      <div class="card"><div class="lab">今週</div><b>${w.n}<span class="sub"> 問</span></b><span class="sub">解いた数</span></div>
     </div>
-    ${boxN ? `<button class="card tap kind" data-act="box" style="min-height:0;width:100%"${dis}><div class="row" style="width:100%"><div><div class="lab">REVIEW</div><b>苦手の箱 ${boxN}問</b></div><span class="gap"></span><span class="sub">${dueN ? `今日 ${dueN}問` : "期限はまだ"}</span></div></button>` : ""}
+    ${boxN ? `<button class="card tap kind" data-act="box" style="min-height:0;width:100%"${dis}><div class="row" style="width:100%"><div><div class="lab">復習</div><b>苦手の箱 ${boxN}問</b></div><span class="gap"></span><span class="sub">${dueN ? `今日 ${dueN}問` : `次は ${mdOf(nextDue)}`}</span></div></button>` : ""}
   </div>`;
 }
 
@@ -1659,11 +1660,11 @@ function vPractice() {
   const best = e => { const b = (S.exams || {})[e.no]; return b && String(b.ids) === String([...e.sz1, e.sz2]) ? `${b.best}<span class="sub">/14</span>` : `<span class="sub">—</span>`; };
   const dis = isOwner ? "" : " disabled";
   return `<div class="stack">
-    <div><div class="lab">PRACTICE</div><h1>練習</h1></div>
-    <h2>本番の形で通す（約10分）</h2>
-    <p class="sub" style="margin:0">放送と同じ順番・回数・間で進みます。対話4問＋スピーチ3問＝14点。</p>
-    <div class="exams">${PACK.exams.map(e => `<button class="exam" data-act="exam" data-no="${e.no}"><span class="lab">NO.</span><b>${e.no}</b><span class="num">${best(e)}</span></button>`).join("")}</div>
-    <h2 style="margin-top:8px">形式ごとに5問</h2>
+    <div><h1>練習</h1></div>
+    <h2>本番の形（No.1〜${PACK.exams.length}・1回 約10分）</h2>
+    <p class="sub" style="margin:0">放送と同じ順番・回数・間で進みます。対話4問＋スピーチ1話（質問3つ）＝14点満点。</p>
+    <div class="exams">${PACK.exams.map(e => `<button class="exam" data-act="exam" data-no="${e.no}"><span class="lab">No.</span><b>${e.no}</b><span class="num">${best(e)}</span></button>`).join("")}</div>
+    <h2 style="margin-top:8px">形式別（5問）</h2>
     <div class="grid2">${KINDS.map(k => { const c = count(k.key); return `<button class="card tap kind" data-act="kind" data-kind="${esc(k.key)}"${dis}><b>${esc(k.label)}</b><span class="num sub">${c.done} / ${c.all}</span></button>`; }).join("")}</div>
   </div>`;
 }
@@ -1675,9 +1676,9 @@ function vFlow() {
   const list = recent.length ? recent : reg;
   const solved = type => Object.keys(S.rec).filter(id => ITEMS[id] && ITEMS[id].type === type).sort((a, b) => S.rec[b].last - S.rec[a].last);
   const sp = solved("sz2-fill"), dl = solved("sz1-pick");
-  const row = (id, who) => `<button class="r rbtn" data-act="shadow" data-id="${esc(id)}"><span>${esc(id)}・${esc(who)}</span><span class="sub">${ymd(new Date(S.rec[id].last)).slice(5)}　›</span></button>`;
+  const row = id => `<button class="r rbtn" data-act="shadow" data-id="${esc(id)}"><span>${esc(titleOf(id))}</span><span class="sub">${ymd(new Date(S.rec[id].last)).slice(5)}　›</span></button>`;
   return `<div class="stack">
-    <div><div class="lab">LISTEN &amp; READ</div><h1>聞いて読む</h1></div>
+    <div><h1>聞いて読む</h1></div>
     <div class="card stack">
       <h2>聞き方の順番</h2>
       <p class="ja" style="margin:0">意味の分からない英語を流すだけでは、聞く力はあまり伸びません。<b>① 解く → ② 英文と和訳を読んで確かめる → ③ 音に重ねて読む（オーバーラッピング）→ ④ 少し遅れて追いかけて言う（シャドーイング）</b>の順が効きます。①は「練習」のタブで。②〜④は、下の「解いた問題」から1つ選んで進めます。</p>
@@ -1689,13 +1690,13 @@ function vFlow() {
       <li><b>${esc(TXT.modeName.over)}</b><span class="sub">${esc(TXT.stepOver)}</span></li>
       <li><b>${esc(TXT.modeName.shadow)}</b><span class="sub">${esc(TXT.stepShadow)}</span></li>
     </ol>
-    ${sp.length || dl.length ? `${sp.length ? `<div class="lab">SPEECH · スピーチ</div><div class="textlist">${sp.map(id => row(id, ITEMS[id].speaker.name)).join("")}</div>` : ""}
-      ${dl.length ? `<div class="lab">DIALOG · 対話</div><div class="textlist">${dl.map(id => row(id, ITEMS[id].speakers.map(s => s.name).join(" と "))).join("")}</div>` : ""}`
+    ${sp.length || dl.length ? `${sp.length ? `<div class="lab">スピーチ</div><div class="textlist">${sp.map(id => row(id)).join("")}</div>` : ""}
+      ${dl.length ? `<div class="lab">対話</div><div class="textlist">${dl.map(id => row(id)).join("")}</div>` : ""}`
       : `<p class="sub">${esc(TXT.shadowEmpty)}</p>`}
     <h2 style="margin-top:8px">おまけ：流し聞き（登録したスピーチ ${list.length}本）</h2>
     <p class="sub" style="margin:0">${esc(TXT.flowNote)}</p>
-    ${list.length ? `<button class="btn pri big" data-act="flowStart">流す（くり返し）</button><div class="textlist">${list.map(id => `<div class="r"><span>${esc(id)}・${esc(ITEMS[id].speaker.name)}</span><span class="sub">${S.rec[id] ? ymd(new Date(S.rec[id].last)).slice(5) : ""}</span></div>`).join("")}</div>`
-      : `<p class="sub">スピーチの問題を解いて解説を見たときに「聞き流しに登録」を押すと、ここに入ります。</p>`}
+    ${list.length ? `<button class="btn pri big" data-act="flowStart">流す（くり返し）</button><div class="textlist">${list.map(id => `<div class="r"><span>${esc(titleOf(id))}</span><span class="sub">${S.rec[id] ? ymd(new Date(S.rec[id].last)).slice(5) : ""}</span></div>`).join("")}</div>`
+      : `<p class="sub">スピーチを解いたあとの解説で「登録する」を押すと、ここに入ります。</p>`}
   </div>`;
 }
 
@@ -1727,7 +1728,7 @@ async function runFlow() {
   try {
     for (;;) {
       const it = ITEMS[E.ids[E.i]];
-      setMedia(`${it.id}・${it.speaker.name}`, "流し聞き");
+      setMedia(itemTitle(it), "流し聞き");
       paintLoop();
       const ok = await playFile(it.audio.speech.file);
       if (tok !== loopTok) return;
@@ -1829,7 +1830,7 @@ async function runShadow() {
     }
     if (!E.started) return;   // ▶ を押すまでは読むだけ
     const it = ITEMS[E.id], file = mainFile(it);
-    setMedia(`${it.id}・${TXT.modeName[E.mode]}`, TXT.modeName[E.mode]);
+    setMedia(`${itemTitle(it)}・${TXT.modeName[E.mode]}`, TXT.modeName[E.mode]);
     if (E.mode === "over") {   // ③＝次の文に先に色→音に重ねて読む→（間ありなら）同じ長さだけ止めてなぞって言う
       for (;;) {
         for (; E.k < E.sents.length; E.k++) {
@@ -1867,11 +1868,11 @@ function vFlowPlay() {
   const E = V;
   return `<div class="stack"><div class="qhead"><button class="close" data-act="loopStop" aria-label="やめる">✕</button>
     <span class="pos">流し聞き</span><span class="gap"></span><span class="sub num" id="loopRound"></span></div>
-    <div>${E.ids.map((id, i) => `<button class="ln${i === E.i ? " now" : ""}" data-act="flowJump" data-i="${i}"><span class="w">${esc(ITEMS[id].speaker.name)}</span>${esc(id)}</button>`).join("")}</div></div>`;
+    <div>${E.ids.map((id, i) => `<button class="ln${i === E.i ? " now" : ""}" data-act="flowJump" data-i="${i}">${esc(titleOf(id))}</button>`).join("")}</div></div>`;
 }
 function vShadow() {
   const E = V, it = ITEMS[E.id];
-  const nameOf = w => (it.speakers ? (it.speakers.find(s => s.id === w) || {}).name : it.speaker.name) || "Question";
+  const nameOf = w => (it.speakers ? (it.speakers.find(s => s.id === w) || {}).name : it.speaker.name) || "質問";
   const enOn = E.mode === "over" || E.showEn, jaOn = E.showJa;
   const ja = E.sents ? jaOf(it, E.sents) : null;
   const perLine = jaOn && ja && ja.lines;
@@ -1892,14 +1893,15 @@ function vShadow() {
     body = `${E.sents.some(s => s.approx) ? `<p class="small" style="margin:0">${esc(TXT.approx)}</p>` : ""}<div class="lyrics">${E.sents.map(ln).join("")}</div>
       ${jaOn && !ja.lines ? `<div class="lab">和訳（全文）</div><div class="jaBox"><p class="ja" style="margin:0;white-space:pre-line">${esc(ja.all)}</p></div>` : ""}`;
   }
-  return `<div class="stack"><div class="qhead"><button class="close" data-act="loopStop" aria-label="やめる">✕</button>
-    <span class="pos">${esc(TXT.modeName[E.mode])}</span><span class="sub">${esc(it.id)}</span><span class="gap"></span><span class="sub num" id="loopRound"></span></div>
+  return `<div class="stack"><div class="qhead">${E.ret ? `<button class="btn sm" data-act="loopStop">← ${E.ret.name === "q" ? "問題に戻る" : "結果に戻る"}</button>` : `<button class="close" data-act="loopStop" aria-label="やめる">✕</button>`}
+    <span class="pos">${esc(TXT.modeName[E.mode])}</span><span class="gap"></span><span class="sub num" id="loopRound"></span></div>
+    <div class="who">${esc(itemTitle(it))}</div>
     <div class="segs">${modes}</div>
     <p class="small" style="margin:0">${esc(note)}</p>
     <div class="togs">${tog("togEn", enOn, "英文", E.mode === "over")}${tog("togJa", jaOn, "和訳")}${E.mode === "over" ? tog("togGap", !!E.gap, "文ごとに間をあける") : ""}
       <button class="tog" data-act="rateDet" aria-expanded="${!!E.rateDet}">速さ <b class="num rateLbl">${fmtRate(curRate())}</b>倍 ${E.rateDet ? "▴" : "▾"}</button></div>
     ${E.rateDet ? `<div class="card stack">${vRatePanel()}</div>` : ""}
-    <div class="cue" id="shCue">${esc(cueText(E))}</div>${body}</div>`;
+    <div class="cue${E.started ? "" : " hint"}" id="shCue">${esc(cueText(E))}</div>${body}</div>`;
 }
 const CUE = {
   read: { listen: "聞きながら読む", ready: "▶ で通して聞く・文を押すとその文だけ" },
@@ -1913,7 +1915,7 @@ function paintLoop() {
   if (E.name === "flowPlay") document.querySelectorAll(".ln").forEach((b, i) => b.classList.toggle("now", i === E.i));
   if (E.name === "shadow") {
     const c = document.getElementById("shCue");
-    if (c) c.textContent = cueText(E);
+    if (c) { c.textContent = cueText(E); c.classList.toggle("hint", !E.started); }   // 押せない案内は小さい灰色（B5）
     document.querySelectorAll(".lyrics .ln").forEach((b, k) => { b.classList.toggle("now", k === E.k); b.classList.toggle("past", k < E.k); });
     const now = document.querySelector(".lyrics .ln.now");
     if (now && now !== paintLoop.last) { paintLoop.last = now; try { now.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); } catch (_) {} }
@@ -1926,7 +1928,7 @@ function vSettings() {
   const dis = isOwner ? "" : " disabled";
   return `<div class="stack">
     <div class="row"><button class="btn sm" data-act="back">← 戻る</button></div>
-    <div><div class="lab">SETTINGS</div><h1>設定</h1></div>
+    <div><h1>設定</h1></div>
     <div class="card stack"><h2>アクセントの色</h2>
       <div class="colors">${ACCENTS.map((a, i) => `<button data-act="accent" data-i="${i}" style="background:${a.c}" aria-label="${a.name}" aria-pressed="${S.settings.accent === i}"${dis}></button>`).join("")}</div></div>
     <div class="card stack"><h2>再生の速さ</h2>${vRatePanel()}</div>
@@ -2074,6 +2076,14 @@ function propSvg(it, c) {
 // ----- 問題画面 -----
 function curItem() { return ITEMS[V.ids[V.i]]; }
 function mainFile(it) { return it.type === "sz1-pick" ? it.audio.main.file : it.audio.speech.file; }
+// 問題の名前（画面に sz1-001 などの番号を出さない＝A10）。対話＝「Kenta と Lucy の対話」・スピーチ＝「Yui のスピーチ」
+function itemTitle(it) {
+  if (!it) return "";
+  if (it.type === "sz1-pick") return (it.speakers || []).map(s => s.name).join(" と ") + " の対話";
+  return ((it.speaker || {}).name || "") + " のスピーチ";
+}
+const titleOf = id => ITEMS[id] ? itemTitle(ITEMS[id]) : "";
+const mdOf = s => (isYmd(s) ? +s.slice(5, 7) + "/" + +s.slice(8, 10) : "");
 function vQ() {
   const it = curItem(), st = V.st;
   const head = `<div class="qhead"><button class="close" data-act="quit" aria-label="やめる">✕</button>
@@ -2081,7 +2091,7 @@ function vQ() {
     <div class="dots" aria-label="聞いた回数">${[0, 1].map(k => `<i class="${st.plays > k ? "on" : ""}"></i>`).join("")}</div></div>`;
   return head + (it.type === "sz1-pick" ? vSz1(it, st) : vSz2(it, st));
 }
-function speakersLine(it) { return `<div class="who">${it.speakers.map(s => `<b>${esc(s.name)}</b>`).join(" と ")} の会話</div>`; }
+function speakersLine(it) { return `<div class="who">${it.speakers.map(s => `<b>${esc(s.name)}</b>`).join(" と ")} の対話</div>`; }
 function hasPracticeJa(it) {
   if (!it) return false;
   if (it.type === "sz1-pick") return isNonEmptyStr(it.question_ja);
@@ -2093,12 +2103,17 @@ function hasFullJa(it) {
   return isNonEmptyStr(it.speech_ja);
 }
 const JA_UPDATE_NOTE = `<p class="small" style="margin:0">和訳は新しい問題パックに更新すると表示されます（ホームの「更新する」）。</p>`;
+const CONF_JA = { sure: "自信あり", maybe: "たぶん" };
+// 和訳の出し入れ＝どこでも「和訳」の切り替え（✓で状態＝A7）。解く前は質問の和訳・答えたあとは全文の和訳（1つのボタン）
+const jaTog = (act, on) => `<div class="jaBar"><button class="tog${on ? " on" : ""}" data-act="${act}" aria-pressed="${!!on}">${on ? "✓ " : ""}和訳</button></div>`;
+// 解説の画面から「聞いて読む」の②へ（同じ問題で②③④・終わると元の流れへ戻る＝B2）
+const toReadBtn = (it, dis) => `<button class="btn" data-act="toRead" data-id="${esc(it.id)}"${dis}>② 英文と和訳で確かめる</button>`;
 function vSz1(it, st) {
   const inPractice = V.name === "q", hasJa = hasPracticeJa(it);
   let out = `<div class="stack">${speakersLine(it)}
-    ${!st.plays && !st.done ? `<p class="sub" style="margin:0">先に絵を見てから、下の ▶ で会話と質問を聞きます（本番は2回）。</p>` : ""}
-    ${inPractice ? (hasJa ? `<div class="jaBar"><button class="btn sm${st.showJa ? " pri" : ""}" data-act="toggleJa" aria-pressed="${!!st.showJa}" aria-expanded="${!!st.showJa}">${st.showJa ? "和訳を隠す" : "和訳の表示"}</button></div>` : JA_UPDATE_NOTE) : ""}
-    ${inPractice && hasJa && st.showJa ? `<div class="jaBox"><div class="lab">質問の和訳</div><p class="ja" style="margin:0">${esc(it.question_ja || "")}</p></div>` : ""}
+    ${!st.plays && !st.done ? `<p class="sub" style="margin:0">先に絵を見てから、下の ▶ で対話と質問を聞きます（本番は2回）。</p>` : ""}
+    ${inPractice && !st.done ? (hasJa ? jaTog("toggleJa", st.showJa) : JA_UPDATE_NOTE) : ""}
+    ${inPractice && hasJa && st.showJa && !st.done ? `<div class="jaBox"><div class="lab">質問の和訳</div><p class="ja" style="margin:0">${esc(it.question_ja || "")}</p></div>` : ""}
     ${vFigure(it, st, st.done || !isOwner)}`;
   if (st.done) out += vExplainSz1(it, st);
   return out + `</div>`;
@@ -2106,24 +2121,25 @@ function vSz1(it, st) {
 function vExplainSz1(it, st) {
   const ok = st.sel === it.answer;
   const lines = it.audio.main.segments;
-  const nameOf = w => (it.speakers.find(s => s.id === w) || {}).name || "Question";
+  const nameOf = w => (it.speakers.find(s => s.id === w) || {}).name || "質問";
   const dLines = (it.dialog || []).map((d, k) => ({ name: nameOf(d.who), ja: (it.dialog_ja || [])[k] || "" }));
   const dis = isOwner ? "" : " disabled", inPractice = V.name === "q", hasFull = hasFullJa(it);
   return `<div class="sheet">
-    <div class="res ${ok ? "ok" : "ng"}">${ok ? "正解" : "不正解"}<span class="sub" style="font-size:14px;margin-left:10px">正解は ${it.answer}${st.conf ? `・${st.conf === "sure" ? "自信あり" : "たぶん"}` : ""}</span></div>
-    <div class="lab">SCRIPT · 文を押すとその文だけ聞けます</div>
+    <div class="res ${ok ? "ok" : "ng"}">${ok ? "正解" : "不正解"}</div>
+    <div class="ansl"><span>正解：<b>${esc(it.answer)}</b></span><span>あなたの答え：<b>${esc(st.sel || "—")}</b>${CONF_JA[st.conf] ? `（${CONF_JA[st.conf]}）` : ""}</span></div>
+    <div class="lab">英文</div><p class="small" style="margin:0">文を押すと、その文だけ聞けます。</p>
     <div>${lines.map((s, k) => `<button class="ln${s.kind === "question" ? " q" : ""}" data-act="line" data-k="${k}"><span class="w">${esc(nameOf(s.who))}</span>${esc(s.text)}</button>`).join("")}</div>
-    ${inPractice ? (hasFull ? `<div class="jaBar"><button class="btn sm${st.showFullJa ? " pri" : ""}" data-act="toggleFullJa" aria-expanded="${!!st.showFullJa}">${st.showFullJa ? "全文の和訳を閉じる" : "全文の和訳"}</button></div>` : (hasPracticeJa(it) ? JA_UPDATE_NOTE : "")) : ""}
-    ${inPractice && hasFull && st.showFullJa ? `<div class="jaBox">${dLines.map(x => `<div class="jaLine"><span class="w">${esc(x.name)}</span>${esc(x.ja)}</div>`).join("")}<div class="jaLine"><span class="w">Question</span>${esc(it.question_ja || "")}</div></div>` : ""}
+    ${inPractice ? (hasFull ? jaTog("toggleFullJa", st.showFullJa) : (hasPracticeJa(it) ? JA_UPDATE_NOTE : "")) : ""}
+    ${inPractice && hasFull && st.showFullJa ? `<div class="jaBox">${dLines.map(x => `<div class="jaLine"><span class="w">${esc(x.name)}</span>${esc(x.ja)}</div>`).join("")}<div class="jaLine"><span class="w">質問</span>${esc(it.question_ja || "")}</div></div>` : ""}
     <div class="lab">解説</div><p class="ja" style="margin:0">${esc(it.explanation_ja)}</p>
     ${it.distractors ? `<div class="lab">ほかの選択肢</div><div class="small">${MARKS.filter(m => it.distractors[m]).map(m => `${m}：${esc(it.distractors[m])}`).join("<br>")}</div>` : ""}
-    <p class="small" style="margin:0">くわしい解説（3段）は準備中です。</p>
+    ${inPractice ? toReadBtn(it, dis) : ""}
     ${vReport(it, st, dis)}
   </div>`;
 }
 function vReport(it, st, dis = "") {
   const f = fbState();
-  if (!f.open) return `<button class="btn sm ghost" data-act="report"${dis}>この問題おかしい</button>`;
+  if (!f.open) return `<button class="btn sm ghost" data-act="report"${dis}>問題の誤りを知らせる</button>`;
   return vFbForm(f, FB_KINDS_Q, dis);
 }
 function vFbForm(f, kinds, dis = isOwner ? "" : " disabled") {
@@ -2141,7 +2157,7 @@ function vFbCard() {
   const wait = S.reports.filter(r => !r.sent), sent = S.reports.length - wait.length;
   const cut = s => (s.length > 40 ? s.slice(0, 40) + "…" : s);
   const dis = isOwner ? "" : " disabled";
-  const list = wait.slice().reverse().map(r => `<li class="fbi"><div><span class="sub num">${esc(fbDate(r.t))}${r.id ? "・" + esc(r.id) : ""}</span><br><b>${esc(r.kind)}</b>${r.text.trim() ? "：" + esc(cut(r.text.trim())) : ""}</div><button class="btn sm ghost" data-act="fbDel" data-rid="${esc(r.rid)}"${dis}>消す</button></li>`).join("");
+  const list = wait.slice().reverse().map(r => `<li class="fbi"><div><span class="sub num">${esc(fbDate(r.t))}${r.id ? "・" + esc(titleOf(r.id) || r.id) : ""}</span><br><b>${esc(r.kind)}</b>${r.text.trim() ? "：" + esc(cut(r.text.trim())) : ""}</div><button class="btn sm ghost" data-act="fbDel" data-rid="${esc(r.rid)}"${dis}>消す</button></li>`).join("");
   return `<div class="card stack"><h2>ご意見・不具合の報告</h2>
     <span class="sub">${FEEDBACK_URL ? `まだ送っていない報告 ${wait.length}件・送った報告 ${sent}件` : esc(TXT.fbCountLocal(wait.length))}</span>
     ${f.open ? vFbForm(f, FB_KINDS_SET, dis) : `<div class="row"><button class="btn sm" data-act="fbOpen"${dis}>書く</button>${FEEDBACK_URL && wait.length ? `<button class="btn sm pri" data-act="fbAll" ${fbBusy || !isOwner ? "disabled" : ""}>${fbBusy ? esc(TXT.fbSending) : "まとめて送る"}</button>` : ""}</div>`}
@@ -2154,9 +2170,9 @@ function vSz2(it, st) {
   const inPractice = V.name === "q", hasJa = hasPracticeJa(it);
   const dis = isOwner ? "" : " disabled";
   let out = `<div class="stack"><div class="who"><b>${esc(it.speaker.name)}</b> のスピーチ</div>
-    ${!st.done ? `<p class="sub" style="margin:0">本番は「質問を1回 → スピーチを2回」。下の「質問」で先読み、▶ でスピーチ。</p>` : ""}
-    ${!st.done ? `<label class="paper"><input type="checkbox" data-act="paper" ${st.paper ? "checked" : ""}${dis}>紙に書いて、あとで模範解答を見て自己採点する</label>` : ""}
-    ${inPractice ? (hasJa ? `<div class="jaBar"><button class="btn sm${st.showJa ? " pri" : ""}" data-act="toggleJa" aria-pressed="${!!st.showJa}" aria-expanded="${!!st.showJa}">${st.showJa ? "和訳を隠す" : "和訳の表示"}</button></div>` : JA_UPDATE_NOTE) : ""}
+    ${!st.done ? `<p class="sub" style="margin:0">本番は「質問を1回 → スピーチを2回」。下の「質問を聞く」で質問、▶ でスピーチを聞きます。</p>` : ""}
+    ${!st.done ? `<label class="paper"><input type="checkbox" data-act="paper" ${st.paper ? "checked" : ""}${dis}>紙に書いて、あとで模範解答を見て自分で採点する</label>` : ""}
+    ${inPractice && !st.done ? (hasJa ? jaTog("toggleJa", st.showJa) : JA_UPDATE_NOTE) : ""}
     <div class="qset">${it.questions.map(q => vQBlock(it, q, st, inPractice && hasJa && !!st.showJa)).join("")}</div>`;
   if (st.done) out += vExplainSz2(it, st);
   return out + `</div>`;
@@ -2181,25 +2197,26 @@ function vQBlock(it, q, st, showJa = false) {
     const keys = q.blanks.map((_, k) => qi + "-" + k);
     const anyNg = keys.some(k => !(st.grade[k] || {}).ok);
     const selfLocked = !isOwner || (V.name === "examEnd" && V.saved) || (V.name === "q" && st.recorded);
-    tail = `<div class="verdict ${r.pt ? "ok" : "ng"}">${r.pt ? "正解（2点）" : r.half ? "片方正解（このアプリでは0点）" : st.paper ? "自己採点してください" : "照合で合わない（模範解答を見て自己採点できます）"}${st.self[qi] != null ? "・自己採点" : ""}</div>`;
-    if (!st.paper) tail += `<div class="model">模範解答：${q.blanks.map(b => `<b>${esc(b.answer)}</b>`).join(" ／ ")}${keys.map(k => st.grade[k] && st.grade[k].near ? `<br>綴りが近い：<b>${esc(st.inputs[k])}</b>（ここが違う）` : "").join("")}</div>`;
-    if (anyNg || st.paper) tail += `<div class="self"><span class="sub">模範解答と同じ意味なら：</span><button class="btn sm${st.self[qi] === true ? " pri" : ""}" data-act="self" data-q="${qi}" data-v="1" aria-pressed="${st.self[qi] === true}"${selfLocked ? " disabled" : ""}>合っていた</button><button class="btn sm${st.self[qi] === false ? " pri" : ""}" data-act="self" data-q="${qi}" data-v="0" aria-pressed="${st.self[qi] === false}"${selfLocked ? " disabled" : ""}>違っていた</button></div>`;
+    tail = `<div class="verdict ${r.pt ? "ok" : "ng"}">${st.self[qi] != null ? (r.pt ? "合っていた（2点）" : "違っていた（0点）") : r.pt ? "正解（2点）" : r.half ? "1つ合っています（2つそろうと正解）。もう1つも意味が同じなら「合っていた」を押してください" : st.paper ? "模範解答を見て、自分で採点してください" : "模範解答と文字が違います。意味が同じなら「合っていた」を押してください"}</div>`;
+    // 紙に書いたときも「模範解答：」の行を出す＝文の中の（ ）が模範解答だと分かるように
+    tail += `<div class="model">模範解答：${q.blanks.map(b => `<b>${esc(b.answer)}</b>`).join(" ／ ")}${keys.map(k => st.grade[k] && st.grade[k].near ? `<br>綴りが近い：<b>${esc(st.inputs[k])}</b>（ここが違う）` : "").join("")}</div>`;
+    if (anyNg || st.paper) tail += `<div class="self"><span class="sub">自分で採点：</span><button class="btn sm${st.self[qi] === true ? " pri" : ""}" data-act="self" data-q="${qi}" data-v="1" aria-pressed="${st.self[qi] === true}"${selfLocked ? " disabled" : ""}>合っていた</button><button class="btn sm${st.self[qi] === false ? " pri" : ""}" data-act="self" data-q="${qi}" data-v="0" aria-pressed="${st.self[qi] === false}"${selfLocked ? " disabled" : ""}>違っていた</button></div>`;
   }
-  return `<div class="qq"><div class="lab">QUESTION ${q.no}</div><div class="q">${esc(q.q)}</div>${showJa && q.q_ja ? `<div class="jaSub">${esc(q.q_ja)}</div>` : ""}<div class="frame">${frameHtml(q, st, qi)}</div>${showJa && q.frame_ja ? `<div class="jaSub">${esc(q.frame_ja)}</div>` : ""}${tail}</div>`;
+  return `<div class="qq"><div class="lab">質問 ${q.no}</div><div class="q">${esc(q.q)}</div>${showJa && q.q_ja ? `<div class="jaSub">${esc(q.q_ja)}</div>` : ""}<div class="frame">${frameHtml(q, st, qi)}</div>${showJa && q.frame_ja ? `<div class="jaSub">${esc(q.frame_ja)}</div>` : ""}${tail}</div>`;
 }
 function vExplainSz2(it, st) {
   const sc = sz2Score(it, st);
   const inFlow = (S.flow || []).includes(it.id);
   const dis = isOwner ? "" : " disabled", inPractice = V.name === "q", hasFull = hasFullJa(it);
   return `<div class="sheet">
-    <div class="res ${sc.pt === 6 ? "ok" : "ng"}">${sc.pt} / 6 点<span class="sub" style="font-size:14px;margin-left:10px">${sc.pending ? "自己採点のこりあり" : ""}</span></div>
-    <div class="lab">SCRIPT</div>
+    <div class="res ${sc.pt === 6 ? "ok" : "ng"}">${sc.pt} / 6 点<span class="sub" style="font-size:14px;margin-left:10px">${sc.pending ? `自分で採点 あと${sc.pending}` : ""}</span></div>
+    <div class="lab">英文</div>
     <button class="ln" data-act="line" data-part="speech" data-k="0">${esc(it.speech)}</button>
-    ${inPractice ? (hasFull ? `<div class="jaBar"><button class="btn sm${st.showFullJa ? " pri" : ""}" data-act="toggleFullJa" aria-expanded="${!!st.showFullJa}">${st.showFullJa ? "全文の和訳を閉じる" : "全文の和訳"}</button></div>` : (hasPracticeJa(it) ? JA_UPDATE_NOTE : "")) : ""}
+    ${inPractice ? (hasFull ? jaTog("toggleFullJa", st.showFullJa) : (hasPracticeJa(it) ? JA_UPDATE_NOTE : "")) : ""}
     ${inPractice && hasFull && st.showFullJa ? `<div class="jaBox"><p class="ja" style="margin:0">${esc(it.speech_ja || "")}</p></div>` : ""}
     <div class="lab">解説</div><p class="ja" style="margin:0">${esc(it.explanation_ja)}</p>
-    <p class="small" style="margin:0">くわしい解説（3段）は準備中です。</p>
-    <div class="notice"><b>聞き流しに登録しますか</b><br><span class="sub">台本で意味を確かめたスピーチだけを、あとで流し聞きできます。</span><br>
+    ${inPractice ? toReadBtn(it, dis) : ""}
+    <div class="notice"><b>流し聞きに登録しますか</b><br><span class="sub">英文で意味を確かめたスピーチだけを、あとで流し聞きできます。</span><br>
       <button class="btn sm${inFlow ? " pri" : ""}" data-act="flowReg" style="margin-top:8px"${dis}>${inFlow ? "登録しました" : "登録する"}</button></div>
     ${vReport(it, st, dis)}
   </div>`;
@@ -2267,6 +2284,7 @@ function qResult(it, q, st) {
   if (st.self[q.no] != null) return { pt: st.self[q.no] ? 2 : 0, half: half && !st.self[q.no] };
   return { pt: all ? 2 : 0, half };
 }
+const hasSz2Input = st => Object.values((st && st.inputs) || {}).some(v => String(v || "").trim());
 function sz2Score(it, st) {
   let pt = 0, pending = 0;
   for (const q of it.questions) {
@@ -2291,6 +2309,7 @@ function vPlayer() {
   if (isLoopView()) {
     const left = V.name === "flowPlay"
       ? `<div class="row" style="gap:8px"><button class="chip" data-act="back5">−5秒</button><button class="chip" data-act="flowNext">次へ</button></div>`
+      : V.mode === "shadow" ? `<span></span>`   // ④は止まらずに通す＝「この文をもう一度」は出さない（B10）
       : `<button class="chip" data-act="shadowAgain">この文をもう一度</button>`;
     return `<div class="player" id="player"><div class="in">${rateBox}${wave}<div class="ctl">${left}
       <button class="play" data-act="play" aria-label="再生・一時停止">${V.paused ? playIcon() : pauseIcon()}</button>${rateChip}</div>
@@ -2299,12 +2318,15 @@ function vPlayer() {
   const it = curItem(), st = V.st, dis = !isOwner || st.submitting ? " disabled" : "";
   let decide = "";
   if (!st.done) {
-    if (it.type === "sz1-pick" && st.sel) decide = `<div class="decide"><button class="btn" data-act="answer" data-c="maybe"${dis}>たぶん</button><button class="btn sure" data-act="answer" data-c="sure"${dis}>自信あり</button></div>`;
-    if (it.type === "sz2-fill") decide = `<div class="decide"><button class="btn" data-act="answer" data-c="maybe"${dis}>${st.paper ? "答えを見る（たぶん）" : "たぶん"}</button><button class="btn sure" data-act="answer" data-c="sure"${dis}>${st.paper ? "答えを見る（自信あり）" : "自信あり"}</button></div>`;
+    // 答えを送るボタン＝上に「答える」の見出し（A6）。記述は1つ書いてから押せる（紙に書くときは押せる）
+    const dhead = `<div class="dhead">${st.paper ? "答えを見る：自信は？" : "答える：自信は？"}</div>`;
+    const dis2 = dis || (it.type === "sz2-fill" && !st.paper && !hasSz2Input(st) ? " disabled" : "");
+    if (it.type === "sz1-pick" && st.sel) decide = `${dhead}<div class="decide"><button class="btn" data-act="answer" data-c="maybe"${dis}>たぶん</button><button class="btn sure" data-act="answer" data-c="sure"${dis}>自信あり</button></div>`;
+    if (it.type === "sz2-fill") decide = `${dhead}<div class="decide"><button class="btn" data-act="answer" data-c="maybe"${dis2}>たぶん</button><button class="btn sure" data-act="answer" data-c="sure"${dis2}>自信あり</button></div>`;
   } else {
     decide = `<div class="decide"><button class="btn sure" data-act="next">${V.i + 1 < V.ids.length ? "次へ" : "結果を見る"}</button></div>`;
   }
-  const qChip = it.type === "sz2-fill" ? `<button class="chip" data-act="playQ">質問</button>` : "";
+  const qChip = it.type === "sz2-fill" ? `<button class="chip" data-act="playQ">質問を聞く</button>` : "";
   return `<div class="player" id="player"><div class="in">${rateBox}${decide}${wave}
     <div class="ctl"><div class="row" style="gap:8px"><button class="chip" data-act="back5">−5秒</button>${qChip}</div>
       <button class="play" data-act="play" aria-label="再生">${playIcon()}</button>${rateChip}</div>
@@ -2328,12 +2350,25 @@ function paintPlayer() {
 }
 
 // ----- 解いたあとの結果 -----
+// 先に「おわり」の区切り（正解数・題名・○×）→「今日はここまで」と、任意の次の一手を1つ（間違い・たぶんの1問を英文で確かめる）＝B1・E1。
+// 誘いの文で「残っています」と言わない。かかった時間は数え方（E4）が決まるまで出さない
 function vEnd() {
-  const r = V.results, ok = r.filter(x => x.ok).length;
+  const r = V.results.filter(x => ITEMS[x.id]), ok = r.filter(x => x.ok).length;
+  const nextX = r.find(x => !x.ok) || r.find(x => x.conf === "maybe");
+  const isToday = V.mode === "today";
+  // 記述の部分点（1〜5点）は「△」＝不正解の「×」と分ける。正解の数（○）の数え方は変えない
+  const half = x => !x.ok && x.pt > 0;
+  const mark = x => x.ok ? "○" : half(x) ? "△" : "×";
+  const mkCls = x => x.ok ? "ok" : half(x) ? "half" : "ng";
+  const detail = x => (x.pt != null ? `${x.pt}/6点` : x.ok ? "正解" : "不正解") + (x.conf === "maybe" ? "・たぶん" : "");
   return `<div class="stack">
-    <div class="lab">RESULT</div><h1>${ok} / ${r.length}<span class="sub" style="font-size:16px"> 正解</span></h1>
-    <div class="textlist">${r.map(x => `<div class="r"><span>${esc(x.id)}</span><span style="color:${x.ok ? "var(--ac)" : "var(--ng)"}">${x.ok ? "正解" : x.pt != null ? x.pt + "/6" : "不正解"}</span></div>`).join("")}</div>
-    <button class="btn pri big" data-act="home">ホームへ</button>
+    ${isToday ? "" : `<div class="lab">${esc(V.label || "")}</div>`}
+    <h1>${isToday ? "今日の3問おわり" : "おわり"}</h1>
+    <p class="sub" style="margin:0">${r.length}問中 <b class="num" style="color:var(--t);font-size:20px">${ok}</b>問 正解${isToday && r.length < 3 ? "（今回解いた分）" : ""}</p>
+    <div class="textlist">${r.map(x => `<div class="r"><span><span class="mk ${mkCls(x)}">${mark(x)}</span>${esc(titleOf(x.id))}</span><span class="sub">${esc(detail(x))}</span></div>`).join("")}</div>
+    ${nextX ? `<div class="card stack endNext"><span class="sub">もう少しやるなら（1問だけ）</span><b>${esc(titleOf(nextX.id))}</b>
+      <button class="btn big" data-act="toRead" data-id="${esc(nextX.id)}">英文と和訳で確かめる</button></div>` : ""}
+    <button class="btn pri big" data-act="home">今日はここまで</button>
   </div>`;
 }
 
@@ -2343,10 +2378,10 @@ function vExamIntro() {
   const dis = isOwner ? "" : " disabled";
   return `<div class="stack">
     <div class="row"><button class="btn sm" data-act="back">← 戻る</button></div>
-    <div><div class="lab">EXAM · NO.${e.no}</div><h1>本番の形で通す</h1></div>
-    <div class="card stack"><span class="ja">(1) 対話を聞いて絵を選ぶ 4問：会話と質問を<b>2回</b>ずつ。答える時間は約6秒。<br>(2) スピーチ 3問：質問を1回読んだあと、スピーチを<b>2回</b>。答える時間は約20秒。<br>全部で約10分。途中で止められるのは一時停止だけです。</span></div>
+    <div><div class="lab">本番の形 No.${e.no}</div><h1>本番の形で通す</h1></div>
+    <div class="card stack"><span class="ja">(1) 対話を聞いて絵を選ぶ 4問：対話と質問を<b>2回</b>ずつ。答える時間は約6秒。<br>(2) スピーチ 1話（質問3つ）：質問を1回読んだあと、スピーチを<b>2回</b>。答える時間は約20秒。<br>全部で約10分。途中で止められるのは一時停止だけです。</span></div>
     <div class="card stack"><h2>再生の速さ</h2><p class="small examRateTxt" style="margin:0">${esc(TXT.examRate(fmtRate(curRate())))}</p>${vRatePanel()}</div>
-    <label class="paper"><input type="checkbox" data-act="paper" ${S.settings.paper ? "checked" : ""}${dis}>(2) は紙に書いて、あとで自己採点する</label>
+    <label class="paper"><input type="checkbox" data-act="paper" ${S.settings.paper ? "checked" : ""}${dis}>(2) は紙に書いて、あとで自分で採点する</label>
     <button class="btn pri big" data-act="examStart"${dis}>はじめる</button>
   </div>`;
 }
@@ -2354,13 +2389,13 @@ function vExam() {
   const E = V;
   if (E.part === 1) {
     const it = ITEMS[E.e.sz1[E.k]];
-    return `<div class="stack"><div class="qhead"><span class="pos">(1) ${"ABCD"[E.k]}</span><span class="sub">本番 NO.${E.e.no}</span><span class="gap"></span></div>
+    return `<div class="stack"><div class="qhead"><span class="pos">(1) ${"ABCD"[E.k]}</span><span class="sub">本番の形 No.${E.e.no}</span><span class="gap"></span></div>
       <div class="cue">${esc(E.cue || "")}</div>${speakersLine(it)}${vFigure(it, E.st[it.id], !isOwner)}</div>`;
   }
   const it = ITEMS[E.e.sz2];
-  return `<div class="stack"><div class="qhead"><span class="pos">(2)</span><span class="sub">本番 NO.${E.e.no}</span><span class="gap"></span></div>
+  return `<div class="stack"><div class="qhead"><span class="pos">(2)</span><span class="sub">本番の形 No.${E.e.no}</span><span class="gap"></span></div>
     <div class="cue">${esc(E.cue || "")}</div><div class="who"><b>${esc(it.speaker.name)}</b> のスピーチ</div>
-    <div class="qset">${it.questions.map(q => `<div class="qq"><div class="lab">QUESTION ${q.no}</div><div class="q">${esc(q.q)}</div><div class="frame">${frameHtml(q, E.st[it.id], q.no)}</div></div>`).join("")}</div>
+    <div class="qset">${it.questions.map(q => `<div class="qq"><div class="lab">質問 ${q.no}</div><div class="q">${esc(q.q)}</div><div class="frame">${frameHtml(q, E.st[it.id], q.no)}</div></div>`).join("")}</div>
     ${E.finished ? `<button class="btn pri big" data-act="examGrade"${isOwner ? "" : " disabled"}>答え合わせ</button>` : ""}</div>`;
 }
 let examTok = 0;
@@ -2391,7 +2426,7 @@ async function runExam() {
   const E = V, tok = ++examTok;
   try {
     E.part = 1; render();
-    cue("会話と質問は2回くり返します", false); await wait(3);
+    cue("対話と質問は2回くり返します", false); await wait(3);
     for (E.k = 0; E.k < 4; E.k++) {
       const it = ITEMS[E.e.sz1[E.k]];
       render();
@@ -2470,16 +2505,16 @@ function vExamEnd() {
   const statusMsg = E.saved
     ? `<p class="sub" style="margin:0">記録しました。</p>`
     : sc.pending
-      ? `<p class="sub" style="margin:0;color:var(--ng)">自己採点が残っています（あと ${sc.pending}）。質問ごとに「合っていた／違っていた」を押してください。</p>`
-      : `<p class="sub" style="margin:0">自己採点がそろいました。「記録して戻る」を押す前なら直せます。</p>`;
+      ? `<p class="sub" style="margin:0;color:var(--ng)">自分で採点する質問が、あと${sc.pending}つあります。質問ごとに「合っていた／違っていた」を押してください。</p>`
+      : `<p class="sub" style="margin:0">自分で採点が終わりました。「記録して戻る」を押す前なら直せます。</p>`;
   return `<div class="stack">
-    <div class="lab">EXAM · NO.${E.e.no} · RESULT</div>
+    <div class="lab">本番の形 No.${E.e.no} の結果</div>
     <h1>${total}<span class="sub" style="font-size:18px"> / 14 点</span></h1>
     ${E.rate ? `<p class="sub" style="margin:0">${esc(TXT.examEndRate(fmtRate(E.rate)))}</p>` : ""}
     <div class="stats"><div class="card"><div class="lab">(1) 対話</div><b>${E.p1}<span class="sub"> / 8</span></b><span class="sub">正答率 ${Math.round(E.p1 / 8 * 100)}%</span></div>
-      <div class="card"><div class="lab">(2) スピーチ</div><b>${sc.pt}<span class="sub"> / 6</span></b><span class="sub">${sc.pending ? "自己採点のこり " + sc.pending : "正答率 " + Math.round(sc.pt / 6 * 100) + "%"}</span></div></div>
+      <div class="card"><div class="lab">(2) スピーチ</div><b>${sc.pt}<span class="sub"> / 6</span></b><span class="sub">${sc.pending ? "自分で採点 あと" + sc.pending : "正答率 " + Math.round(sc.pt / 6 * 100) + "%"}</span></div></div>
     <h2>(1) の答え</h2>
-    <div class="textlist">${E.res.map((x, k) => `<div class="r"><span>${"ABCD"[k]}・${esc(x.id)}</span><span style="color:${x.ok ? "var(--ac)" : "var(--ng)"}">${x.ok ? "正解" : "不正解（正解 " + ITEMS[x.id].answer + "）"}</span></div>`).join("")}</div>
+    <div class="textlist">${E.res.map((x, k) => `<div class="r"><span>${"ABCD"[k]}・${esc(titleOf(x.id))}</span><span style="color:${x.ok ? "var(--ac)" : "var(--ng)"}">${x.ok ? "正解" : "不正解（正解：" + ITEMS[x.id].answer + "）"}</span></div>`).join("")}</div>
     <h2>(2) の答え</h2>
     <div class="qset">${it2.questions.map(q => vQBlock(it2, q, st2, false)).join("")}</div>
     ${statusMsg}
@@ -2576,6 +2611,17 @@ function vDraft() {
   return `<div class="notice ac stack"><b>${esc(d.kind === "exam" ? TXT.draftExam(d.no) : TXT.draftQ(d.id))}</b><span class="sub">${esc(TXT.draftNote)}</span>
     <div class="row"><button class="btn sm pri" data-act="draftGo"${dis}>${esc(TXT.draftGo)}</button><button class="btn sm" data-act="draftClose"${dis}>${esc(TXT.draftClose)}</button></div></div>`;
 }
+// 記述で自分で採点がのこっている（答えた・まだ記録していない・押していない質問がある）＝②へ・次へ・結果を見るを止める。
+// 見るだけのタブは採点のボタンが押せないので止めない（isOwner）。✕でやめるときは止めない（のこりは0点で記録＝11/23 からの作り）。
+function selfGradeLeft() {
+  if (V.name !== "q" || !isOwner) return false;
+  const it = curItem(), st = V.st;
+  return it.type === "sz2-fill" && st.done && !st.recorded && sz2Score(it, st).pending > 0;
+}
+// 答える前に「和訳」をオンにしていたら、答えたあとの「✓ 和訳」（全文と質問の和訳をいっしょに）もオンでそろえる
+// ＝ボタンの見た目と質問の和訳の表示をずらさない
+function syncJaOnDone(it, st) { if (hasFullJa(it)) st.showFullJa = !!st.showJa; }
+const SELF_LEFT_MSG = "先に、質問ごとに「合っていた／違っていた」を押してください";
 async function recordPendingSz2() {
   if (V.name !== "q") return true;
   const it = curItem(), st = V.st;
@@ -2622,7 +2668,19 @@ const ACT = {
   async resave() { await savePack(); },
   async takeover() { await takeoverOwner(); },
   toggleJa() { if (V.name !== "q" || !hasPracticeJa(curItem())) return; V.st.showJa = !V.st.showJa; render(); },
-  toggleFullJa() { if (V.name !== "q" || !V.st.done || !hasFullJa(curItem())) return; V.st.showFullJa = !V.st.showFullJa; render(); },
+  // 答えたあとの「和訳」は1つ＝全文の和訳と質問の和訳をいっしょに出し入れ（A7）
+  toggleFullJa() { if (V.name !== "q" || !V.st.done || !hasFullJa(curItem())) return; V.st.showFullJa = !V.st.showFullJa; V.st.showJa = V.st.showFullJa; render(); },
+  // ②へ（B2・E1）：解説の画面（q）か結果の画面（end）から、同じ問題の②を開く。✕で元の画面へ戻る（ret）。
+  // 記述で自分で採点がのこっているときは先に採点してもらう（のこりを0点にしない）・のこりが無ければ「次へ」と同じく記録してから
+  async toRead(d) {
+    if (!ITEMS[d.id]) return;
+    if (V.name === "q") {
+      if (selfGradeLeft()) { toast(SELF_LEFT_MSG); return; }
+      if (isOwner && !(await recordPendingSz2())) { render(); return; }
+    }
+    stopAudio();
+    ACT.shadow(d, null, V);
+  },
   install() { if (installEvt) { installEvt.prompt(); installEvt = null; render(); } },
   settings() { go({ name: "settings" }); },
   back() { go({ name: TAB }); },
@@ -2721,9 +2779,9 @@ const ACT = {
   flowJump(d) { V.i = +d.i; V.paused = false; unlockAudio(); runFlow(); mountPlayer(vPlayer()); },
   flowNext() { V.i = (V.i + 1) % V.ids.length; if (V.i === 0) V.round++; V.paused = false; unlockAudio(); runFlow(); mountPlayer(vPlayer()); },
   // ②〜④の画面＝開いた時点では鳴らさない（まず読む）。▶ か文を押すと始まる
-  shadow(d) {
+  shadow(d, el, ret = null) {   // ret＝✕で戻る画面（解説・結果から来たとき＝B2・E1）。無ければ「聞いて読む」のタブへ
     if (!ITEMS[d.id]) return;
-    go({ name: "shadow", id: d.id, ids: [d.id], i: 0, k: 0, round: 1, paused: true, started: false, sents: null, phase: "prep", mode: "read", showEn: true, showJa: true, gap: true, rateDet: false, one: false });
+    go({ name: "shadow", id: d.id, ids: [d.id], i: 0, k: 0, round: 1, paused: true, started: false, sents: null, phase: "prep", mode: "read", showEn: true, showJa: true, gap: true, rateDet: false, one: false, ret });
     keepAwake(true);
     runShadow();
   },
@@ -2741,7 +2799,12 @@ const ACT = {
   togJa() { V.showJa = !V.showJa; render(); },
   togGap() { V.gap = !V.gap; render(); },
   rateDet() { V.rateDet = !V.rateDet; render(); },
-  loopStop() { stopAudio(); keepAwake(false); TAB = "flow"; go({ name: "flow" }); },
+  loopStop() {
+    const ret = V.name === "shadow" ? V.ret : null;
+    stopAudio();
+    if (ret) { keepAwake(ret.name === "q"); go(ret); return; }   // 元の流れ（解説の「次へ」・結果の画面）へ戻る
+    keepAwake(false); TAB = "flow"; go({ name: "flow" });
+  },
   async line(d) {
     const it = curItem();
     if (it.type === "sz1-pick") {
@@ -2771,8 +2834,8 @@ const ACT = {
         });
         if (!res.ok) { st.submitting = false; render(); return; }
         if (!already) vibe(ok ? 20 : 8);
-        st.conf = conf; st.done = true; st.recorded = true;
-        if (!already || !V0.results.some(x => x.id === it.id)) V0.results.push({ id: it.id, ok });
+        st.conf = conf; st.done = true; st.recorded = true; syncJaOnDone(it, st);
+        if (!already || !V0.results.some(x => x.id === it.id)) V0.results.push({ id: it.id, ok, conf });
         st.submitting = false; render();
         return;
       }
@@ -2799,17 +2862,18 @@ const ACT = {
       st.inputs = snapInputs;
       st.grade = tmp.grade;
       st.conf = conf;
-      st.done = true;
+      st.done = true; syncJaOnDone(it, st);
       if (!needDraft || already) st.recorded = true;
       else st.draftT = draftT;
-      if (!already || !V0.results.some(x => x.id === it.id)) V0.results.push({ id: it.id, ok: sc.pt === 6, pt: sc.pt, pending: sc.pending });
+      if (!already || !V0.results.some(x => x.id === it.id)) V0.results.push({ id: it.id, ok: sc.pt === 6, pt: sc.pt, pending: sc.pending, conf });
       st.submitting = false; render();
     } finally {
       st.submitting = false;
     }
   },
-  async self(d) {
+  async self(d, el) {
     if (!isOwner) { toast(TXT.readOnlyMsg); return; }
+    const y0 = el && el.getBoundingClientRect ? el.getBoundingClientRect().top : null;
     const st = V.name === "examEnd" ? V.st[ITEMS[V.e.sz2].id] : V.st;
     if (V.name === "examEnd" && V.saved) return;   // 記録したあとは変えない
     if (V.name === "q" && st.recorded) { toast("記録したあとは変えられません"); return; }
@@ -2825,6 +2889,11 @@ const ACT = {
       st.self = prevSelf;
     }
     render();
+    // 押したボタンを同じ位置に保つ（上の文が短くなっても画面が飛ばない＝B9）
+    if (y0 != null) {
+      const b = document.querySelector(`[data-act="self"][data-q="${q}"][data-v="${d.v}"]`);
+      if (b) window.scrollBy(0, b.getBoundingClientRect().top - y0);
+    }
   },
   // ホームの「自己採点の途中」：続ける＝採点画面へ戻る／記録して閉じる＝残りを0点として記録
   draftGo() {
@@ -2837,7 +2906,7 @@ const ACT = {
       go({ name: "examEnd", e: { no: d.no, sz1: d.ids.slice(0, 4), sz2: d.id }, st: { [d.id]: st }, p1: d.p1, res: cloneObj(d.res), saved: false, sz1Recorded: d.sz1Recorded !== false, rate: rateVal, draftT: d.t });
     } else {
       const sc = sz2Score(ITEMS[d.id], st);
-      go({ name: "q", mode: d.mode || "practice", label: d.label || "", ids: [d.id], i: 0, results: [{ id: d.id, ok: sc.pt === 6, pt: sc.pt, pending: sc.pending }], st });
+      go({ name: "q", mode: d.mode || "practice", label: d.label || "", ids: [d.id], i: 0, results: [{ id: d.id, ok: sc.pt === 6, pt: sc.pt, pending: sc.pending, conf: d.conf || null }], st });
     }
   },
   async draftClose() {
@@ -2847,7 +2916,7 @@ const ACT = {
     if ((await closeDraft(d)) && known) toast("記録しました。");
     render();
   },
-  report() { const f = fbState(); fbTake(); f.open = !f.open; render(); },   // 問題の「この問題おかしい」と「閉じる」
+  report() { const f = fbState(); fbTake(); f.open = !f.open; render(); },   // 問題の「問題の誤りを知らせる」と「閉じる」
   fbOpen() { const f = fbState(); fbTake(); f.open = !f.open; render(); },   // 設定の「書く」と「閉じる」
   fbKind(d) {
     if (!isOwner) { toast(TXT.readOnlyMsg); return; }
@@ -2917,10 +2986,11 @@ const ACT = {
     render();
   },
   async next() {
+    if (selfGradeLeft()) { toast(SELF_LEFT_MSG); return; }   // のこりを黙って0点にしない（②へと同じ知らせ）
     if (isOwner && !(await recordPendingSz2())) { render(); return; }
     stopAudio();
     if (V.i + 1 < V.ids.length) { V.i++; V.st = freshQ(); window.scrollTo(0, 0); render(); }
-    else { keepAwake(false); go({ name: "end", results: V.results }); }
+    else { keepAwake(false); go({ name: "end", results: V.results, mode: V.mode, label: V.label }); }
   },
   exam(d) { go({ name: "examIntro", no: +d.no }); },
   examStart() {
@@ -2949,7 +3019,7 @@ const ACT = {
   async examGrade() { await examGrade(); },
   async examSave() {
     const it2 = ITEMS[V.e.sz2], st2 = V.st[it2.id], sc = sz2Score(it2, st2);
-    if (sc.pending) { toast("自己採点が残っています（質問ごとに「合っていた／違っていた」を押してください）"); return; }
+    if (sc.pending) { toast("自分で採点が終わっていない質問があります（質問ごとに「合っていた／違っていた」を押してください）"); return; }
     if (!V.saved) {
       if (!isOwner) { toast(TXT.readOnlyMsg); return; }
       await saveExam(V);
@@ -2976,7 +3046,8 @@ const ACT = {
       importReset();
       if (!txt || !go) return;
       txt.value = "";
-      if (!f) return;
+      // 読み込み中に選び直して取り消した（空の change）＝前の読み込みは my !== seq で戻さないので、ここで押せる状態に戻す
+      if (!f) { go.disabled = false; txt.readOnly = false; txt.placeholder = TXT.importPh; return; }
       go.disabled = true; txt.readOnly = true; txt.placeholder = TXT.importReading;
       try { const v = await f.text(); if (my === seq) txt.value = v; }
       catch (_) { if (my === seq) { txt.value = ""; toast(TXT.importBad(TXT.importReadFail), 4000); } }
@@ -3058,6 +3129,11 @@ document.addEventListener("input", e => {
   if (uiBusy() || V.grading || (V.st && V.st.submitting)) return;   // 採点・保存の確定待ちの間は解答を変えない
   const st = V.name === "exam" ? V.st[V.e.sz2] : V.st;
   if (st) st.inputs[el.dataset.in] = el.value;
+  // 記述は1つ書いたら「答える」を押せる（描き直さずにボタンだけ切り替える＝入力中のキーボードを閉じない・A6）
+  if (V.name === "q" && st && !st.done && !st.paper) {
+    const off = !isOwner || st.submitting || !hasSz2Input(st);
+    document.querySelectorAll('#player [data-act="answer"]').forEach(b => { b.disabled = off; });
+  }
 });
 
 // ホーム画面への追加（Android の Chrome）

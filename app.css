@@ -19,7 +19,7 @@ button:disabled{opacity:.45;cursor:default}
   padding:calc(12px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(var(--tab) + 24px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 /* 下の余白＝プレイヤーの実際の高さ（app.js が --plh に入れる・safe-area を含む）＋16px */
 #app.noTab{padding-bottom:max(calc(var(--plh, 132px) + 16px), calc(16px + env(safe-area-inset-bottom)))}
-.lab{font:600 11px/1 var(--m);letter-spacing:.12em;color:var(--sub);text-transform:uppercase}
+.lab{font:600 11px/1 var(--m);letter-spacing:.12em;color:var(--sub)}
 h1{font-size:28px;line-height:1.25;margin:4px 0 0;font-weight:800}
 h2{font-size:17px;margin:0;font-weight:700}
 .sub{color:var(--sub);font-size:13px}
@@ -164,7 +164,7 @@ h2{font-size:17px;margin:0;font-weight:700}
 .ln .w{display:block;font:600 11px var(--m);color:var(--sub);letter-spacing:.06em}
 .ln.now{background:var(--s2)}
 .ln.now .w{color:var(--ac)}
-.ln.q{color:var(--sub)}
+.ln.q{color:var(--t)}
 .ln.past{color:var(--sub);opacity:.6}
 .lyrics .ln{font-size:18px;border-left:4px solid transparent;transition:background .2s,color .2s}
 /* ②〜④＝いま（これから）読む文は、背景と左の帯と文字の色で目立たせる */
@@ -220,3 +220,18 @@ body:has(#app.noTab) .toast{bottom:calc(var(--plh,132px) + 12px)}
 .jaLine:last-child{border-bottom:0}
 .jaLine .w{display:inline-block;min-width:64px;font:600 12px var(--m);color:var(--sub);margin-right:6px}
 .self .btn[aria-pressed="true"]{background:var(--ac);color:var(--ac-ink);border-color:var(--ac);font-weight:700}
+/* D1 の2段目（2026-12-02）：言葉と結果画面・①→② の道 */
+.ansl{display:flex;flex-direction:column;gap:2px;font-size:15px}
+.ansl b{font-size:17px}
+.dhead{font-size:12px;color:var(--sub);margin:0 0 6px 4px}
+.cue.hint{font:400 13px var(--f);color:var(--sub);min-height:0}
+.ln{border:1px solid var(--line);margin-bottom:6px}
+.lyrics .ln{border-left:4px solid var(--line)}
+.textlist .mk{display:inline-block;width:1.6em;font-weight:700}
+.textlist .mk.ok{color:var(--ac)}
+.textlist .mk.ng{color:var(--ng)}
+.textlist .mk.half{color:var(--t)}
+.frame input{margin:4px 6px}
+.self{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.self .sub{grid-column:1/-1}
+.endNext{background:var(--s);border:1px solid var(--line);border-radius:16px;padding:14px}
