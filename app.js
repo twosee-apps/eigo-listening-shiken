@@ -1,8 +1,13 @@
-// 英語リスニング 第1弾の本体（2026-11-23・全体設計 v3 §2・§5・§6・型の仕様 §4-2・§5）。
-// 素の JS（ビルドなし）。再生の作りは 04_試作\再生試作 を引き継ぐ＝audio 要素1つを使い回す・保存した音声は Blob で流す。
+// 英語リスニング 第1弾の本体（全体設計 v3 §2・§5・§6・型の仕様 §4-2・§5）。
+// 素の JS（ビルドなし）。audio 要素1つを使い回し、検証済みの音声を Blob で流す。
 "use strict";
-const APP_VER = "4ec8d7cca8";
+const APP_VER = "93440ca430";
 const KEY = "eigo-listening-v1";
+const DB_NAME = "eigo-listening-db";
+const DB_VER = 1;
+const STORE_NAME = "state";
+const MAIN_KEY = "main";
+const PRE_IMPORT_KEY = "pre-import";   // 取り込みで入れ替える前の記録（1世代だけ）
 const PACK_ID = "shizuoka";
 const MARKS = ["ア", "イ", "ウ", "エ"];
 const ACCENTS = [
@@ -27,35 +32,39 @@ const KINDS = [
   { key: "カレンダー", label: "カレンダー" },
   { key: "sz2", label: "スピーチ（記述）" },
 ];
-// 再生の速さ（既定は入試の放送〈1.0倍〉より速い 1.3倍＝11/23 夕の依頼で 1.1倍から上げた・初めてなら 0.9倍くらいから・本番も同じ既定）。
-// 既定は端末に書かない（S.settings.rate は利用者が選んだときだけ・rateMine の印つき）＝次に既定を変えても、選んでいない人には新しい既定が効く。
-// 前の版は既定の 1.1 を書いていた＝印の無い 1.1 は「選んでいない」とみなして読み込みで外す（印の無い 1.1 以外の値は選んだ値として残す）。
-// 範囲＝0.9〜2.0倍・0.1 刻みの12段（同じ日の追加の依頼＝右下のボタンからバーで選ぶ・字面の「1.1〜2.0・0.2 刻み」は 0.9 と 2.0 が選べない＝選択肢で聞いた答え）。
-// 全体設計 v3 §3 の「上限 1.5（それより上は合成音声が崩れる）」より上も選べる＝選択肢の答え。1.6 倍以上の聞こえ方は実機で見る。
-const RATES = Array.from({ length: 12 }, (_, i) => Math.round((0.9 + i * 0.1) * 10) / 10);
+// 再生の速さ（既定は 1.3倍。選ばれていない設定には書かず、印の無い旧 1.1 のみ読み込みで外す）。
+// 過去の試験版で保存できた 0.8倍も含めて 0.8〜2.0 を有効な保存値として保持する。
+const RATES = Array.from({ length: 13 }, (_, i) => Math.round((0.8 + i * 0.1) * 10) / 10);
 const RATE_DEFAULT = 1.3;
-// 📎 同じ夕の追加の依頼＝目盛りの付け替え：画面の「1.0倍」で実際は 1.3倍で流す（表示＝実際 ÷ RATE_BASE）。
-// 端末に保存するのは今までどおり「実際の再生の速さ」＝前に選んだ人の速さは変わらない（表示だけ 1.15倍 などになる）。
-// 目盛りは表示で 0.7〜1.5・0.1 刻み（実際 0.91〜1.95＝前の 0.9〜2.0 とほぼ同じ幅）。
-// 目盛りに「入試」の印は付けない（入試の放送が目盛りの何倍にあたるかは担保できない＝0.8 の下にあった印を外した）。
-// 上の RATES（実際の 0.9〜2.0）は、保存された値を寄せる範囲としてだけ残す（前の版で 2.0 を選んだ人も 2.0 のまま＝表示 1.54）。
 const RATE_BASE = 1.3;
 const DISP = Array.from({ length: 9 }, (_, i) => Math.round((0.7 + i * 0.1) * 10) / 10);
-// 今日の3問＝対話2＋スピーチ1（同じ日の追加の依頼・選択肢の答え）
+// 今日の3問＝対話2＋スピーチ1
 const TODAY_SZ1 = 2, TODAY_SZ2 = 1;
-// ご意見・不具合の報告（アプリの中から受け口＝Google Apps Script のウェブアプリへ送る）。
-// FEEDBACK_URL＝受け口の /exec。空のあいだは「送る」を出さず、端末に残すだけ。
-// 送るのは利用者が押したときだけ・1件ずつ・URL には何も載せない（POST の本文）。種類の文言は Code.gs の KINDS と一字一致。
 const FEEDBACK_URL = "https://script.google.com/macros/s/AKfycbxHeuV0mSIeXhw4huIgZM3hPXqRmoLTv4JlhpVbOn7rQCxPv6KgGkSKBzI8GcqSOxSP/exec";
 const FB_KINDS_Q = ["答え・解説がおかしい", "音声がおかしい", "文字のまちがい", "その他"];
 const FB_KINDS_SET = ["使い方が分からない", "動かない・おかしい", "こうしてほしい", "その他"];
 const FB_MAX = 200;
-// 画面の文（推敲した稿）
+// 旧試験版の 17 回構成（キャッシュ無しのオンライン利用者も最高点を引き継ぐため）
+const LEGACY_EXAM_IDS = {
+  1: ["sz1-001", "sz1-003", "sz1-006", "sz1-007", "sz2-001"], 2: ["sz1-002", "sz1-004", "sz1-013", "sz1-014", "sz2-003"],
+  3: ["sz1-010", "sz1-005", "sz1-008", "sz1-009", "sz2-005"], 4: ["sz1-011", "sz1-012", "sz1-019", "sz1-020", "sz2-008"],
+  5: ["sz1-017", "sz1-018", "sz1-015", "sz1-016", "sz2-010"], 6: ["sz1-023", "sz1-024", "sz1-025", "sz1-026", "sz2-012"],
+  7: ["sz1-029", "sz1-030", "sz1-021", "sz1-022", "sz2-015"], 8: ["sz1-031", "sz1-032", "sz1-033", "sz1-034", "sz2-017"],
+  9: ["sz1-027", "sz1-028", "sz1-037", "sz1-038", "sz2-019"], 10: ["sz1-039", "sz1-040", "sz1-035", "sz1-036", "sz2-022"],
+  11: ["sz1-043", "sz1-044", "sz1-045", "sz1-046", "sz2-024"], 12: ["sz1-041", "sz1-042", "sz1-049", "sz1-050", "sz2-026"],
+  13: ["sz1-051", "sz1-052", "sz1-047", "sz1-048", "sz2-029"], 14: ["sz1-055", "sz1-056", "sz1-057", "sz1-058", "sz2-031"],
+  15: ["sz1-053", "sz1-054", "sz1-061", "sz1-062", "sz2-033"], 16: ["sz1-063", "sz1-064", "sz1-059", "sz1-060", "sz2-036"],
+  17: ["sz1-067", "sz1-068", "sz1-069", "sz1-070", "sz2-038"]
+};
+// 画面の文
 const TXT = {
-  // 入試の放送が目盛りの何倍にあたるかは担保できない＝「（入試の放送はおよそ 0.8倍です）」と結果の行の同じ括弧を外した
   rateNote: "このアプリの 1.0倍は入試の放送より少し速くしてあります。速いと感じたら、自分に合う速さに変えてください。",
-  flowNote: "登録したスピーチを順番に流し、最後まで行ったら最初に戻ります（止めるまで続きます）。くり返しても次のスピーチに替わっても、速さは選んだままです。画面を消しても流れ続けるかは、スマホによって違います。",
-  shadowNote: "英文を1つ流したあと、同じ長さだけ音が止まります。その間に、聞いたとおりにまねして言ってください。最後の文まで行くと、最初からくり返します。流すのは、解いて台本を確かめた問題だけです。",
+  rateOff: "今の速さはそのままです。バーを動かすと、目盛りの速さに変わります。",
+  flowNote: "声には出さずに、②〜④を済ませたスピーチを聞き直す使い方です。登録したスピーチを順番に流し、最後まで行ったら最初に戻ります（止めるまで続きます）。速さは選んだままです。画面を消しても流れ続けるかは、スマホによって違います。",
+  stepRead: "英文と和訳を見比べて、意味を確かめます。▶ で通して聞くと、読まれている文に色が付きます。文を押すと、その1文だけ聞けます。",
+  stepOver: "これから読まれる文に色が付くので、英文を見ながら、音に重ねて声に出して読みます。「文ごとに間をあける」がオンのときは、1文ごとに同じ長さだけ音が止まるので、もう一度なぞって言えます。",
+  stepShadow: "英文を見ずに、音の少しあとを追いかけて言います。止まらずに最後まで流れ、終わったら数秒待ってから最初に戻ります。英文は「英文」のボタンで出したり消したりできます。",
+  modeName: { read: "② 読んで確かめる", over: "③ オーバーラッピング", shadow: "④ シャドーイング" },
   shadowEmpty: "まだ解いた問題がありません。練習で問題を解くと、ここに出ます。",
   approx: "この問題は音声から文の区切りを見つけられなかったので、区切る位置は目安です。",
   examRate: r => `選んだ速さ（いまは ${r}倍）のまま最後まで進みます。途中では変えられません。点数は速さに関係なく本番の記録として残します。`,
@@ -77,12 +86,36 @@ const TXT = {
   fbAllPart: n => `${n}件 届きました。残りは送れず、端末に残っています。つながったときにまた送れます。`,
   fbSavedLater: "端末に残しました。あとで設定の「まとめて送る」から送れます。",
   fbSending: "送っています…",
+  packBroken: n => `保存した音声のうち ${n}本が見つかりません。「保存し直す」を押すと、足りない分だけ取り直します（Wi-Fi で）。`,
+  verChanged: "問題が新しくなったため、この音声を流せません。ホームに戻って始め直してください。",
+  audioGone: "この音声を読み込めませんでした。ネットにつないで、ホームの「保存し直す」を押してください。",
+  stall: "音声が途中で止まりました。▶ を押すと、最初から流し直します。",
+  draftQ: id => `問題（${id}）の自己採点が途中です。`,
+  draftExam: no => `本番 NO.${no} の自己採点が途中です。`,
+  draftNote: "「記録して閉じる」を押すと、まだ採点していない質問は0点として記録します。",
+  draftGo: "続ける",
+  draftClose: "記録して閉じる",
+  boxEarly: "苦手の箱（早めの復習を含む）",
+  readOnlyTitle: "別のタブで開いているため、今は見るだけです。",
+  readOnlySub: "ここで続けると、前のタブの保存を止めて最新の状態から続けます。",
+  takeoverBtn: "このタブで続ける",
+  takeoverOk: "このタブで続けられるようにしました。",
+  lostOwner: "別のタブが操作を引き継いだため、この画面は見るだけになりました。",
+  lockFail: "操作を引き継げませんでした。少し待ってから、もう一度「このタブで続ける」を押してください。",
+  importBad: why => `この記録は読み込めません（${why}）。今の記録はそのままです。`,
+  importPh: "書き出した記録を貼り付け",
+  importReading: "ファイルを読んでいます…",
+  importReadFail: "ファイルを読めませんでした",
+  importRedo: "やめる",
+  saveFail: "記録を保存できませんでした（端末の空きを確かめてください）",
+  storageDown: "このブラウザでは記録を保存できないため、見るだけの状態になっています。",
 };
 
 // ---------- 小さな道具 ----------
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const abs = p => new URL(p, location.href).href;
+const togglePick = (cur, next, empty = null) => (cur === next ? empty : next);
 function ymd(d = new Date()) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
 function addDays(n) { const d = new Date(); d.setDate(d.getDate() + n); return ymd(d); }
 function mondayYmd() { const d = new Date(); const w = (d.getDay() + 6) % 7; d.setDate(d.getDate() - w); return ymd(d); }
@@ -103,44 +136,633 @@ function beep() {
   } catch (_) {}
 }
 function vibe(ms = 12) { try { navigator.vibrate && navigator.vibrate(ms); } catch (_) {} }
+function makeTabId() {
+  try { if (crypto.randomUUID) return crypto.randomUUID(); } catch (_) {}
+  return "t-" + fbRid();
+}
+const TAB_ID = makeTabId();
 
-// ---------- 記録（端末の localStorage） ----------
-function blank() { return { v: 1, settings: { accent: 0 }, rec: {}, flow: [], listen: {}, reports: [], today: null, pack: null }; }
-// 前の版が書いた既定の 1.1（rateMine の印が無い）＝選んでいない＝外して今の既定に（上の RATE_DEFAULT の注）。読み込みと記録の取り込みの両方で
-function fixOldRate(st) { if (st && typeof st === "object" && !st.rateMine && +st.rate === 1.1) delete st.rate; }
-let S = (() => {
+// ---------- 検証と記録の初期化・単一トランザクション保存（IndexedDB 1ストア1レコード） ----------
+function blank() { return { v: 1, settings: { accent: 0 }, rec: {}, flow: [], listen: {}, reports: [], exams: {}, today: null, pack: null, draft: null, draftEnd: 0, ansDone: [], rev: 1 }; }
+function cloneObj(x) { return JSON.parse(JSON.stringify(x)); }
+const isObj = v => v != null && typeof v === "object" && !Array.isArray(v);
+const isNum = v => typeof v === "number" && Number.isFinite(v);
+const isNonEmptyStr = v => typeof v === "string" && v.trim().length > 0;
+const isYmd = v => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v);
+const CONF_VALS = ["sure", "maybe", "exam"];
+const MODE_VALS = ["today", "box", "practice", "exam"];
+
+function hasAnsDone(s, id) {
+  return !!(id && isObj(s) && Array.isArray(s.ansDone) && s.ansDone.includes(id));
+}
+function markAnsDoneInto(s, id) {
+  if (!id || !isObj(s)) return;
+  s.ansDone = Array.isArray(s.ansDone) ? s.ansDone.filter(isNonEmptyStr) : [];
+  if (!s.ansDone.includes(id)) s.ansDone.push(id);
+  if (s.ansDone.length > 40) s.ansDone = s.ansDone.slice(-40);
+}
+function fixOldRate(st) {
+  if (!isObj(st)) return;
+  if ("rate" in st && !(isNum(st.rate) && st.rate > 0)) { delete st.rate; delete st.rateMine; }
+  if ("rateMine" in st && typeof st.rateMine !== "boolean") delete st.rateMine;
+  if (!st.rateMine && st.rate === 1.1) delete st.rate;
+  if (!("rate" in st)) delete st.rateMine;
+}
+function badRec(r, strict = false) {
+  if (!isObj(r)) return "形";
+  if (!Array.isArray(r.hist)) return "hist";
+  for (const h of r.hist) {
+    if (!isObj(h) || !isNum(h.t) || h.t < 0 || typeof h.ok !== "boolean") return "hist の中身";
+    if (h.pt != null && !(isNum(h.pt) && (!strict || (Number.isInteger(h.pt) && h.pt >= 0 && h.pt <= 6)))) return "hist の中身";
+    if (strict && ((h.conf != null && !CONF_VALS.includes(h.conf)) || (h.mode != null && !MODE_VALS.includes(h.mode)))) return "hist の中身";
+  }
+  for (const k of ["n", "ok", "last"]) if (r[k] != null && !(isNum(r[k]) && r[k] >= 0)) return k;
+  if (strict) {
+    if (!Number.isInteger(r.n) || r.n < 0 || !Number.isInteger(r.ok) || r.ok < 0 || r.ok > r.n) return "n/ok";
+    if (r.lastOk != null && typeof r.lastOk !== "boolean") return "lastOk";
+  }
+  if (r.box != null && !(isObj(r.box) && (strict ? Number.isInteger(r.box.stage) && r.box.stage >= 1 : isNum(r.box.stage)) && isYmd(r.box.due))) return "box";
+  return "";
+}
+const badExam = e => !(isObj(e)
+  && isNum(e.best) && Number.isInteger(e.best) && e.best >= 0 && e.best <= 14
+  && isNum(e.last) && Number.isInteger(e.last) && e.last >= 0 && e.last <= 14
+  && isNum(e.n) && Number.isInteger(e.n) && e.n >= 0
+  && (e.t == null || (isNum(e.t) && e.t >= 0))
+  && (e.rate == null || (isNum(e.rate) && e.rate > 0))
+  && (e.ids == null || (Array.isArray(e.ids) && e.ids.length === 5 && e.ids.every(x => isNonEmptyStr(x)))));
+const badToday = t => !(isObj(t) && isYmd(t.date) && Array.isArray(t.ids) && Array.isArray(t.done)
+  && [...t.ids, ...t.done].every(x => isNonEmptyStr(x)));
+const badDraft = d => !(isObj(d) && isNonEmptyStr(d.id) && isObj(d.inputs) && isObj(d.self)
+  && (d.rate == null || (isNum(d.rate) && d.rate > 0))
+  && (d.t == null || isNum(d.t))
+  && (d.ansId == null || isNonEmptyStr(d.ansId))
+  && (d.kind === "q" || (d.kind === "exam" && isNum(d.no) && Array.isArray(d.ids) && d.ids.length === 5 && d.ids.every(x => isNonEmptyStr(x))
+    && isNum(d.p1) && Array.isArray(d.res) && d.res.every(r => isObj(r) && isNonEmptyStr(r.id) && typeof r.ok === "boolean"))));
+function badImportSettings(st) {
+  if (st === undefined) return false;
+  if (!isObj(st)) return true;
+  if ("accent" in st && !(Number.isInteger(st.accent) && st.accent >= 0 && st.accent < ACCENTS.length)) return true;
+  if ("paper" in st && typeof st.paper !== "boolean") return true;
+  if ("rate" in st && !(isNum(st.rate) && st.rate >= 0.8 && st.rate <= 2.0)) return true;
+  if ("rateMine" in st && (typeof st.rateMine !== "boolean" || !("rate" in st))) return true;   // 速さの無い rateMine は値によらず断る
+  return false;
+}
+function badImportReport(r) {
+  if (!isObj(r)) return true;
+  if (typeof r.rid !== "string" || !/^[A-Za-z0-9_-]{8,40}$/.test(r.rid)) return true;
+  if (![...FB_KINDS_Q, ...FB_KINDS_SET].includes(r.kind)) return true;
+  if (r.from !== "問題" && r.from !== "設定") return true;
+  if (typeof r.id !== "string" || typeof r.text !== "string") return true;
+  if (!isNum(r.t) || r.t <= 0) return true;
+  if (typeof r.pack !== "string" || typeof r.shell !== "string") return true;
+  if (!isNum(r.sent) || r.sent < 0) return true;
+  return false;
+}
+
+// 取り込みの検査は、この関数1つ。直さずに断る＝壊れた所を見つけたら理由を返し、1か所も入れ替えない。
+// 返り値＝空文字なら受け付ける・文字があれば断る理由
+function recConflict(r) {
+  const okH = r.hist.filter(h => h.ok).length, ngH = r.hist.length - okH;
+  if (r.n === 0 && r.hist.length) return "解いた回数が0なのに履歴がある";
+  if (r.n > 0 && !r.hist.length) return "解いた回数が1以上なのに履歴がない";
+  if (r.hist.length > r.n || okH > r.ok || ngH > r.n - r.ok) return "履歴と回数・正解数が合わない";
+  if (r.lastOk != null && r.hist.length && r.lastOk !== r.hist[r.hist.length - 1].ok) return "最後の正解・不正解が履歴と合わない";
+  return "";
+}
+function examConflict(no, e) {
+  if (e.n === 0 && (e.best !== 0 || e.last !== 0)) return "回数が0なのに点数がある";
+  if (e.last > e.best) return "最後の点数が最高点より高い";
+  const ids = e.ids != null ? e.ids : legacyExamIds(no);
+  if (!ids) return "問題の組み合わせが記録にない";
+  if (ids.length !== 5 || new Set(ids).size !== 5) return "1回分の5問に同じ問題が2回以上入っている";   // 長さは badExam が先に5で見ている
+  if (!ids.every((id, k) => ITEMS[id] && ITEMS[id].type === (k < 4 ? "sz1-pick" : "sz2-fill"))) return "今のアプリにない問題が入っている";   // 位置の種類違いも、今のアプリの組に無い問題として同じ文
+  return "";
+}
+// 取り込みの確認の状態：importChecked＝1回目で検査を通した本文。ファイルの選び直し・本文の変更・「やり直す」で確認を解いて入力欄を戻す
+let importChecked = null;
+function importReset() {
+  importChecked = null;
+  const go = document.querySelector('[data-act="importGo"]'), rb = document.querySelector('[data-act="importRedo"]');
+  const txt = document.getElementById("ioTxt"), file = document.getElementById("ioFile");
+  if (go) { go.dataset.sure = ""; go.textContent = "読み込む（今の記録と入れ替え）"; }
+  if (rb) rb.hidden = true;
+  if (txt) txt.readOnly = false;
+  if (file) file.disabled = false;
+}
+function importProblem(x) {
+  if (!isObj(x) || x.app !== "eigo-listening") return "このアプリの記録ではありません";
+  if (x.ver !== 1) return "記録の形の版が違います";
+  const bad = [["rec", isObj], ["listen", isObj], ["settings", isObj], ["exams", isObj], ["flow", Array.isArray], ["reports", Array.isArray]]
+    .filter(([k, f]) => x[k] !== undefined && !f(x[k])).map(([k]) => k);
+  if (!isObj(x.rec) || bad.length) return bad.join("・") || "rec";
+  if (badImportSettings(x.settings)) return "settings の中身";
+  for (const [id, r] of Object.entries(x.rec)) {
+    if (!isNonEmptyStr(id)) return "rec の空の問題番号";
+    const why = badRec(r, true) || recConflict(r);
+    if (why) return `rec の ${id}：${why}`;
+  }
+  if (x.listen && Object.entries(x.listen).some(([k, v]) => !isYmd(k) || !isNum(v) || v < 0)) return "listen の中身";
+  if (x.flow && !x.flow.every(v => isNonEmptyStr(v))) return "flow の中身";
+  for (const [no, e] of Object.entries(x.exams || {})) {
+    if (!isExamNo(no) || badExam(e)) return `本番 ${no} の中身`;
+    const why = examConflict(no, e);
+    if (why) return `本番 ${no}：${why}`;
+  }
+  if (x.today != null && badToday(x.today)) return "today";
+  if (x.draft != null && badDraft(x.draft)) return "draft";
+  if (x.reports && x.reports.some(badImportReport)) return "reports の中身";
+  return "";
+}
+
+function cleanSettings(s) {
+  const o = {}; if (!isObj(s)) return o;
+  if (Number.isInteger(s.accent) && s.accent >= 0 && s.accent < ACCENTS.length) o.accent = s.accent;
+  if ("rate" in s) { o.rate = s.rate; if ("rateMine" in s) o.rateMine = s.rateMine; }
+  fixOldRate(o);
+  if (typeof s.paper === "boolean") o.paper = s.paper;
+  return o;
+}
+// 旧構成の回番号＝LEGACY_EXAM_IDS 自身のキーだけ（"toString" などの継承プロパティを旧構成と読まない）
+const legacyExamIds = no => Object.prototype.hasOwnProperty.call(LEGACY_EXAM_IDS, no) && Array.isArray(LEGACY_EXAM_IDS[no]) ? LEGACY_EXAM_IDS[no] : null;
+const isExamNo = no => typeof no === "string" && /^[1-9]\d{0,2}$/.test(no);
+function fillLegacyExamIds(exams) {
+  if (!isObj(exams)) return;
+  for (const [no, e] of Object.entries(exams)) {
+    const legacy = legacyExamIds(no);
+    if (isObj(e) && e.ids == null && legacy) e.ids = [...legacy];
+  }
+}
+// 表示用＝壊れていたら空で始める。書き込み用（sanitizeForWrite）＝例外をそのまま上げ、空の記録で上書きしない
+function sanitizeState(rawObj, rawText) {
+  try { return sanitizeForWrite(rawObj, rawText); }
+  catch (_) {
+    if (rawText) try { if (!localStorage.getItem(KEY + "-bak")) localStorage.setItem(KEY + "-bak", rawText); } catch (_) {}
+    return blank();
+  }
+}
+function sanitizeForWrite(rawObj, rawText) {
+  const b = blank();
+  {
+    // 形の違う記録（根が非オブジェクト・v≠1）から空を作らない＝書き込みの経路は例外で止める。空から作るのは legacyInitState の「旧キーが無い」ときだけ
+    if (!isObj(rawObj) || rawObj.v !== 1) throw new Error("bad state shape");
+    const s = Object.assign({}, b, cloneObj(rawObj));
+    let cut = 0;
+    for (const k of ["settings", "rec", "listen", "exams"]) if (!isObj(s[k])) { s[k] = b[k]; cut++; }
+    for (const k of ["flow", "reports", "ansDone"]) if (!Array.isArray(s[k])) { s[k] = b[k]; cut++; }
+    for (const [id, r] of Object.entries(s.rec)) { if (!isNonEmptyStr(id) || badRec(r)) { delete s.rec[id]; cut++; } }
+    for (const [k, v] of Object.entries(s.listen)) { if (!isYmd(k) || !isNum(v) || v < 0) { delete s.listen[k]; cut++; } }
+    s.flow = s.flow.filter(x => isNonEmptyStr(x));
+    s.ansDone = s.ansDone.filter(x => isNonEmptyStr(x)).slice(-40);
+    // 本番の成績は1行ずつ：回番号が数字でない・中身が壊れている・ids が無く旧構成にも無い行だけ外す（全部を空にしない）
+    for (const [k, e] of Object.entries(s.exams)) {
+      if (!isExamNo(k) || badExam(e) || (e.ids == null && !legacyExamIds(k))) { delete s.exams[k]; cut++; }
+    }
+    fillLegacyExamIds(s.exams);
+    if (s.today != null && badToday(s.today)) s.today = null;
+    if (s.draft != null && !isObj(s.draft)) s.draft = null;
+    if (s.draft != null && isObj(s.draft) && "rate" in s.draft && s.draft.rate != null && !(isNum(s.draft.rate) && s.draft.rate > 0)) {
+      s.draft.rate = null;   // 不正な draft.rate のみ無効化し、途中の解答状態は残す
+    }
+    if (s.draft != null && badDraft(s.draft)) s.draft = null;
+    if (s.draftEnd != null && !isNum(s.draftEnd)) s.draftEnd = 0;
+    if (s.draft && (s.draft.t || 0) <= (s.draftEnd || 0)) s.draft = null;
+    s.settings = cleanSettings(s.settings);
+    s.reports = fbFixAll(s.reports);
+    if (!isObj(s.pack) || typeof s.pack.cache !== "string") s.pack = null;
+    if (!isNum(s.rev) || s.rev < 1) s.rev = 1;
+    if (cut && rawText) try { if (!localStorage.getItem(KEY + "-bak")) localStorage.setItem(KEY + "-bak", rawText); } catch (_) {}
+    return s;
+  }
+}
+
+// 旧 localStorage からの移行の元。旧キーが本当に無いときだけ空から作る。読めない・解析できない・形が違うときは例外＝書かずに止める
+function legacyInitState() {
+  const rawText = localStorage.getItem(KEY);   // 読み取りの例外はそのまま上げる（旧記録があるか分からない＝書かない）
+  if (rawText == null) return blank();
+  return sanitizeForWrite(JSON.parse(rawText), rawText);   // 解析の失敗・v≠1 も例外（-bak は呼び出し側の sanitizeState が残す）
+}
+
+let S = blank();
+let isOwner = false;
+let storageReady = false;
+let storageErr = false;
+let dbPromise = null;
+let dbInst = null;
+let txQueue = Promise.resolve();
+let ownerLockAbort = null;
+let bc = null;
+try { if ("BroadcastChannel" in window) bc = new BroadcastChannel("eigo-listening-sync"); } catch (_) {}
+
+function openDb() {
+  if (dbPromise) return dbPromise;
+  dbPromise = new Promise((res, rej) => {
+    if (!("indexedDB" in window)) { rej(new Error("no idb")); return; }
+    const req = indexedDB.open(DB_NAME, DB_VER);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME);
+    };
+    req.onsuccess = () => { dbInst = req.result; res(dbInst); };
+    req.onerror = () => rej(req.error || new Error("idb open failed"));
+    req.onblocked = () => rej(new Error("idb blocked"));
+  });
+  return dbPromise;
+}
+function idbGet(store, key) {
+  return new Promise((res, rej) => {
+    const r = store.get(key);
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error || new Error("idb get failed"));
+  });
+}
+function idbPut(store, val, key) {
+  return new Promise((res, rej) => {
+    const r = store.put(val, key);
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error || new Error("idb put failed"));
+  });
+}
+async function runTx(mode, fn) {
+  const db = await openDb();
+  return new Promise((res, rej) => {
+    let settled = false, fnErr = null, outVal;
+    const tx = db.transaction([STORE_NAME], mode);
+    const store = tx.objectStore(STORE_NAME);
+    tx.oncomplete = () => { if (!settled) { settled = true; res(outVal); } };
+    tx.onabort = () => { if (!settled) { settled = true; rej(fnErr || tx.error || new Error("tx aborted")); } };
+    tx.onerror = () => { if (!settled) { settled = true; rej(fnErr || tx.error || new Error("tx error")); } };
+    Promise.resolve().then(() => fn(store, tx)).then(v => { outVal = v; }, err => {
+      fnErr = err;
+      try { tx.abort(); } catch (_) { if (!settled) { settled = true; rej(err); } }
+    });
+  });
+}
+function queuedTx(mode, fn) {
+  const p = txQueue.then(() => runTx(mode, fn), () => runTx(mode, fn));
+  txQueue = p.catch(() => {});
+  return p;
+}
+
+const hasLocks = () => !!(navigator.locks && navigator.locks.request);
+function releaseOwnerLock() {
+  if (ownerLockAbort) { try { ownerLockAbort(); } catch (_) {} ownerLockAbort = null; }
+}
+function acquireOwnerLock(id) {
+  releaseOwnerLock();
+  if (!(navigator.locks && navigator.locks.request)) return Promise.resolve(false);
+  return new Promise(resolve => {
+    let settled = false;
+    const done = ok => { if (!settled) { settled = true; resolve(ok); } };
+    try {
+      navigator.locks.request("eigo-owner-" + id, () => new Promise(release => {
+        ownerLockAbort = release;
+        done(true);
+      })).catch(() => done(false));
+    } catch (_) { done(false); }
+  });
+}
+async function claimDeadOwner(otherId) {
+  if (otherId === TAB_ID) return null;
+  if (!hasLocks()) return null;   // locks 非対応時は安全側（明示引継に倒す）
+  if (!otherId) {   // 所有者なし（前のタブがロックを取れずに作った記録）＝自分のロックを持っているので、そのまま所有者になる
+    try {
+      return await queuedTx("readwrite", async store => {
+        const latest = await idbGet(store, MAIN_KEY);
+        if (!latest || latest.owner) return latest;
+        const next = sanitizeForWrite(latest);
+        next.owner = TAB_ID; next.ownerAt = Date.now(); next.rev = (latest.rev || 0) + 1;
+        await idbPut(store, next, MAIN_KEY);
+        return next;
+      });
+    } catch (_) { return null; }
+  }
   try {
-    const x = JSON.parse(localStorage.getItem(KEY) || "null");
-    if (x && x.v === 1) {   // 欄の型が壊れていても起動はできるように、壊れた欄だけ空に戻す
-      const s = Object.assign(blank(), x), b = blank();
-      for (const k of ["settings", "rec", "listen"]) if (!s[k] || typeof s[k] !== "object" || Array.isArray(s[k])) s[k] = b[k];
-      for (const k of ["flow", "reports"]) if (!Array.isArray(s[k])) s[k] = b[k];
-      fixOldRate(s.settings);
-      s.reports = fbFixAll(s.reports);
-      return s;
+    return await navigator.locks.request("eigo-owner-" + otherId, { ifAvailable: true }, async lock => {
+      if (!lock) return null;
+      return queuedTx("readwrite", async store => {
+        const latest = await idbGet(store, MAIN_KEY);
+        if (!latest || latest.owner !== otherId) return latest;
+        const next = sanitizeForWrite(latest);
+        next.owner = TAB_ID;
+        next.ownerAt = Date.now();
+        next.rev = (latest.rev || 0) + 1;
+        await idbPut(store, next, MAIN_KEY);
+        return next;
+      });
+    });
+  } catch (_) { return null; }
+}
+function notifySync(type) {
+  try { if (bc) bc.postMessage({ type, owner: S.owner || TAB_ID, rev: S.rev || 1, from: TAB_ID }); } catch (_) {}
+}
+function syncViewFromState() {
+  if (!PACK) return false;
+  let changed = false;
+  if (V.name === "q" && V.st) {
+    const it = curItem();
+    if (V.st.ansId && hasAnsDone(S, V.st.ansId)) {
+      if (!V.st.done || !V.st.recorded) changed = true;
+      V.st.done = true; V.st.recorded = true;
+    } else if (it && it.type === "sz2-fill" && V.st.draftT && (S.draftEnd || 0) >= V.st.draftT && !(S.draft && S.draft.t === V.st.draftT)) {
+      if (!V.st.done || !V.st.recorded) changed = true;
+      V.st.done = true; V.st.recorded = true;
+    }
+  } else if (V.name === "examEnd" && V.draftT && (S.draftEnd || 0) >= V.draftT && !(S.draft && S.draft.t === V.draftT)) {
+    if (!V.saved || !V.sz1Recorded) changed = true;
+    V.saved = true; V.sz1Recorded = true;
+  }
+  return changed;
+}
+function handleOwnerLost(cur) {
+  const wasOwner = isOwner;
+  isOwner = false;
+  releaseOwnerLock();
+  ratePreview = null; pendingRate = null;
+  S = sanitizeState(cur);
+  syncViewFromState();
+  applyRate();
+  rateFix = 0; syncRateUi();   // 再生の速さと画面の表示（バー・倍率）を確定値にそろえ、バーは動かせなくする
+  document.querySelectorAll("input[data-rate]").forEach(i => { i.disabled = true; });
+  if (V.name === "exam") {
+    examTok++; stopAudio(); keepAwake(false);
+    V.paused = true; V.lostOwner = true;
+    mountPlayer(vPlayer()); paintPlayer();
+  }
+  if (wasOwner) toast(TXT.lostOwner, 4000);
+  if (PACK) {
+    if (!inQuestion() && V.name !== "settings") render();
+    else renderBannerOnly();
+  }
+}
+function renderBannerOnly() {
+  const b = document.getElementById("roBanner");
+  if (b) { b.outerHTML = vRoBanner(); return; }
+  const app = $("#app");
+  if (app && !isOwner) {
+    const h = vRoBanner();
+    if (h) app.insertAdjacentHTML("afterbegin", h);
+  }
+}
+
+async function initStorage() {
+  try {
+    await openDb();
+    // Web Locks が使えるのにロックを取れなかったら、所有者にならない（読むだけ＋「このタブで続ける」で取り直す）
+    const lockOk = (await acquireOwnerLock(TAB_ID)) || !hasLocks();
+    let cur = await queuedTx("readwrite", async store => {
+      let existing = await idbGet(store, MAIN_KEY);
+      if (existing && isObj(existing) && existing.v === 1) return existing;
+      if (existing != null) throw new Error("bad main");   // 形の違う記録を上書きしない（書かずに読むだけで起動）
+      // 未作成のときだけ、旧 localStorage から1回限り原子的に取り込む（旧キーは残す）。ロックを取れないタブは書かない
+      if (!lockOk) return null;
+      const init = legacyInitState();
+      init.owner = TAB_ID;
+      init.ownerAt = Date.now();
+      init.migratedFromV1 = true;
+      init.rev = 1;
+      await idbPut(store, init, MAIN_KEY);
+      return init;
+    });
+    if (!cur) {
+      // 未移行でロックが取れない＝旧記録を読むだけで表示する。移行は「このタブで続ける」が書き込みのトランザクションの中で行う（takeoverOwner）
+      let rawText = null, rawObj = null;
+      try { rawText = localStorage.getItem(KEY); rawObj = JSON.parse(rawText || "null"); } catch (_) {}
+      S = sanitizeState(rawObj, rawText);
+      isOwner = false;
+      releaseOwnerLock();
+      storageReady = true;
+      storageErr = false;
+      return;
+    }
+    if (lockOk && cur.owner !== TAB_ID) {
+      const claimed = await claimDeadOwner(cur.owner);
+      if (claimed) cur = claimed;
+      else {
+        try {
+          const latest = await queuedTx("readonly", store => idbGet(store, MAIN_KEY));
+          if (latest && isObj(latest)) cur = latest;
+        } catch (_) {}
+      }
+    }
+    S = sanitizeState(cur);
+    isOwner = cur.owner === TAB_ID;
+    if (!isOwner) releaseOwnerLock();
+    storageReady = true;
+    storageErr = false;
+  } catch (_) {
+    releaseOwnerLock();
+    // IDB 利用不可時は旧キーを直接破壊せず安全側（保存不可）として起動
+    let rawText = null, rawObj = null;
+    try { rawText = localStorage.getItem(KEY); rawObj = JSON.parse(rawText || "null"); } catch (_) {}
+    S = sanitizeState(rawObj, rawText);
+    isOwner = false;
+    storageReady = false;
+    storageErr = true;
+  }
+}
+
+// 保存の確定待ちの関門：保存（IDB のトランザクション）が確定するまで、画面の押す操作（data-act・下のタブ）は無視する。
+// 個々の画面に分岐を足さず、「確定してから次へ」を1か所でそろえる。IDB が止まったときに画面ごと固まらないよう、5秒で関門は開く
+let busyN = 0, busyAt = 0;
+const uiBusy = () => busyN > 0 && Date.now() - busyAt < 5000;
+async function commitState(mutator, opts = {}) {
+  if (opts.silent) return commitStateInner(mutator, opts);   // 裏の更新（checkSaved など）は関門を数えない＝押した操作を止めない
+  busyN++; busyAt = Date.now();
+  try { return await commitStateInner(mutator, opts); }
+  finally { busyN = Math.max(0, busyN - 1); }
+}
+async function commitStateInner(mutator, opts) {
+  if (storageErr || !storageReady) {
+    if (!opts.silent) toast(TXT.storageDown);
+    return { ok: false, reason: "unavailable" };
+  }
+  if (!isOwner && !opts.allowForce) {
+    if (!opts.silent) toast(TXT.readOnlyMsg);
+    return { ok: false, reason: "not_owner" };
+  }
+  try {
+    let outcome = null;
+    const saved = await queuedTx("readwrite", async (store, tx) => {
+      let cur = await idbGet(store, MAIN_KEY);
+      // 未移行（ロックが取れずに読むだけで起動したタブ）の引き継ぎだけ、同じトランザクションの中で記録の有無を確かめてから旧 localStorage から作る
+      if (cur == null && opts.allowForce) cur = Object.assign(legacyInitState(), { rev: 0, migratedFromV1: true });
+      if (!cur || !isObj(cur)) throw new Error("missing state");
+      if (!opts.allowForce && cur.owner !== TAB_ID) {
+        outcome = { ok: false, reason: "lost_owner", cur };
+        return null;
+      }
+      const next = sanitizeForWrite(cur);
+      next.owner = TAB_ID;
+      next.ownerAt = cur.ownerAt || Date.now();
+      next.migratedFromV1 = true;
+      const keep = await mutator(next, cur, store);   // store＝同じトランザクションで別キーへ書く必要があるときだけ使う（取り込みの1世代退避）
+      if (keep === false) {
+        outcome = { ok: true, aborted: true, state: next };
+        return null;
+      }
+      next.rev = (cur.rev || 0) + 1;
+      await idbPut(store, next, MAIN_KEY);
+      outcome = { ok: true, state: next };
+      return next;
+    });
+    if (outcome && outcome.reason === "lost_owner") {
+      handleOwnerLost(outcome.cur);
+      return outcome;
+    }
+    if (saved) {
+      S = saved;
+      isOwner = true;
+      notifySync("update");
+      return { ok: true, state: saved };
+    }
+    return outcome || { ok: false, reason: "aborted" };
+  } catch (_) {
+    if (!opts.silent) toast(TXT.saveFail);
+    return { ok: false, reason: "io_error" };
+  }
+}
+
+async function takeoverOwner() {
+  if (storageErr || !storageReady) { toast(TXT.storageDown); return false; }
+  const hadOwner = isOwner;
+  if (!(await acquireOwnerLock(TAB_ID)) && hasLocks()) { toast(TXT.lockFail, 4000); return false; }   // 取れなければ書かない
+  const doTake = () => commitState(next => {
+    next.owner = TAB_ID;
+    next.ownerAt = Date.now();
+  }, { allowForce: true });
+  // 元のタブが音声を保存している間は引き継がない（同じロックが空いているときだけ書く）
+  let res;
+  if (hasLocks()) {
+    try { res = await navigator.locks.request(PACK_SAVE_LOCK, { ifAvailable: true }, lock => lock ? doTake() : null); }
+    catch (_) { res = null; }
+    if (!res) { toast(TXT.lockFail, 4000); if (!hadOwner) releaseOwnerLock(); return false; }
+  } else res = await doTake();
+  if (!res.ok) {
+    if (!hadOwner) releaseOwnerLock();
+    return false;
+  }
+  notifySync("takeover");
+  toast(TXT.takeoverOk);
+  if (!inQuestion()) {
+    try { await loadPack(false); } catch (_) {}
+  } else if (S.pack && PLAY_CACHE !== S.pack.cache) {
+    reloadPackLater = true;
+  }
+  render();
+  return true;
+}
+
+async function reconcileState() {
+  if (!storageReady || storageErr) return;
+  try {
+    const cur = await queuedTx("readonly", store => idbGet(store, MAIN_KEY));
+    if (!cur || !isObj(cur)) return;
+    if (cur.owner !== TAB_ID) {
+      const changed = isOwner || (cur.rev || 0) > (S.rev || 0);
+      if (changed) handleOwnerLost(cur);
+      return;
+    }
+    if ((cur.rev || 0) > (S.rev || 0)) {
+      const prevPack = S.pack && S.pack.cache;
+      S = sanitizeState(cur);
+      const synced = syncViewFromState();
+      if (!pendingRate) { ratePreview = null; applyRate(); }
+      const nextPack = S.pack && S.pack.cache;
+      if (prevPack !== nextPack) {
+        if (inQuestion()) reloadPackLater = true;
+        else { try { await loadPack(false); } catch (_) {} }
+      }
+      const activeEl = document.activeElement;
+      const keepFocus = activeEl && (activeEl.matches("input[data-rate], textarea, input[data-in]"));
+      if (PACK && ((synced && !keepFocus) || (!inQuestion() && V.name !== "settings" && !keepFocus))) render();
     }
   } catch (_) {}
-  return blank();
-})();
-let saveTimer = null;
-// 間引きは「最初に頼まれてから 400ms 後に1回」（頼まれるたびに延ばさない＝再生中の 250ms ごとの聞いた時間でも書ける）
-function save(now) {
-  const go = () => { saveTimer = null; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (_) { toast("記録を保存できませんでした（端末の空きを確かめてください）"); } };
-  if (now) { clearTimeout(saveTimer); go(); }
-  else if (!saveTimer) saveTimer = setTimeout(go, 400);
 }
+if (bc) {
+  bc.addEventListener("message", e => {
+    const d = e.data;
+    if (!d || d.from === TAB_ID) return;
+    reconcileState();
+  });
+}
+
+// 連続書き込み（聞いた時間・スライダードラッグ中の仮保持）を間引いて IDB へ確定する
+let saveTimer = null, pendingListenSec = {}, pendingRate = null, ratePreview = null;
+function scheduleSave() {
+  if (!isOwner || storageErr || !storageReady) return;
+  if (!saveTimer) saveTimer = setTimeout(() => { flushPending(); }, 400);
+}
+async function flushPending() {
+  if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; }
+  const secPatch = pendingListenSec; pendingListenSec = {};
+  const ratePatch = pendingRate; pendingRate = null;
+  if (!Object.keys(secPatch).length && !ratePatch) return true;
+  const res = await commitState(s => {
+    for (const [k, d] of Object.entries(secPatch)) {
+      if (isYmd(k) && isNum(d) && d > 0) s.listen[k] = (s.listen[k] || 0) + d;
+    }
+    if (ratePatch && isNum(ratePatch.rate) && ratePatch.rate > 0) {
+      s.settings.rate = clampRate(ratePatch.rate);
+      s.settings.rateMine = true;
+    }
+  }, { silent: true });
+  if (res.ok) {
+    if (ratePatch && !pendingRate) { ratePreview = null; syncRateUi(); }
+    return true;
+  }
+  if (res.reason !== "lost_owner") {
+    for (const [k, d] of Object.entries(secPatch)) {
+      if (isYmd(k) && isNum(d) && d > 0) pendingListenSec[k] = (pendingListenSec[k] || 0) + d;
+    }
+    if (ratePatch && !pendingRate) {
+      ratePreview = null; rateFix = 0; applyRate(); syncRateUi();
+      if (res.reason === "unavailable") toast(TXT.storageDown);
+      else if (res.reason !== "not_owner") toast(TXT.saveFail);
+    }
+  }
+  return false;
+}
+function syncSaveOnLeave(extraMutator, onCommitted) {
+  if (!isOwner || storageErr || !storageReady) return;
+  const secPatch = pendingListenSec; pendingListenSec = {};
+  const ratePatch = pendingRate; pendingRate = null;
+  const hasPatch = Object.keys(secPatch).length || ratePatch || extraMutator;
+  if (!hasPatch) return;
+  const write = db => {
+    let wrote = false;
+    const tx = db.transaction([STORE_NAME], "readwrite");
+    tx.oncomplete = () => { if (wrote && onCommitted) try { onCommitted(); } catch (_) {} };
+    const store = tx.objectStore(STORE_NAME);
+    const r = store.get(MAIN_KEY);
+    r.onsuccess = () => {
+      const cur = r.result;
+      if (!cur || cur.owner !== TAB_ID) return;
+      const next = sanitizeForWrite(cur);
+      for (const [k, d] of Object.entries(secPatch)) if (isYmd(k) && isNum(d) && d > 0) next.listen[k] = (next.listen[k] || 0) + d;
+      if (ratePatch && isNum(ratePatch.rate) && ratePatch.rate > 0) { next.settings.rate = clampRate(ratePatch.rate); next.settings.rateMine = true; }
+      if (extraMutator && extraMutator(next) === false && !Object.keys(secPatch).length && !ratePatch) return;
+      next.rev = (cur.rev || 0) + 1;
+      store.put(next, MAIN_KEY);
+      wrote = true;
+    };
+  };
+  try {
+    if (dbInst) write(dbInst);
+    else openDb().then(write).catch(() => {});
+  } catch (_) {}
+}
+
 // ---------- ご意見・不具合の報告 ----------
-// 1件の形：{rid, id(問題の番号 or ""), t, kind, text, pack, shell, from:"問題"|"設定", sent: 0|送った時刻}
-function fbRid() {   // 受け口が二重に入れないための番号（20字・[0-9a-z]）
+function fbRid() {
   const a = "0123456789abcdefghijklmnopqrstuvwxyz";
   let s = "";
   try { for (const x of crypto.getRandomValues(new Uint8Array(40))) { if (x < 252) s += a[x % 36]; if (s.length === 20) break; } } catch (_) {}
   while (s.length < 20) s += a[Math.floor(Math.random() * 36)];
   return s;
 }
-// 古い報告（rid が無い＝この仕組みより前の版で残したもの）と、記録の読み込みで入った報告を今の形にそろえる
 function fbFix(r) {
-  if (!r || typeof r !== "object" || Array.isArray(r)) return null;
+  if (!isObj(r)) return null;
   const x = Object.assign({}, r);
   if (typeof x.rid !== "string" || !/^[A-Za-z0-9_-]{8,40}$/.test(x.rid)) x.rid = fbRid();
   if (![...FB_KINDS_Q, ...FB_KINDS_SET].includes(x.kind)) x.kind = "その他";
@@ -153,15 +775,12 @@ function fbFix(r) {
   return x;
 }
 function fbFixAll(list) { return (Array.isArray(list) ? list : []).map(fbFix).filter(Boolean); }
-// 端末の種類は3つだけ（機種名は送らない）。iPad と、触れる Mac（iPadOS の Safari）は iPhone に入れる
 function fbDev() {
   const ua = navigator.userAgent || "";
   if (/Android/i.test(ua)) return "Android";
   if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return "iPhone";
   return "PC";
 }
-// 1件を送る（押したときだけ呼ぶ）。返り値＝"ok"｜"closed"｜"limit"｜"fail"（つながらない・15秒・受け口の不調）
-// 文字列の body＝text/plain＝事前の問い合わせ（preflight）が出ない。資格情報は付けない。
 async function fbSend(r) {
   if (!FEEDBACK_URL) return "fail";
   if (r.sent) return "ok";
@@ -172,7 +791,15 @@ async function fbSend(r) {
     const body = { app: "sl-jhs", id: r.rid, from: r.from, kind: r.kind, text: (r.text.trim() || "（ひとことなし）").slice(0, FB_MAX), q: r.id || "", pack: r.pack, shell: r.shell, dev: fbDev(), t: r.t };
     const res = await fetch(FEEDBACK_URL, { method: "POST", body: JSON.stringify(body), credentials: "omit", cache: "no-store", redirect: "follow", signal: ctl ? ctl.signal : undefined });
     const j = await res.json();
-    if (j && j.ok === true) { r.sent = Date.now(); save(true); return "ok"; }
+    if (j && j.ok === true) {
+      const sentAt = Date.now();
+      const c = await commitState(s => {
+        const m = (s.reports || []).find(x => x.rid === r.rid);
+        if (m) m.sent = sentAt;
+      }, { silent: true });
+      if (c.ok) r.sent = sentAt;
+      return "ok";
+    }
     return j && (j.reason === "closed" || j.reason === "limit") ? j.reason : "fail";
   } catch (_) { return "fail"; }
   finally { if (timer) clearTimeout(timer); }
@@ -188,16 +815,18 @@ function applyAccent() {
 }
 
 // 苦手の箱（全体設計 §5）：間違えた・「たぶん」で正解＝翌日、箱の中で「たぶん」正解＝3日後、「自信あり」で正解＝抜ける。
-function record(id, ok, conf, mode, extra) {
-  const r = S.rec[id] || (S.rec[id] = { n: 0, ok: 0, hist: [], box: null });
-  r.n++; if (ok) r.ok++;
+function addRecordTo(s, id, ok, conf, mode, extra) {
+  const r = s.rec[id] || (s.rec[id] = { n: 0, ok: 0, hist: [], box: null });
+  r.n = (r.n || 0) + 1; if (ok) r.ok = (r.ok || 0) + 1;
   r.last = Date.now(); r.lastOk = ok;
-  r.hist.push(Object.assign({ t: r.last, ok, conf, mode }, extra || {}));
-  if (r.hist.length > 20) r.hist = r.hist.slice(-20);
+  r.hist.push(Object.assign({ t: r.last, ok, conf, mode }, extra || {}));   // 履歴は切らない（21回目で最初の1件を消さない・今週の数も履歴から数える）
   if (!ok) r.box = { stage: 1, due: addDays(1) };
   else if (conf === "maybe") r.box = r.box ? { stage: 2, due: addDays(3) } : { stage: 1, due: addDays(1) };
   else if (conf === "sure") r.box = null;
-  save(true);   // 答えの記録はその場で書き切る（閉じられても消えない）
+}
+async function record(id, ok, conf, mode, extra) {
+  const res = await commitState(s => addRecordTo(s, id, ok, conf, mode, extra));
+  return res.ok;
 }
 function inBox(id) { const r = S.rec[id]; return !!(r && r.box); }
 function isDue(id) { const r = S.rec[id]; return !!(r && r.box && r.box.due <= ymd()); }
@@ -207,7 +836,11 @@ let listenTick = null;
 function addListen() {
   if (listenTick == null) return;
   const now = performance.now(), d = Math.min(2, (now - listenTick) / 1000); listenTick = now;
-  const k = ymd(); S.listen[k] = (S.listen[k] || 0) + d; save();
+  if (!isOwner || d <= 0) return;
+  const k = ymd();
+  S.listen[k] = (S.listen[k] || 0) + d;
+  pendingListenSec[k] = (pendingListenSec[k] || 0) + d;
+  scheduleSave();
 }
 function weekStats() {
   const mon = mondayYmd();
@@ -217,144 +850,434 @@ function weekStats() {
   return { min: Math.round(sec / 60), n };
 }
 
-// ---------- 問題パック ----------
-let PACK = null, ITEMS = {}, REMOTE = null;
-// キャッシュの名前はアプリ固有の頭（eigo-）をつける＝GitHub Pages の同じオリジンのほかのアプリ（再生試験の shell-v3 など）と消し合わない
-const cacheName = ver => `eigo-pack-${PACK_ID}-${ver}`;
-const isOurPackCache = k => k.startsWith(`eigo-pack-${PACK_ID}-`) || k.startsWith(`pack-${PACK_ID}-`);   // 後ろは頭をつける前の名前（開発中の保存）
-async function loadPack() {
-  if (S.pack && "caches" in window) {
-    try {
-      const c = await caches.open(S.pack.cache);
-      const r = await c.match(abs(`packs/${PACK_ID}/pack.json`));
-      if (r) { setPack(await r.json()); return; }
-    } catch (_) {}
-    S.pack = null; save(true);   // 保存が消えていた（iPhone は保証されない）＝取り直せる
+// ---------- タイムアウト付き取得（応答ヘッダだけでなく本文読み込み完了まで制限） ----------
+async function fetchTimed(url, opts, ms, bodyReader) {
+  const ac = typeof AbortController === "function" ? new AbortController() : null;
+  const t = ac ? setTimeout(() => ac.abort(), ms) : null;
+  try {
+    const res = await fetch(url, Object.assign({}, opts, ac ? { signal: ac.signal } : {}));
+    const val = bodyReader ? await bodyReader(res) : res;
+    return { res, val };
+  } finally {
+    if (t) clearTimeout(t);
   }
-  const r = await fetch(`packs/${PACK_ID}/pack.json`, { cache: "no-cache" });
+}
+
+// ---------- 問題パック ----------
+let PACK = null, ITEMS = {}, REMOTE = null, AUDIO = {};
+let PLAY_CACHE = null;
+const cacheName = ver => `eigo-pack-${PACK_ID}-${ver}`;
+const isOurPackCache = k => k.startsWith(`eigo-pack-${PACK_ID}-`) || k.startsWith(`pack-${PACK_ID}-`);
+async function loadPack(prune) {
+  const wantPack = S.pack;
+  if (wantPack && "caches" in window) {
+    try {
+      if (await caches.has(wantPack.cache)) {
+        const r = await (await caches.open(wantPack.cache)).match(abs(`packs/${PACK_ID}/pack.json`));
+        if (r) {
+          const p = await r.json();
+          if (inQuestion()) { deferredPack = { p, cache: wantPack.cache }; return; }
+          setPack(p, wantPack.cache);
+          if (prune) pruneCaches(true);
+          checkSaved();
+          return;
+        }
+      }
+    } catch (_) {}
+    if (isOwner) await commitState(s => { if (s.pack && s.pack.cache === wantPack.cache) s.pack = null; }, { silent: true });
+  }
+  const { res: r, val: p } = await fetchTimed(`packs/${PACK_ID}/pack.json`, { cache: "no-cache" }, 15000, async res => {
+    if (!res.ok) throw new Error("pack.json " + res.status);
+    return res.json();
+  });
   if (!r.ok) throw new Error("pack.json " + r.status);
-  setPack(await r.json());
+  if (inQuestion()) { deferredPack = { p, cache: null }; return; }
+  setPack(p, null);
 }
-function setPack(p) {
-  PACK = p; ITEMS = {};
-  for (const it of p.items) ITEMS[it.id] = it;
+const LEGACY_EXAM_PACKS = ["p-c54016d2bcc4", "p-460df7e72b87"];
+const LEGACY_AUDIO_HASHES = {
+  "audio/sz1-001.m4a": "f0e0bb9aa254cd2a12511a0c0ddc846d2b6febf77bfd23700e81ecaf6ee062d5",
+  "audio/sz1-002.m4a": "f7314b1c61224a24c03f8a378827bff73631ccb95c229f6861a8344032be3388",
+  "audio/sz1-003.m4a": "335790490ef19a2216c504ce77291dac8304090a00ff9f7a5e89c0eabdf033ba",
+  "audio/sz1-004.m4a": "e0aeff1efebf0399fa9c41fa8f9fa54a9a4fcfc3545a3706e356014b4ad46f1c",
+  "audio/sz1-005.m4a": "515c3812ee7f3f47ba9587ef1a329e20233b64a36d5722b250a3a79c27878313",
+  "audio/sz1-006.m4a": "5dd070729fdeac34ef7cc5dbf9a77742413e04b78e9f791b3139430786242fbb",
+  "audio/sz1-007.m4a": "84e8202ea8ed7bb88ea7e92a6b2566a8b928c13cd173bd29d1da0459a6b621a2",
+  "audio/sz1-008.m4a": "91c35dd3d7d1039a723b64d624ad5f90b32f46bc4ce637db312b591f68966405",
+  "audio/sz1-009.m4a": "c26a9a5a5377272a0bb9c5607d60a7eeab5dceb58d73b6053054d26a2eea9a78",
+  "audio/sz1-010.m4a": "73adada95e374f80aea72d02115dade051bee3148283c81ee7f589641ca567d9",
+  "audio/sz1-011.m4a": "78370b52e0753a2072a0dedbc2d796a0020e85588e094f4a2c773a05ae5c0fc8",
+  "audio/sz1-012.m4a": "f849322151cfe5d305729118fce130fe9587553b9661bc7dd8f6f54c573e0713",
+  "audio/sz1-013.m4a": "8e427617c1be5817e41c00878e29339505b993d085c40b5a3b51f6751654c805",
+  "audio/sz1-014.m4a": "f88a07c8cd855d71f59e0754c13db839bfe1f00310434afe257a890439dab2db",
+  "audio/sz1-015.m4a": "5665f6129557e047eb535e5faf23cdd8a9e75f68544c2e655fe91d384042e251",
+  "audio/sz1-016.m4a": "9a306834c6e026de89b6f59aa9fc81285095a0f32ed6f7e5508a34e433b979d4",
+  "audio/sz1-017.m4a": "2be341b0ed96aef5721e7baa926851ed008af929411f02de71475a3115a125e1",
+  "audio/sz1-018.m4a": "b588fc2bb0d5c09218bf1c1da18c6e653ca11978920de0d860987d7026dd3c5f",
+  "audio/sz1-019.m4a": "5aec09bfdea331ac57535e8b39489dc5534eee164a58adedb4c26ea18f71432a",
+  "audio/sz1-020.m4a": "912d226e63644b4d6379f26be29d00e58e23e1616eb0944f8f0163f6de61ee77",
+  "audio/sz1-021.m4a": "c35195e663863334c596db4f31bb45fabb6f9b3efde3c38ca31ebc02b5fe6c1b",
+  "audio/sz1-022.m4a": "f3bcb6cb4327d2cad2dd23d05b48bc2daedfbfff39c1e37c1374ec5022165edc",
+  "audio/sz1-023.m4a": "3e0c3d6a94b44c11d9a87923e0bb1461586eac8e4e31f01438f031e785abacf3",
+  "audio/sz1-024.m4a": "86ab7f11c7acbac25db09c47d648a47a93964b1739f0325c767082ca0c5a8648",
+  "audio/sz1-025.m4a": "94461617dc2a7269271bea11c658422258f71b9a081a4d22eaf9e3fcf2d2401f",
+  "audio/sz1-026.m4a": "97d0121f7472d912fb39ed264efc477da32ce12dc3f1495785d6e0e26191a3e3",
+  "audio/sz1-027.m4a": "efa59a20c81b1abcd1a818c6de32fd7a9afdefd8f450620743b96cff8fd007e5",
+  "audio/sz1-028.m4a": "7dcb1401fa1634e478d0bce87399fb248a72ce17014b2c55bd527539581449ef",
+  "audio/sz1-029.m4a": "cdbb5bbdd471d3ed9d8be8fd77e1df490353d054fbf61cee3f181e5c98eead63",
+  "audio/sz1-030.m4a": "ce036149234ed5a24a9c89b9441470bf9773d04badd1cd22e556d9fd89c64386",
+  "audio/sz1-031.m4a": "8b3d1296a365d1611c38b898b8e72b75e4aa07289fec6afb0bbe6d16dab5c121",
+  "audio/sz1-032.m4a": "1a0e154ed5891f9d30eded761d4aca27c739fed042769599693eb4df1f9bb57c",
+  "audio/sz1-033.m4a": "1b4422e627f976be7f4eae857ff2d8a9c134292758f22c319024d6a245980d83",
+  "audio/sz1-034.m4a": "bf7261706453fbbf8f8e9e739b0e24c2f8301688ef6334daded41d97bc4e7d3d",
+  "audio/sz1-035.m4a": "0305bfcf1362cd6c9a9ad40069b0ba1ae0be01a17ffb73e37d61cf6e23e72223",
+  "audio/sz1-036.m4a": "ad50876693278a2521309619e6bbec36d5ca053c13738277fe19490e0bf60893",
+  "audio/sz1-037.m4a": "1cc28e6722b0f313108e227642c5059ee806b2dbe539127738b4e274d73dd0f4",
+  "audio/sz1-038.m4a": "a9c611392f0e76a57314ceb00c491cf04bdb37543a7e383192534eb8e4bb7f33",
+  "audio/sz1-039.m4a": "e691848b948a8c810effabf189b9d5bbd6bde0772b6ff5b44adcbcd8005c3998",
+  "audio/sz1-040.m4a": "b679b660153b705b81a41ee4cc37b0d47653bab4cabdc2a704dd8f82009f3aff",
+  "audio/sz1-041.m4a": "03d2430e4bba8770cad4b201eac14323aaf4edbaeb136dc79633c82bea80859f",
+  "audio/sz1-042.m4a": "8b4086a3fcc1efd00cd7bf243733718a7ff004127985c952b793edfb192c45b3",
+  "audio/sz1-043.m4a": "5ef2b1452205f873bbca36e1e7c4a8ad0cfa96ab9b81b2516c7fcc08412b6030",
+  "audio/sz1-044.m4a": "4bc2d8690e08083a4c5fe0a6c799aa274bc3f7bdfae69c086395c757a40e82eb",
+  "audio/sz1-045.m4a": "b309181da06dfa6a7d49ea3f9e9e9bb732992f77ec928827795ebc06db572b6e",
+  "audio/sz1-046.m4a": "2e8ccb9e915aa806df95234f61c4616fbbfc2456087a6b0c2a7e7c95e31365ce",
+  "audio/sz1-047.m4a": "6d3177d05648f98ec13faa45f8d9bbda5cd2a87bf7b5a87468479a98bacc2520",
+  "audio/sz1-048.m4a": "a9fea2ac9d8ba7e27b28e0745a9619318d0871713492458f9becfff0f4fa9078",
+  "audio/sz1-049.m4a": "f69f887196feb44966e7d0747ba68fe39eaa7c97ff653e39d5f67756ff78c1d8",
+  "audio/sz1-050.m4a": "2a50cfd39e0aebb72df9251dfed64d834ffe732541c56ee60883ea7e5bac2093",
+  "audio/sz1-051.m4a": "c968df7cd09a13ae184444b6364ea33c47bc09cdc6442f5e3d68e492ec6c9366",
+  "audio/sz1-052.m4a": "9d1021b54a514a4d0ea295223f088a7414199b880e0362fe3c7b8003717d75b1",
+  "audio/sz1-053.m4a": "394d110ddf6b7ed2c4fd3f01eb00b880b7678ee0a410dd7169dd8c6534b7bef8",
+  "audio/sz1-054.m4a": "09db79989c79ec4112eb3a3f17d194ba6725c86f4014e5d577645e443ee91624",
+  "audio/sz1-055.m4a": "f8c404b5cf10ae8fa94b8923833c3a54e90991f5c3cf60c6579697f75e8593d7",
+  "audio/sz1-056.m4a": "7761d554810dc8f6ebd98d3823762c498bc81afc5a3433d46f8acfc473ef6f8b",
+  "audio/sz1-057.m4a": "22e7fd636d8e272455adf9d5dd3f90ad85d11f5bc5d338d46d0d652284f9e4a2",
+  "audio/sz1-058.m4a": "a5f9dcce0e53b2004fd5b4b8afa162db4acdbe8d7150650c8046d7520ff6f7a3",
+  "audio/sz1-059.m4a": "e3808bf55031ca8889b2ff03e01a8e6c17745092baa4a186341bbb18eb4f6288",
+  "audio/sz1-060.m4a": "32d41520fe0c8d442359d8901414e7597e407e1bd3e0c690d462add0cbea54c5",
+  "audio/sz1-061.m4a": "a3ec0ff546363953a067ad4029f9f53f8579b96b874f4faf58db7d9e6ab1c97d",
+  "audio/sz1-062.m4a": "548709dd7e4dd180d654673aed25e628a49bee5c5a132c322f4e0407a4e07a91",
+  "audio/sz1-063.m4a": "824475496aca99e4e645d2655f6bea5877f4c146af95c9c7ee3988f13107c8e9",
+  "audio/sz1-064.m4a": "47e96c817d0e76f0bd7763b2bd2c1d701b19661b7057196c81f9a7e5ec6c3abb",
+  "audio/sz1-065.m4a": "c82978bb6aa71bc931b256d25cd151f73f94775a09f97a2a7611814a527779c6",
+  "audio/sz1-066.m4a": "3a5ad24b5b755157779751715da0878b7f130da2855484d3aa7bb7974ba8e9ef",
+  "audio/sz1-067.m4a": "ac50eeb64b3fd4f1c171f977ea5179d8502c94f235b71fbd0881ff500ae751de",
+  "audio/sz1-068.m4a": "501fd8db33396d89518ec58825148dea72b5da1771f45c5eb31f0c4e5cbadb23",
+  "audio/sz1-069.m4a": "81e1afe5f4b81afba2bc48c55e85d884ed00f0d718630bf45c9f27620277ce65",
+  "audio/sz1-070.m4a": "eedf15883a4921645722618181041a5f9dc9239b3a3bea2e61cb5a274d1e4626",
+  "audio/sz2-001_q.m4a": "a3d7f15d41bc5867598b6d9ee94a5e989e59c88d4384aa42fdb0403f6b675eb3",
+  "audio/sz2-001_speech.m4a": "3a39a73b601f1bd1d08e7d33ba7c7d904da2b06c243446f891ee600295fe27b8",
+  "audio/sz2-002_q.m4a": "5374f4e496143db82ca76608acd7340c481c74a69b74f452d36bed5c0d90ded6",
+  "audio/sz2-002_speech.m4a": "0ccb9b61a0783bfb9f7e827d6bcb0ad26939aa7b88cc4790a27fdc63d91d7653",
+  "audio/sz2-003_q.m4a": "e8fc9d50327e2c9d1f5a4bdd25da5be597bf7f6c7aaacb309e111842f816a9a8",
+  "audio/sz2-003_speech.m4a": "581fb36e68d04672632ae65677a93a4f5792fba3b37eaebc916759c7b2539008",
+  "audio/sz2-004_q.m4a": "858cf47681e6f60e55feee91b839d908fe9075e53a15ac21d8b0dfb0f6b5330e",
+  "audio/sz2-004_speech.m4a": "c4e303f096a7f8b210e2ca82d11acd2441cdda2903080ebe74d303ec7a8594f3",
+  "audio/sz2-005_q.m4a": "f4e8df7a3b52ae4019a4ffd625f2b3f8126ccca8ea29c25184553470f2955798",
+  "audio/sz2-005_speech.m4a": "1f3002183206cf0dac2a57843b7f98018b91adac24bf83b750194bd57cc92211",
+  "audio/sz2-006_q.m4a": "f1669e693935aaacfb01b58c7d44a2231e36506039f6f0b5d92b8ac4ff2ad9ae",
+  "audio/sz2-006_speech.m4a": "870eba2a49a81e77e2801c15f13d1a88d9c586ce69b76021892c9df586af312d",
+  "audio/sz2-007_q.m4a": "2a721ba0d1cbabca285df35b305f56fdc2687eec5e6a6325359fed8282ab0035",
+  "audio/sz2-007_speech.m4a": "6374e1191077a9e49248c70e395f64767895097b507bce7a59ffdf8291dfa2c0",
+  "audio/sz2-008_q.m4a": "4fc6ccdfde4a4f45a7c0d491b4add3bf98e4f2e61b76fcd16c2b858ec945161a",
+  "audio/sz2-008_speech.m4a": "572eec8feff8ede3641ebe59741aab225f7c376431391ba671c31eb4a9bb42a2",
+  "audio/sz2-009_q.m4a": "8259a0ae886e43699266fa2df23574b957f1045ca55eb215771ce7db168c7132",
+  "audio/sz2-009_speech.m4a": "2203d36644e1dfa2f81ae9b8ce155279b2feaae0a91b48cf33ccdb2b02d1ba73",
+  "audio/sz2-010_q.m4a": "7e7201e1be1348be5868d69d62b4cc39da38c452818ceae5dcf506bc1193ddf0",
+  "audio/sz2-010_speech.m4a": "85670b7c4a29beb19060cbcc6c19e772d3c79815dc18adb65b2164bef83f1239",
+  "audio/sz2-011_q.m4a": "87c57100a814f3f751ace038f37cbb97a5af3a7e999f829cde77fa7ed84517d7",
+  "audio/sz2-011_speech.m4a": "4c1d736147d586769e8c00e97cb9558531f277fb1a62e12bcbbeb4ac89f12b94",
+  "audio/sz2-012_q.m4a": "b10293de3e1babb8776998257c25a4939700f5e7df93c0d0bc092a3b3d4c7446",
+  "audio/sz2-012_speech.m4a": "45341b0db1234ed849bc69a9d9cea6d7d845cd420b3ad2d2b242b5873b7581a7",
+  "audio/sz2-013_q.m4a": "8bf23a30a1a7861b77cf357192b83f8cae7abe499c78a4b65db8a9452724e7b9",
+  "audio/sz2-013_speech.m4a": "15bb1414ede70924eda467a7bcd4a0ebe6d7714c63a122854e94915308c3eceb",
+  "audio/sz2-014_q.m4a": "55357eba6bfd3b3ba2341cc97bb5056455cbb55d0324dbb88da771db4b20f5f3",
+  "audio/sz2-014_speech.m4a": "784255d26a5e543460e770b9889159cefe7fcf1ef48bd9d4b9f47476f8f93fea",
+  "audio/sz2-015_q.m4a": "a61993f5a0b936b4880843b4855bb77a2e06b4859cc23986ba315c42f6722ace",
+  "audio/sz2-015_speech.m4a": "0f64b7e24f43ab2600d56bc0f77989507565f5328a110b0c4c1192654d83e50e",
+  "audio/sz2-016_q.m4a": "f57778277ff5141bdac0cbfa73dc77fa749823adbf994e05a4e31f6eff6e3593",
+  "audio/sz2-016_speech.m4a": "1a14a0e0c85d23e3fea09f7f9a018f3b0cee0100992dc6aa16a2b806f6960cee",
+  "audio/sz2-017_q.m4a": "73ec5b6099a89b8b5f54b719c9f6e5ed8ed43958f12c93416be1e7ec75b804df",
+  "audio/sz2-017_speech.m4a": "3e7b806226475f70ccfc837f938bfac1f2e41ce337dc397c446cdb9b19f5a84c",
+  "audio/sz2-018_q.m4a": "5b9245f031c92dfa4b19e8634472b26fd707bb401a8566dde5ad3799bae3bc96",
+  "audio/sz2-018_speech.m4a": "9bffdc21ff56ea984e2b39084c33094209a9fe0723f651b8280863a44e61be11",
+  "audio/sz2-019_q.m4a": "d1f2ef93037b909863e5d1855d2a931b94940d42de7ef2a4faf1ae832a37334d",
+  "audio/sz2-019_speech.m4a": "6cdc8be5e5169818fd92dc09cf7ac1ba0e347f7fe34185a14b9a9dd82a36dab4",
+  "audio/sz2-020_q.m4a": "b0c9bf8c02c5b84497d985676f6c38205459712fdd4c644e143513890216e958",
+  "audio/sz2-020_speech.m4a": "02f3b0f6dd4e90b160f29e3562d0000a206014c230f359e3dc8947bcd64d5f7a",
+  "audio/sz2-021_q.m4a": "56f39ed4739e990b757f721a5b43fe5fdd9f3ef5a214a84f7afe251c0fea9f72",
+  "audio/sz2-021_speech.m4a": "fb7456b84e837e19b2e8ffd6c67d9c53ae90f2ef3e4196bfce3f1fa51beca5b6",
+  "audio/sz2-022_q.m4a": "2ec32d2cf6c416dae2a72dad425870aaf63ac27f99f5b54e6a654213b939e0b2",
+  "audio/sz2-022_speech.m4a": "1cc48c41e5e4b442688435abf837dc64942225a284bd3ad0e0587e8b19f18c8c",
+  "audio/sz2-023_q.m4a": "a91dcccf40fbf0cc3c65643fd2c9f070a6a8981135294f34671a1bd251001e69",
+  "audio/sz2-023_speech.m4a": "efe413d4e83ae19cfe766a0bed20cb6f07efe207f5acf8a006a855286523429a",
+  "audio/sz2-024_q.m4a": "eddeeacf1aaf4ecc3f8881a86d04ed3c91cd325f59527bd284a72342e8d266e9",
+  "audio/sz2-024_speech.m4a": "45baad578bb8e4c8d1293cd57bd9f70f12a036c7496256e765859e6e5ab603ae",
+  "audio/sz2-025_q.m4a": "5de80762c10bc350a298d261ab6ef709de067f13d27b15541edc640941671ddb",
+  "audio/sz2-025_speech.m4a": "fe9a0bd81f18f85e8f1c5e8d8102522508dbbc76074fc3d61f321dfd43279c5b",
+  "audio/sz2-026_q.m4a": "870c87e2efa95fefeccec6b74737628d10b2831e5167e3703f9acc7fdf18397f",
+  "audio/sz2-026_speech.m4a": "64d9ef64516adfc1830b08e5e443c5fe21100113be5f48400f090800fb68096c",
+  "audio/sz2-027_q.m4a": "2530bc2b9ef0e02f073e12bed1e734e95857750de7981e0aef84137d41e1e6d5",
+  "audio/sz2-027_speech.m4a": "2f4f16953a816c21507097031d4872436131c170d916aff31e8cb9764cc6278e",
+  "audio/sz2-028_q.m4a": "cd844f1defae14113e90b5207779320cc105538925ac89afbb0bf01185e27958",
+  "audio/sz2-028_speech.m4a": "05a623c27a9485168f0b0522a36f962f794c82ab74a81f63b6ed2d1945f7e2f6",
+  "audio/sz2-029_q.m4a": "15a55842efc4a3eea6660f6a9402045ba2814beb61dbb38e2bbeeb1e2e34c991",
+  "audio/sz2-029_speech.m4a": "901e399ea05a64eb095b6ac994868d868801d4fc2c779c42a79a8fb6f371995e",
+  "audio/sz2-030_q.m4a": "fd0623172a406ab5911488151026837bb6f84008b14d006100d2d80d8bbdca8f",
+  "audio/sz2-030_speech.m4a": "1df0a859278e765d81321c3b1926b87f912d03eb1543b340abf7da44de70790d",
+  "audio/sz2-031_q.m4a": "bed7856800222f0751d863609a6e9f1c286f3e06a410d5411ec29df2be1cbf2c",
+  "audio/sz2-031_speech.m4a": "cc58cf2bf44425eeecc6a1bcef66ce35e487b9c1eea7fa07512ec6b6dfd7467e",
+  "audio/sz2-032_q.m4a": "2be06c43ab6bfb19eeb6cbb0327d3ddce3ebf2eda92b7a04a121e55a85841973",
+  "audio/sz2-032_speech.m4a": "5f9ad2995edf6358f0dcef8a598bae75e3431f2d697eaa5b1fb660476bfb405f",
+  "audio/sz2-033_q.m4a": "76fbb3f2b8528052bfd94ee3c81356a024e86ee2c34096e339d430baed37aaac",
+  "audio/sz2-033_speech.m4a": "e9e1e489a3e958b9a796452da6e21986befd52e64e2c8af5ea00b3ba65b8027f",
+  "audio/sz2-034_q.m4a": "eb8376c3037c3d616c7d773ef49fa9bf4e5d96e3095c921d7c51465350a8cfbd",
+  "audio/sz2-034_speech.m4a": "89c9fbb50f2e5aa752805d8f256a23c041bbee2b97253710afbeebfb67b20727",
+  "audio/sz2-035_q.m4a": "eb1034215a1b555eb497743a69a8c1954a0d2d627f0290a1cffcd80585233bba",
+  "audio/sz2-035_speech.m4a": "1fb5806b22032d17d0bf59603746cb09a25063ead6634b0fa13edbaa67210f89",
+  "audio/sz2-036_q.m4a": "10f0695a247829d8a3422af95bf142e58096a3aaa6ec2608c7ed9d5845c3e7bf",
+  "audio/sz2-036_speech.m4a": "367507f7bf0bd3fdccb6bc31d880b8d3e8b9d6ac7a1aa7a9eec1bc3a4b025d2c",
+  "audio/sz2-037_q.m4a": "de4eb319900f2be2ccfbba742239a53b66362301f1c9b0551e6f1907423f3417",
+  "audio/sz2-037_speech.m4a": "652d5093c67b8bd440d260ac031caa0f56598d90ef7a37f410d9dcd857a8fad4",
+  "audio/sz2-038_q.m4a": "291cc4729c3f78745360568cf37f474781cefe81a99716e616b703b7d509a129",
+  "audio/sz2-038_speech.m4a": "a99b589b962a7685ea83e0e2de4ac8f06658acd0f57da511d996873f49656cf7",
+  "audio/sz2-039_q.m4a": "d80a81a07f7e65e504f071c939d8e813271635eec87aef9fdc907bf5e9eacc60",
+  "audio/sz2-039_speech.m4a": "25714816909f72a38469dcad39b7a2cdce30860aec4aa519fc139e453d111e6a",
+  "audio/sz2-040_q.m4a": "f8af86e9217657a6fb690278d9df1a8796a32adcfecfd3a298faac208ad229eb",
+  "audio/sz2-040_speech.m4a": "36f44058df15776df90f6b9a8802610126e7ee663414db4150263b548b1bbcb5",
+};
+const LEGACY_PACK_HASHES = {
+  "p-c54016d2bcc4": LEGACY_AUDIO_HASHES,
+  "p-460df7e72b87": LEGACY_AUDIO_HASHES,
+};
+function expectedAudio(pack, file, entry) {
+  const e = entry || AUDIO[file] || {};
+  const legacy = pack && LEGACY_PACK_HASHES[pack.version];
+  return { bytes: e.bytes || 0, sha256: e.sha256 || (legacy && legacy[file]) || "" };
 }
+function setPack(p, cache) {
+  PACK = p; PLAY_CACHE = cache || null; ITEMS = {}; AUDIO = {};
+  if (curUrl && curUrl.startsWith("blob:")) URL.revokeObjectURL(curUrl);
+  curUrl = null; curFile = null;   // 版の切り替え時に前の版の音声要素を使い回さない
+  for (const it of p.items) { ITEMS[it.id] = it; for (const a of Object.values(it.audio || {})) AUDIO[a.file] = a; }
+  fillLegacyExamIds(S.exams);
+}
+// 第1弾では旧タブや旧画面のオフライン再生保護のため、完了済み旧パックキャッシュは非破壊で温存する
+async function pruneCaches() {
+  /* 非破壊：別タブ・旧画面が使っている完了済み旧パックキャッシュは削除しない */
+}
+let checking = null;
+function checkSaved() { return checking || (checking = (async () => {
+  const s = S.pack; if (!s || !PACK || PLAY_CACHE !== s.cache) return;
+  let miss = 0;
+  try {
+    const files = audioFiles(PACK);
+    if (!(await caches.has(s.cache))) miss = files.length;
+    else {
+      const c = await caches.open(s.cache);
+      for (const f of files) {
+        const ex = expectedAudio(PACK, f, AUDIO[f]);
+        if (!(await goodAudio(await c.match(abs(`packs/${PACK_ID}/${f}`)), ex.bytes, ex.sha256))) miss++;
+      }
+    }
+  } catch (_) { return; }
+  if (!S.pack || S.pack.cache !== s.cache || (S.pack.broken || 0) === miss) return;
+  S.pack.broken = miss;
+  if (isOwner) await commitState(st => { if (st.pack && st.pack.cache === s.cache) st.pack.broken = miss; }, { silent: true });
+  if (!inQuestion()) render();
+})().finally(() => { checking = null; })); }
+// 配信の一覧を照会する＝?fresh=1 で SW の保存済み一覧を通さない（保存済みの一覧を「配信中の版」と読まない）。
+// 返り値＝この照会で取れた一覧の項目（取れなければ null）。保存処理はこの返り値を最後まで使い、途中で REMOTE が変わっても影響を受けない
 async function checkRemote() {
-  // 電波はあるが通らない（弱い回線・ログイン前の Wi-Fi）でも待ち続けない＝5秒で切る
   const ac = "AbortController" in window ? new AbortController() : null;
   const t = ac ? setTimeout(() => ac.abort(), 5000) : null;
+  let found = null;
   try {
-    const r = await fetch("packs/index.json", { cache: "no-store", signal: ac ? ac.signal : undefined });
-    if (!r.ok) return;
-    const ix = await r.json();
-    REMOTE = (ix.packs || []).find(p => p.id === PACK_ID) || null;
-  } catch (_) { REMOTE = null; } finally { clearTimeout(t); }
+    const r = await fetch("packs/index.json?fresh=1", { cache: "no-store", signal: ac ? ac.signal : undefined });
+    if (r.ok) {
+      const ix = await r.json();
+      found = (ix.packs || []).find(p => p.id === PACK_ID) || null;
+    }
+  } catch (_) { found = null; } finally { clearTimeout(t); }
+  REMOTE = found;
+  return found;
 }
-function audioFiles(p) {   // 重ねない（同じ音声を2問で使っても数が合うように）
+function audioFiles(p) {
   const out = new Set();
   for (const it of p.items) for (const a of Object.values(it.audio || {})) out.add(a.file);
   return [...out];
 }
-function audioBytes(p) {   // 音声ごとの大きさ（export_pack.py が pack.json に入れる）
+function audioInfo(p) {
   const out = {};
-  for (const it of p.items) for (const a of Object.values(it.audio || {})) if (a.bytes) out[a.file] = a.bytes;
+  for (const it of p.items) for (const a of Object.values(it.audio || {})) out[a.file] = { bytes: a.bytes || 0, sha256: a.sha256 || "" };
   return out;
 }
-// 保存してよい音声か（0バイト・HTML〈公衆 Wi-Fi のログイン画面など〉を保存しない）
-// 大きさが pack.json の値と違う（途中で切れた・古い版の音声）も保存しない
-async function goodAudio(r, bytes) {
-  if (!r || !r.ok) return null;
+async function sha256Hex(b) {
+  if (!(window.crypto && crypto.subtle)) return null;
+  try {
+    const d = await crypto.subtle.digest("SHA-256", await b.arrayBuffer());
+    return Array.from(new Uint8Array(d), x => x.toString(16).padStart(2, "0")).join("");
+  } catch (_) { return null; }
+}
+async function goodAudio(r, bytes, sha) {
+  if (!r || !r.ok || !sha) return null;
   const type = (r.headers.get("Content-Type") || "").toLowerCase();
   if (type.includes("text/html")) return null;
   const b = await r.blob();
-  if (!b.size) return null;
-  return bytes && b.size !== bytes ? null : b;
+  if (!b.size || (bytes && b.size !== bytes)) return null;
+  const h = await sha256Hex(b);
+  if (!h || h !== sha) return null;
+  return b;
 }
-// 保存（全体設計 §2＝全部そろってから切り替える・1本ずつ・途中で切れても続きから）
 let saving = null;
+// 音声の保存と引き継ぎの排他：保存は始めから終わりまで "eigo-pack-save" のロックを持ち、引き継ぎ（takeoverOwner）は同じロックが空いているときだけ書く。
+// 保存の間は所有者が替わらないので、キャッシュへ書くのは「ロックを取った後に IDB で所有を確かめたタブ」だけになる
+const PACK_SAVE_LOCK = "eigo-pack-save";
+function holdPackSaveLock() {
+  if (!hasLocks()) return Promise.resolve(() => {});
+  return new Promise(resolve => {
+    try {
+      navigator.locks.request(PACK_SAVE_LOCK, { ifAvailable: true }, lock => {
+        if (!lock) { resolve(null); return; }
+        return new Promise(release => resolve(release));
+      }).catch(() => resolve(null));
+    } catch (_) { resolve(null); }
+  });
+}
+async function ownerInDb() {
+  try { const cur = await queuedTx("readonly", store => idbGet(store, MAIN_KEY)); return !!(cur && cur.owner === TAB_ID); }
+  catch (_) { return false; }
+}
 async function savePack() {
+  if (!isOwner) { toast(TXT.readOnlyMsg); return; }
   if (saving && !saving.failed) return;
   if (!("caches" in window)) { toast("このブラウザは保存に対応していません"); return; }
+  const releaseSave = await holdPackSaveLock();
+  if (!releaseSave) { toast(TXT.lockFail, 4000); return; }
+  if (!(await ownerInDb())) { releaseSave(); reconcileState(); toast(TXT.readOnlyMsg); return; }   // ロックを取った後に所有を確かめる（取る前に引き継がれていたら書かない）
   saving = { done: 0, total: 0, err: null };
   render();
   try {
-    await checkRemote();   // 毎回見直す（開いたあとに新しい版が出ていても取り直せる）
-    if (!REMOTE) throw new Error("ネットにつながっていません");
-    const name = cacheName(REMOTE.version);
+    // 保存を始めたときの一覧（remote）を最後まで使う。版が合わないときも、キャッシュは消さない（使用中の完了済みの保存を守る）
+    const remote = await checkRemote();
+    if (!remote) throw new Error("ネットにつながっていません");
+    const name = cacheName(remote.version);
     const c = await caches.open(name);
     const packUrl = abs(`packs/${PACK_ID}/pack.json`);
     let p = null;
     const old = await c.match(packUrl);
     if (old) { try { p = await old.json(); } catch (_) { p = null; } }
+    if (p && p.version !== remote.version) p = null;   // 名前と中身の合わない pack.json は使わない（取り直して上書きする）
     if (!p) {
-      const res = await fetch(`packs/${PACK_ID}/pack.json?fresh=1`, { cache: "reload" });
-      if (!res.ok) throw new Error("pack.json " + res.status);
-      const txt = await res.text();
+      const { val: txt } = await fetchTimed(`packs/${PACK_ID}/pack.json?fresh=1`, { cache: "no-store" }, 15000, async res => {
+        if (!res.ok) throw new Error("pack.json " + res.status);
+        return res.text();
+      });
       try { p = JSON.parse(txt); } catch (_) { throw new Error("問題のファイルが壊れています（もう一度）"); }
+      if (!isObj(p) || p.version !== remote.version) throw new Error("一覧と問題の版が合いません（少し待ってからもう一度）");   // 書く前に照らす
       await c.put(packUrl, new Response(txt, { headers: { "Content-Type": "application/json" } }));
     }
-    if (p.version !== REMOTE.version) { await caches.delete(name); throw new Error("一覧と問題の版が合いません（少し待ってからもう一度）"); }
-    const files = audioFiles(p), sizes = audioBytes(p);
+    const files = audioFiles(p), info = audioInfo(p);
     saving.total = files.length;
     for (const f of files) {
-      const u = abs(`packs/${PACK_ID}/${f}`);
+      const u = abs(`packs/${PACK_ID}/${f}`), ex = expectedAudio(p, f, info[f]);
       const have = await c.match(u);
-      if (!have || !(await goodAudio(have, sizes[f]))) {   // 前の保存が0バイト・途中で切れたなどで壊れていたら取り直す
-        const b = await goodAudio(await fetch(`packs/${PACK_ID}/${f}?fresh=1`, { cache: "reload" }), sizes[f]);
+      if (!have || !(await goodAudio(have, ex.bytes, ex.sha256))) {
+        const { val: b } = await fetchTimed(`packs/${PACK_ID}/${f}?fresh=1`, { cache: "no-store" }, 15000, res => goodAudio(res, ex.bytes, ex.sha256));
         if (!b) throw new Error(f + " を取れませんでした");
         await c.put(u, new Response(b, { headers: { "Content-Type": "audio/mp4" } }));
       }
       saving.done++;
       if (saving.done % 5 === 0 || saving.done === files.length) paintSaving();
     }
-    // 全部そろったかを1本ずつ数え直してから切り替える（数だけでは、余分なものと欠けが相殺する）
     let miss = 0;
-    for (const f of files) if (!(await c.match(abs(`packs/${PACK_ID}/${f}`)))) miss++;
+    for (const f of files) {
+      const ex = expectedAudio(p, f, info[f]);
+      if (!(await goodAudio(await c.match(abs(`packs/${PACK_ID}/${f}`)), ex.bytes, ex.sha256))) miss++;
+    }
     if (miss) throw new Error("保存が " + miss + " 本足りません");
-    // 済んだ印（sw.js は、この印があるキャッシュからだけ音声と pack.json を返す）
-    await c.put(abs("packs/index.json"), new Response(JSON.stringify({ packs: [REMOTE] }), { headers: { "Content-Type": "application/json" } }));
-    S.pack = { version: p.version, cache: name, files: files.length, at: Date.now() };
-    save(true);
-    for (const k of await caches.keys()) if (isOurPackCache(k) && k !== name) await caches.delete(k);
+    await c.put(abs("packs/index.json"), new Response(JSON.stringify({ packs: [remote] }), { headers: { "Content-Type": "application/json" } }));
     let persisted = false;
     try { persisted = navigator.storage && navigator.storage.persist ? await navigator.storage.persist() : false; } catch (_) {}
-    S.pack.persisted = persisted; save(true);
-    usePack(p);
+    const packMeta = { version: p.version, cache: name, files: files.length, at: Date.now(), persisted };
+    const savedRes = await commitState(st => { st.pack = packMeta; }, { silent: true });
+    if (!savedRes.ok) throw new Error("保存状態の記録に失敗しました（もう一度お試しください）");
+    if (inQuestion()) deferredPack = { p, cache: name };
+    else { setPack(p, name); await pruneCaches(); }
     saving = null;
     toast("オフラインで使えます（音声 " + files.length + " 本）");
   } catch (e) {
     saving.err = String(e.message || e);
     saving.failed = true;
+  } finally {
+    releaseSave();
   }
-  if (inQuestion()) paintSaving(); else render();   // 問題・本番の途中は描き直さない（入力欄のフォーカスが飛ぶ）
+  if (inQuestion()) paintSaving(); else render();
 }
-// 問題・本番の途中に保存が終わったら、新しいパックへの切り替えは問題の外に出たときに（開いている問題が新しい版で消えていても落ちない）
-let deferredPack = null;
+let deferredPack = null;   // { p, cache }
 const inQuestion = () => ["q", "exam", "examEnd", "flowPlay", "shadow"].includes(V.name);
 const isLoopView = () => V.name === "flowPlay" || V.name === "shadow";
 const hasPlayer = () => ["q", "exam", "flowPlay", "shadow"].includes(V.name);
-function usePack(p) { if (inQuestion()) deferredPack = p; else setPack(p); }
 function paintSaving() {
   const b = document.getElementById("saveBar"), t = document.getElementById("saveTxt");
   if (b && saving) b.style.width = (saving.total ? saving.done / saving.total * 100 : 0) + "%";
   if (t && saving) t.textContent = `保存中 ${saving.done} / ${saving.total || "…"}（画面を開いたままにしてください）`;
 }
 
-// ---------- 再生（audio 要素は1つ・保存した音声は Blob で流す） ----------
+// ---------- 再生（audio 要素は1つ・検証済みの音声を Blob で流す） ----------
 const au = $("#au");
 let curFile = null, curUrl = null, pending = null, playTok = 0, srcAt = 0;
 async function audioUrl(file) {
-  const u = abs(`packs/${PACK_ID}/${file}`);
-  if (S.pack && "caches" in window) {
+  const a = expectedAudio(PACK, file), u = abs(`packs/${PACK_ID}/${file}`), net = `${u}?v=${encodeURIComponent(PACK.version)}`;
+  if (PLAY_CACHE && "caches" in window) {
+    let b = null;
+    try { if (a.sha256 && await caches.has(PLAY_CACHE)) b = await goodAudio(await (await caches.open(PLAY_CACHE)).match(u), a.bytes, a.sha256); } catch (_) {}
+    if (b) return URL.createObjectURL(b);
+    try { await checkRemote(); } catch (_) {}
+    if (REMOTE && REMOTE.version !== PACK.version) throw new Error("ver");
+    if (!a.sha256) throw new Error("gone");
+    let got = null;
     try {
-      const r = await (await caches.open(S.pack.cache)).match(u);
-      if (r) return URL.createObjectURL(await r.blob());
+      const out = await fetchTimed(`${u}?fresh=1`, { cache: "no-store" }, 15000, async res => {
+        const ct = (res.headers.get("Content-Type") || "").toLowerCase();
+        const blob = res.ok && !ct.includes("text/html") ? await goodAudio(res.clone(), a.bytes, a.sha256) : null;
+        return { ct, blob };
+      });
+      got = out.val;
     } catch (_) {}
+    // 再生のときは保存を書き換えない（自己補修はやめた）。この版の大きさと SHA-256 に合うネットの音声だけをその場で鳴らし、
+    // 保存の直しは「保存し直す」（savePack）だけが行う
+    if (got && got.blob) {
+      checkSaved();
+      return URL.createObjectURL(got.blob);
+    }
+    checkSaved();
+    throw new Error("gone");
   }
-  return u;   // まだ保存していない＝ネットから
+  // 未保存時のオンライン再生でも、版付き取得＋サイズ・SHA-256 検証を必ず通してから Blob で再生する
+  if (!a.sha256) {
+    try { await checkRemote(); } catch (_) {}
+    if (REMOTE && REMOTE.version !== PACK.version) throw new Error("ver");
+    throw new Error("gone");
+  }
+  let r = null, got = null;
+  try {
+    const out = await fetchTimed(net, { cache: "no-store" }, 15000, async res => {
+      const ct = (res.headers.get("Content-Type") || "").toLowerCase();
+      const blob = res.ok && !ct.includes("text/html") ? await goodAudio(res.clone(), a.bytes, a.sha256) : null;
+      return { ct, blob };
+    });
+    r = out.res; got = out.val;
+  } catch (_) {}
+  if (got && got.blob) return URL.createObjectURL(got.blob);
+  if (r && r.ok && got && !got.ct.includes("text/html")) {
+    try { await checkRemote(); } catch (_) {}
+    if (REMOTE && REMOTE.version !== PACK.version) throw new Error("ver");
+  }
+  throw new Error("gone");
 }
 function finish(v) { const p = pending; pending = null; if (p) p.res(v); }
-// 読み込み前（readyState 0）に currentTime を入れると 0 秒に戻る端末がある＝替えたときは位置が入る所まで待つ（3秒で切る）
 function whenMeta() {
   if (au.readyState >= 1) return Promise.resolve();
   return new Promise(res => {
@@ -363,36 +1286,53 @@ function whenMeta() {
     au.addEventListener("loadedmetadata", done); au.addEventListener("error", done);
   });
 }
-let lastSeg = false;   // いま鳴らしている（鳴らした）のが文のタップ＝区間だけ
+let lastSeg = false;
 async function playFile(file, from = 0, to = null) {
   const tok = ++playTok;
   finish(false);
   if (curFile !== file) {
-    const url = await audioUrl(file);
+    let url;
+    try { url = await audioUrl(file); } catch (e) { if (tok === playTok) failPlay(e && e.message === "ver" ? TXT.verChanged : TXT.audioGone); return false; }
     if (tok !== playTok) { if (url.startsWith("blob:")) URL.revokeObjectURL(url); return false; }
     if (curUrl && curUrl.startsWith("blob:")) URL.revokeObjectURL(curUrl);
     curUrl = url; curFile = file; au.src = url; srcAt = performance.now();
     if (from > 0) { await whenMeta(); if (tok !== playTok) return false; }
   }
-  applyRate();   // src を替えると 1.0 に戻る端末がある＝鳴らすたびに入れ直す（loadedmetadata・play・ratechange でも）
+  applyRate();
   try { au.currentTime = from; } catch (_) {}
   lastSeg = to != null;
   return new Promise(res => {
     pending = { res, to, tok };
     if (to != null) watchSeg();
-    const pr = au.play();
-    // AbortError＝読み込み中に一時停止した（pause() が play() を打ち切った）＝失敗に数えない。約束は残し、▶ で続きから
-    if (pr && pr.catch) pr.catch(err => { if (err && err.name === "AbortError") return; if (pending && pending.tok === tok) { failPlay(); } });
+    if (V.name === "exam" && (V.paused || document.hidden)) { examHold(); return; }
+    startPlay(tok);
   });
 }
-// 鳴らせなかった（自動再生の制限・読み込みの失敗）＝約束を false で解き、次に押したときは読み込み直す（＋押した中で解錠し直す）
+function startPlay(tok) {
+  progressAt = performance.now();
+  const pr = au.play();
+  if (pr && pr.catch) pr.catch(err => { if (err && err.name === "AbortError") return; if (pending && pending.tok === tok) { failPlay(); } });
+}
+function examHold() {
+  if (V.name !== "exam" || V.finished) return;
+  const was = V.paused;
+  V.paused = true; au.pause();
+  if (!was) { V.held = V.held ?? V.cue; cue("止まりました。▶ で続けます"); mountPlayer(vPlayer()); }
+}
+let progressAt = 0, lastT = -1, watchAt = 0;
+setInterval(() => {
+  const now = performance.now(), gap = now - watchAt; watchAt = now;
+  if (!pending || au.paused || au.ended || !curFile) return;
+  if (gap > 2500) { progressAt = now; return; }
+  if (now - progressAt > (au.readyState < 3 ? 20000 : 8000)) { failPlay(TXT.stall); au.pause(); }
+}, 1000);
 function failPlay(msg) {
   toast(msg || "再生できませんでした（もう一度押してください）");
-  curFile = null; unlocked = false;
+  if (curUrl && curUrl.startsWith("blob:")) URL.revokeObjectURL(curUrl);
+  curUrl = null; curFile = null; unlocked = false;
   finish(false);
 }
 function stopAudio() { playTok++; loopTok++; au.pause(); finish(false); }
-// 区間の終わり（文のタップ・シャドーイング）は timeupdate（約 0.25 秒ごと）だけだと次の文の頭まで鳴る＝鳴っている間は 40ms ごとに見る
 let segTimer = null;
 function watchSeg() {
   clearInterval(segTimer);
@@ -403,19 +1343,24 @@ function watchSeg() {
 }
 
 // ---------- 再生の速さ（端末に保存・次に開いても続く） ----------
-// 実際の速さ（保存する値）は、前の範囲 0.9〜2.0 の中へ寄せるだけ（目盛りには寄せない＝前に選んだ速さを変えない）
-const clampRate = x => Math.min(RATES[RATES.length - 1], Math.max(RATES[0], x));
-// 前の版で選んだ 0.8 などは、いまの範囲の端へ寄せる（記録は壊さない）
-function curRate() { const r = +S.settings.rate; return isFinite(r) && r > 0 ? clampRate(r) : RATE_DEFAULT; }
-// 表示の値（実際 ÷ RATE_BASE）。目盛りに乗る値は小数1桁、乗らない値（前に選んだ 1.5 → 1.15 など）は2桁で出す
+const clampRate = x => Math.min(2.0, Math.max(0.8, x));
+function curRate() {
+  const p = +ratePreview;
+  if (isNum(p) && p > 0) return clampRate(p);
+  const r = +S.settings.rate;
+  return isFinite(r) && r > 0 ? clampRate(r) : RATE_DEFAULT;
+}
+function activeRate() {
+  if ((V.name === "exam" || V.name === "examEnd") && isNum(V.rate) && V.rate > 0) return clampRate(V.rate);
+  return curRate();
+}
 const toDisp = r => r / RATE_BASE;
 const toReal = d => Math.round(d * RATE_BASE * 1000) / 1000;
 const snapDisp = d => Math.min(DISP[DISP.length - 1], Math.max(DISP[0], Math.round(d * 10) / 10));
 function fmtRate(r) { const d = toDisp(r), d1 = Math.round(d * 10) / 10; return Math.abs(d - d1) < 0.005 ? d1.toFixed(1) : d.toFixed(2); }
-// 声が高くならないように preservesPitch（と webkit・moz の名前）を立てる。実機で声が高くならないかは【未実測】（実機の試験待ち）
 let rateFix = 0, rateFixT = null;
 function applyRate() {
-  const r = curRate();
+  const r = activeRate();
   try { au.preservesPitch = true; au.webkitPreservesPitch = true; au.mozPreservesPitch = true; } catch (_) {}
   try {
     if (Math.abs(au.defaultPlaybackRate - r) > 0.001) au.defaultPlaybackRate = r;
@@ -424,35 +1369,48 @@ function applyRate() {
 }
 au.addEventListener("loadedmetadata", applyRate);
 au.addEventListener("play", applyRate);
-// 端末が勝手に戻したら入れ直す（入れられない値で入れ直しが続かないよう、1秒に3回まで）
 au.addEventListener("ratechange", () => {
-  const r = curRate();
+  const r = activeRate();
   if (Math.abs(au.playbackRate - r) < 0.001 && Math.abs(au.defaultPlaybackRate - r) < 0.001) return;
   if (++rateFix > 3) return;
   clearTimeout(rateFixT); rateFixT = setTimeout(() => { rateFix = 0; }, 1000);
   applyRate();
 });
-// 速さのバー（表示で 0.7〜1.5・0.1 刻み）。目盛りと今の値だけを大きく（つまみ 34px・今の値 30px・動かしている間は指の上に値の吹き出し）。
-// 目盛りの字はつまみの中心と同じ位置に並べる（左右の余白＝つまみの半分）。「入試」の印は付けない（上の RATE_BASE の注）。
 const rateP = r => Math.min(1, Math.max(0, (toDisp(r) - DISP[0]) / (DISP[DISP.length - 1] - DISP[0])));
 const onTick = (x, r) => Math.abs(x - toDisp(r)) < 0.005;
-// 目盛りに乗らない前の値（実際 1.5＝表示 1.15 など）は、つまみの位置だけ近い目盛りに置く（寄る向きをブラウザ任せにしない・塗りもつまみに合わせる）。
-// 保存の値は動かすまで変えない＝描いたときの value を data-v0 に残し、value がそれと同じあいだは onRateInput で書かない
-// （動かさずに触って離したときに change を出す端末でも、寄った値で上書きしない）。
+function syncRateUi() {
+  const r = curRate(), v = snapDisp(toDisp(r));
+  document.querySelectorAll(".rateui").forEach(ui => {
+    ui.style.setProperty("--p", rateP(r));
+    ui.classList.remove("drag");
+    ui.querySelectorAll(".rateNow, .bubble").forEach(x => { x.textContent = fmtRate(r); });
+    ui.querySelectorAll(".ticks span").forEach(x => x.classList.toggle("on", onTick(+x.dataset.r, r)));
+    const inp = ui.querySelector("input[data-rate]");
+    if (inp) { inp.value = String(v); inp.setAttribute("aria-valuetext", fmtRate(r) + "倍"); }
+    const off = ui.querySelector(".rateOff");
+    if (DISP.some(x => onTick(x, r))) { if (off) off.remove(); }
+    else if (!off) { const note = ui.querySelector("p.small:not(.rateOff)"); if (note) note.insertAdjacentHTML("beforebegin", `<p class="small rateOff" style="margin:0">${esc(TXT.rateOff)}</p>`); }
+  });
+  document.querySelectorAll('[data-act="rate"]').forEach(b => { b.textContent = fmtRate(r) + "x"; });
+  document.querySelectorAll(".rateLbl").forEach(b => { b.textContent = fmtRate(r); });
+  document.querySelectorAll(".examRateTxt").forEach(x => { x.textContent = TXT.examRate(fmtRate(r)); });
+}
 function vRatePanel() {
   const r = curRate(), v = snapDisp(toDisp(r)), p = (v - DISP[0]) / (DISP[DISP.length - 1] - DISP[0]);
   return `<div class="rateui" style="--p:${p}">
     <div class="rateval num"><b class="rateNow">${fmtRate(r)}</b><span>倍</span></div>
     <div class="rangewrap"><span class="bubble num" aria-hidden="true">${fmtRate(r)}</span>
-      <input type="range" class="rate" data-rate data-v0="${v}" min="${DISP[0]}" max="${DISP[DISP.length - 1]}" step="0.1" value="${v}" aria-label="再生の速さ" aria-valuetext="${fmtRate(r)}倍">
+      <input type="range" class="rate" data-rate data-v0="${v}" min="${DISP[0]}" max="${DISP[DISP.length - 1]}" step="0.1" value="${v}" ${isOwner ? "" : "disabled"} aria-label="再生の速さ" aria-valuetext="${fmtRate(r)}倍">
       <div class="ticks num" aria-hidden="true">${DISP.map(x => `<span class="${onTick(x, r) ? "on" : ""}" data-r="${x}">${x.toFixed(1)}</span>`).join("")}</div></div>
+    ${DISP.some(x => onTick(x, r)) ? "" : `<p class="small rateOff" style="margin:0">${esc(TXT.rateOff)}</p>`}
     <p class="small" style="margin:0">${esc(TXT.rateNote)}</p></div>`;
 }
-// バーを動かしている間＝描き直さずに、その場で値・目盛り・右下のボタンを塗り替え、鳴っている音にもすぐ効かせる
 function onRateInput(el, done) {
+  if (!isOwner) return;
   if (el.dataset.v0 !== undefined) { if (+el.value === +el.dataset.v0) return; delete el.dataset.v0; }
-  const r = toReal(snapDisp(+el.value));
-  S.settings.rate = r; S.settings.rateMine = true; rateFix = 0; applyRate();
+  const r = clampRate(toReal(snapDisp(+el.value)));
+  ratePreview = r; rateFix = 0; applyRate();
+  pendingRate = { rate: r };
   const ui = el.closest(".rateui");
   if (ui) {
     ui.style.setProperty("--p", rateP(r));
@@ -462,16 +1420,20 @@ function onRateInput(el, done) {
   }
   el.setAttribute("aria-valuetext", fmtRate(r) + "倍");
   document.querySelectorAll('[data-act="rate"]').forEach(b => { b.textContent = fmtRate(r) + "x"; });
-  if (done) { save(true); if (V.name === "examIntro") render(); } else save();
+  document.querySelectorAll(".rateLbl").forEach(b => { b.textContent = fmtRate(r); });
+  document.querySelectorAll(".examRateTxt").forEach(x => { x.textContent = TXT.examRate(fmtRate(r)); });
+  document.querySelectorAll(".rateOff").forEach(x => x.remove());
+  if (done) flushPending(); else scheduleSave();
 }
+au.addEventListener("play", () => { progressAt = performance.now(); });
 au.addEventListener("timeupdate", () => {
+  if (au.currentTime !== lastT) { lastT = au.currentTime; progressAt = performance.now(); }
   if (pending && pending.to != null && au.currentTime >= pending.to) { au.pause(); finish(true); }
   addListen(); paintPlayer();
 });
 au.addEventListener("ended", () => { finish(true); paintPlayer(); });
 au.addEventListener("error", () => { if (pending) failPlay("音声を読み込めませんでした（もう一度押してください）"); });
-// iPhone の自動再生の制限：押した中で同期に1回鳴らすと、その audio 要素はあとから操作の外でも鳴らせる（本番モード用）
-const SILENT = (() => {   // 0.1 秒の無音の WAV（8kHz・8bit・モノラル）
+const SILENT = (() => {
   const n = 800, b = new Uint8Array(44 + n), v = new DataView(b.buffer);
   const w = (o, s) => { for (let i = 0; i < s.length; i++) b[o + i] = s.charCodeAt(i); };
   w(0, "RIFF"); v.setUint32(4, 36 + n, true); w(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
@@ -480,7 +1442,10 @@ const SILENT = (() => {   // 0.1 秒の無音の WAV（8kHz・8bit・モノラ�
   let s = ""; for (const x of b) s += String.fromCharCode(x);
   return "data:audio/wav;base64," + btoa(s);
 })();
+let clickSeq = 0, unlockSeq = -1;
 function unlockAudio() {
+  if (unlockSeq === clickSeq) return;
+  unlockSeq = clickSeq;
   try {
     const C = window.AudioContext || window.webkitAudioContext;
     if (C) { beep.ctx = beep.ctx || new C(); if (beep.ctx.resume) beep.ctx.resume(); }
@@ -496,14 +1461,12 @@ function unlockAudio() {
 au.addEventListener("playing", () => { listenTick = performance.now(); paintPlayer(); });
 au.addEventListener("pause", () => {
   addListen(); listenTick = null;
-  // 本番中に外から止まった（着信・画面ロック・イヤホン抜け）＝一時停止の状態にして ▶ を出す（黙って止まったままにしない）
   if (V.name === "exam" && pending && !V.paused && !au.ended && !(pending.to != null && au.currentTime >= pending.to)) {
+    V.held = V.held ?? V.cue;
     V.paused = true;
     cue("止まりました。▶ で続けます");
     mountPlayer(vPlayer());
   }
-  // 流し聞き・シャドーイングも同じ（外から止まったら ▶ を出す・▶ やロック画面の再生で続きから）
-  // src を替えた直後の pause（替える前の音の分が遅れて届く）は外からの停止に数えない
   if (isLoopView() && pending && !V.paused && !au.ended && performance.now() - srcAt > 400 && !(pending.to != null && au.currentTime >= pending.to)) {
     V.paused = true;
     mountPlayer(vPlayer());
@@ -511,7 +1474,6 @@ au.addEventListener("pause", () => {
   paintPlayer();
 });
 
-// 画面を消さない（本番・問題の間だけ）
 let wake = null;
 async function keepAwake(on) {
   try {
@@ -519,16 +1481,28 @@ async function keepAwake(on) {
     if (!on && wake) { await wake.release(); wake = null; }
   } catch (_) { wake = null; }
 }
-document.addEventListener("visibilitychange", () => { if (!document.hidden && (V.name === "q" || V.name === "exam" || V.name === "shadow")) keepAwake(true); });
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) {
+    if (V.name === "q" || V.name === "exam" || V.name === "shadow") keepAwake(true);
+    reconcileState();
+  } else {
+    if (V.name === "exam") examHold();
+    syncSaveOnLeave();
+  }
+});
+window.addEventListener("focus", () => { reconcileState(); });
 
 // ---------- 画面の状態 ----------
 let V = { name: "home" };
 let TAB = "home";
-let rateOpen = false;   // 下のプレイヤーの速さの箱を開いているか
-let reloadPending = false;   // 新しい版の画面が届いた（問題・本番の途中だった）＝問題の外に出たら読み込み直す
+let rateOpen = false;
+let reloadPending = false;
+let reloadPackLater = false;
 function go(v) {
   if (reloadPending && !["q", "exam", "examEnd", "end", "flowPlay", "shadow"].includes(v.name)) { location.reload(); return; }
-  if (deferredPack && !["q", "exam", "examEnd", "flowPlay", "shadow"].includes(v.name)) { setPack(deferredPack); deferredPack = null; }
+  const outside = !["q", "exam", "examEnd", "flowPlay", "shadow"].includes(v.name);
+  if (deferredPack && outside) { setPack(deferredPack.p, deferredPack.cache); deferredPack = null; reloadPackLater = false; pruneCaches(); }
+  if (reloadPackLater && outside) { reloadPackLater = false; loadPack().then(() => { if (!inQuestion()) render(); }).catch(() => {}); }
   rateOpen = false;
   V = v; window.scrollTo(0, 0); render();
 }
@@ -543,22 +1517,27 @@ function pickToday() {
   }
   const sz1 = PACK.items.filter(i => i.type === "sz1-pick").map(i => i.id);
   const sz2 = PACK.items.filter(i => i.type === "sz2-fill").map(i => i.id);
-  // 前の形（今日の5問）の途中の記録が今日の分に残っていたら、済んだ問題を先に残して3問に数え直す（解いた記録・苦手の箱はそのまま）
   const done = t && t.date === ymd() && Array.isArray(t.ids) && Array.isArray(t.done) ? t.done.filter(id => ITEMS[id] && t.ids.includes(id)) : [];
   const choose = (pool, n, keep) => {
     const due = pool.filter(isDue).sort((a, b) => S.rec[a].box.due.localeCompare(S.rec[b].box.due));
     const fresh = mixKinds(pool.filter(id => !S.rec[id]));
-    const old = pool.filter(id => S.rec[id] && !isDue(id)).sort((a, b) => S.rec[a].last - S.rec[b].last);
+    const old = [...pool.filter(id => S.rec[id] && !inBox(id)).sort((a, b) => S.rec[a].last - S.rec[b].last),
+      ...pool.filter(id => inBox(id) && !isDue(id)).sort((a, b) => S.rec[a].box.due.localeCompare(S.rec[b].box.due))];
     const out = keep.slice(0, n);
     for (const id of [...due, ...fresh, ...old]) { if (out.length >= n) break; if (!out.includes(id) && !done.includes(id)) out.push(id); }
     return out;
   };
   const ids = [...choose(sz1, TODAY_SZ1, done.filter(isSz1)), ...choose(sz2, TODAY_SZ2, done.filter(id => !isSz1(id)))];
-  S.today = { date: ymd(), ids, done: done.filter(id => ids.includes(id)) };
-  save();
+  const nextToday = { date: ymd(), ids, done: done.filter(id => ids.includes(id)) };
+  S.today = nextToday;
+  if (isOwner) {
+    commitState(s => {
+      if (!s.today || s.today.date !== nextToday.date || String(s.today.ids) !== String(nextToday.ids)) s.today = cloneObj(nextToday);
+    }, { silent: true });
+  }
   return S.today;
 }
-function mixKinds(ids) {   // 型が続かないように並べ替える
+function mixKinds(ids) {
   const by = {};
   for (const id of ids) (by[ITEMS[id].pattern || "sz2"] ||= []).push(id);
   const out = []; let left = true;
@@ -575,30 +1554,25 @@ function pickKind(kind, n) {
   return out;
 }
 function startSession(ids, mode, label) {
+  if (!isOwner) { toast(TXT.readOnlyMsg); return; }
   if (!ids.length) { toast("この中の問題はありません"); return; }
   go({ name: "q", mode, label, ids, i: 0, results: [], st: freshQ() });
   keepAwake(true);
 }
-function freshQ() { return { sel: null, done: false, plays: 0, qplays: 0, inputs: {}, grade: null, self: {}, paper: !!S.settings.paper, fb: null, flowAsked: false }; }
-// 報告の書きかけ（開いているか・選んだ種類・ひとこと）。問題では問題ごと、設定では設定の画面ごと
+function freshQ() { return { sel: null, done: false, submitting: false, ansId: fbRid(), plays: 0, qplays: 0, inputs: {}, grade: null, self: {}, paper: !!S.settings.paper, fb: null, flowAsked: false, showJa: false, showFullJa: false }; }
 function fbState() {
   const host = V.name === "q" && V.st ? V.st : V;
   return host.fb || (host.fb = { open: false, kind: "", text: "" });
 }
 function fbTake() { const ta = $("#fbTxt"); if (ta) fbState().text = ta.value; }
-// 書いた報告を1件にして、先に端末へ保存する（送れなくても消えない）。種類が無ければ聞いて null
-function fbMake() {
+function fbBuild() {
   fbTake();
   const f = fbState(), inQ = V.name === "q";
   if (!f.kind) { toast(TXT.fbPickKind); return null; }
-  const r = { rid: fbRid(), id: inQ ? curItem().id : "", t: Date.now(), kind: f.kind, text: f.text.trim().slice(0, FB_MAX), pack: PACK.version, shell: APP_VER, from: inQ ? "問題" : "設定", sent: 0 };
-  S.reports.push(r); save(true);
-  Object.assign(f, { open: false, kind: "", text: "" });
-  return r;
+  return { rid: fbRid(), id: inQ ? curItem().id : "", t: Date.now(), kind: f.kind, text: f.text.trim().slice(0, FB_MAX), pack: PACK.version, shell: APP_VER, from: inQ ? "問題" : "設定", sent: 0 };
 }
 
 // ---------- 描画 ----------
-// 下のプレイヤーを描き、その実際の高さを --plh に入れる（app.css の下の余白＝隠れて押せない所を作らない）
 const plhObs = "ResizeObserver" in window ? new ResizeObserver(es => { for (const e of es) setPlh(e.target.offsetHeight); }) : null;
 function setPlh(h) { document.documentElement.style.setProperty("--plh", h + "px"); }
 function mountPlayer(html) {
@@ -609,27 +1583,33 @@ function mountPlayer(html) {
   setPlh(p ? p.offsetHeight : 0);
   if (p && plhObs) plhObs.observe(p);
 }
+function vRoBanner() {
+  if (storageErr) return `<div class="robar err" id="roBanner"><b>${esc(TXT.storageDown)}</b></div>`;
+  if (!storageReady || isOwner) return "";
+  return `<div class="robar" id="roBanner"><div><b>${esc(TXT.readOnlyTitle)}</b><div class="sub">${esc(TXT.readOnlySub)}</div></div><button class="btn sm pri" data-act="takeover">${esc(TXT.takeoverBtn)}</button></div>`;
+}
 function render() {
   applyAccent();
   const app = $("#app");
   const tabs = $("#tabs");
   const inQ = hasPlayer();
-  // 本番の結果画面でもタブを隠す＝タブで抜けて本番の成績が記録されずに消える道を塞ぐ
   const noTabs = inQ || V.name === "examEnd";
   tabs.classList.toggle("hide", noTabs);
   app.classList.toggle("noTab", noTabs);
   for (const b of tabs.querySelectorAll("button")) b.classList.toggle("on", b.dataset.tab === TAB);
-  if (!PACK) { app.innerHTML = `<div class="stack"><div class="lab">LOADING</div><h1>読み込み中</h1><p class="sub" id="loadErr"></p></div>`; mountPlayer(""); return; }
+  if (!PACK) { app.innerHTML = vRoBanner() + `<div class="stack"><div class="lab">LOADING</div><h1>読み込み中</h1><p class="sub" id="loadErr"></p></div>`; mountPlayer(""); return; }
   const html = { home: vHome, practice: vPractice, flow: vFlow, settings: vSettings, q: vQ, end: vEnd, examIntro: vExamIntro, exam: vExam, examEnd: vExamEnd, flowPlay: vFlowPlay, shadow: vShadow }[V.name]();
-  app.innerHTML = html;
+  app.innerHTML = vRoBanner() + html;
   mountPlayer(inQ ? vPlayer() : "");
   paintPlayer(); paintSaving();
 }
 
 function vSaveNotice() {
+  const dis = isOwner ? "" : " disabled";
   if (S.pack && REMOTE && REMOTE.version !== S.pack.version) {
-    return `<div class="notice ac stack"><b>新しい問題の版があります</b><span class="sub">更新すると全部を取り直します（約${Math.round(REMOTE.bytes / 1e6)}MB・Wi-Fi で）。学習の記録は消えません。</span>${saveBtn("更新する")}</div>`;
+    return `<div class="notice ac stack"><b>新しい問題の版があります</b><span class="sub">更新すると全部を取り直します（約${Math.round(REMOTE.bytes / 1e6)}MB・Wi-Fi で）。学習の記録は消えません。</span>${saveBtn("更新する", dis)}</div>`;
   }
+  if (S.pack && S.pack.broken) return `<div class="notice ac stack"><span class="sub">${esc(TXT.packBroken(S.pack.broken))}</span>${saveBtn("保存し直す", dis)}</div>`;
   if (S.pack) return "";
   const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
   const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
@@ -637,12 +1617,12 @@ function vSaveNotice() {
     <b>はじめに：オフラインで使えるようにする</b>
     ${standalone ? "" : `<span class="sub">① 先に<b>ホーム画面に追加</b>（${ios ? "Safari の共有ボタン →「ホーム画面に追加」" : "Chrome のメニュー →「ホーム画面に追加」"}）。追加したアイコンから開き直してから ② を押すと、保存が消えにくくなります。</span>${installEvt ? `<button class="btn sm" data-act="install">ホーム画面に追加</button>` : ""}`}
     <span class="sub">② 問題と音声を端末に保存（約${REMOTE ? Math.round(REMOTE.bytes / 1e6) : 27}MB・Wi-Fi で・数分）。保存が終わるまでは、ネットにつないだまま使えます。</span>
-    ${saveBtn("保存する")}
+    ${saveBtn("保存する", dis)}
   </div>`;
 }
-function saveBtn(label) {
+function saveBtn(label, dis = "") {
   if (saving && !saving.failed) return `<div class="stack"><div class="prog"><i id="saveBar"></i></div><span class="sub" id="saveTxt"></span></div>`;
-  return `${saving && saving.failed ? `<span class="sub" style="color:var(--ng)">保存が止まりました：${esc(saving.err)}（もう一度押すと続きから）</span>` : ""}<button class="btn pri" data-act="save">${label}</button>`;
+  return `${saving && saving.failed ? `<span class="sub" style="color:var(--ng)">保存が止まりました：${esc(saving.err)}（もう一度押すと続きから）</span>` : ""}<button class="btn pri" data-act="save"${dis}>${label}</button>`;
 }
 
 function vHome() {
@@ -651,21 +1631,23 @@ function vHome() {
   const w = weekStats();
   const boxN = Object.keys(S.rec).filter(id => ITEMS[id] && inBox(id)).length;
   const dueN = Object.keys(S.rec).filter(id => ITEMS[id] && isDue(id)).length;
+  const dis = isOwner ? "" : " disabled";
   return `<div class="stack">
     <div class="row"><div><div class="lab">LISTENING · SHIZUOKA</div><h1>今日の練習</h1></div><span class="gap"></span>
       <button class="btn sm ghost" data-act="settings" aria-label="設定">設定</button></div>
     ${vSaveNotice()}
+    ${vDraft()}
     <div class="today">
       <div class="lab">TODAY</div>
       <div class="row"><span class="bignum">${t.ids.length - left.length}<span class="sub" style="font-size:20px"> / ${t.ids.length}</span></span><span class="gap"></span>
         <span class="sub">${dueN ? `復習 ${dueN}問を含む` : "対話 2問＋スピーチ 1セット"}</span></div>
-      <button class="btn pri big" data-act="today">${left.length ? (left.length === t.ids.length ? "はじめる" : "つづける") : "もう1回（別の問題）"}</button>
+      <button class="btn pri big" data-act="today"${dis}>${left.length ? (left.length === t.ids.length ? "はじめる" : "つづける") : "もう1回（別の問題）"}</button>
     </div>
     <div class="stats">
       <div class="card"><div class="lab">THIS WEEK</div><b>${w.min}<span class="sub"> 分</span></b><span class="sub">聞いた時間</span></div>
       <div class="card"><div class="lab">SOLVED</div><b>${w.n}<span class="sub"> 問</span></b><span class="sub">今週解いた数</span></div>
     </div>
-    ${boxN ? `<button class="card tap kind" data-act="box" style="min-height:0;width:100%"><div class="row" style="width:100%"><div><div class="lab">REVIEW</div><b>苦手の箱 ${boxN}問</b></div><span class="gap"></span><span class="sub">${dueN ? `今日 ${dueN}問` : "期限はまだ"}</span></div></button>` : ""}
+    ${boxN ? `<button class="card tap kind" data-act="box" style="min-height:0;width:100%"${dis}><div class="row" style="width:100%"><div><div class="lab">REVIEW</div><b>苦手の箱 ${boxN}問</b></div><span class="gap"></span><span class="sub">${dueN ? `今日 ${dueN}問` : "期限はまだ"}</span></div></button>` : ""}
   </div>`;
 }
 
@@ -674,14 +1656,15 @@ function vPractice() {
     const pool = PACK.items.filter(i => k === "sz2" ? i.type === "sz2-fill" : i.pattern === k);
     return { all: pool.length, done: pool.filter(i => S.rec[i.id]).length };
   };
-  const best = no => { const b = (S.exams || {})[no]; return b ? `${b.best}<span class="sub">/14</span>` : `<span class="sub">—</span>`; };
+  const best = e => { const b = (S.exams || {})[e.no]; return b && String(b.ids) === String([...e.sz1, e.sz2]) ? `${b.best}<span class="sub">/14</span>` : `<span class="sub">—</span>`; };
+  const dis = isOwner ? "" : " disabled";
   return `<div class="stack">
     <div><div class="lab">PRACTICE</div><h1>練習</h1></div>
     <h2>本番の形で通す（約10分）</h2>
     <p class="sub" style="margin:0">放送と同じ順番・回数・間で進みます。対話4問＋スピーチ3問＝14点。</p>
-    <div class="exams">${PACK.exams.map(e => `<button class="exam" data-act="exam" data-no="${e.no}"><span class="lab">NO.</span><b>${e.no}</b><span class="num">${best(e.no)}</span></button>`).join("")}</div>
+    <div class="exams">${PACK.exams.map(e => `<button class="exam" data-act="exam" data-no="${e.no}"><span class="lab">NO.</span><b>${e.no}</b><span class="num">${best(e)}</span></button>`).join("")}</div>
     <h2 style="margin-top:8px">形式ごとに5問</h2>
-    <div class="grid2">${KINDS.map(k => { const c = count(k.key); return `<button class="card tap kind" data-act="kind" data-kind="${esc(k.key)}"><b>${esc(k.label)}</b><span class="num sub">${c.done} / ${c.all}</span></button>`; }).join("")}</div>
+    <div class="grid2">${KINDS.map(k => { const c = count(k.key); return `<button class="card tap kind" data-act="kind" data-kind="${esc(k.key)}"${dis}><b>${esc(k.label)}</b><span class="num sub">${c.done} / ${c.all}</span></button>`; }).join("")}</div>
   </div>`;
 }
 
@@ -690,32 +1673,35 @@ function vFlow() {
   const reg = (S.flow || []).filter(id => ITEMS[id]);
   const recent = reg.filter(id => S.rec[id] && S.rec[id].last >= wk);
   const list = recent.length ? recent : reg;
-  // シャドーイングに出すのは解いた問題だけ（解いたら台本と解説が出る＝台本を確かめた）。新しく解いた順
   const solved = type => Object.keys(S.rec).filter(id => ITEMS[id] && ITEMS[id].type === type).sort((a, b) => S.rec[b].last - S.rec[a].last);
   const sp = solved("sz2-fill"), dl = solved("sz1-pick");
   const row = (id, who) => `<button class="r rbtn" data-act="shadow" data-id="${esc(id)}"><span>${esc(id)}・${esc(who)}</span><span class="sub">${ymd(new Date(S.rec[id].last)).slice(5)}　›</span></button>`;
   return `<div class="stack">
-    <div><div class="lab">LISTEN AGAIN</div><h1>流し聞き</h1></div>
+    <div><div class="lab">LISTEN &amp; READ</div><h1>聞いて読む</h1></div>
     <div class="card stack">
       <h2>聞き方の順番</h2>
-      <p class="ja" style="margin:0">意味の分からない英語を流すだけでは、聞く力はあまり伸びません。<b>解く → 台本で確かめる → 音に重ねて読む（オーバーラッピング）→ 少し遅れて追いかけて言う（シャドーイング）</b>の順が効きます。ここで流すのは、解いて台本を確かめたスピーチだけです。</p>
+      <p class="ja" style="margin:0">意味の分からない英語を流すだけでは、聞く力はあまり伸びません。<b>① 解く → ② 英文と和訳を読んで確かめる → ③ 音に重ねて読む（オーバーラッピング）→ ④ 少し遅れて追いかけて言う（シャドーイング）</b>の順が効きます。①は「練習」のタブで。②〜④は、下の「解いた問題」から1つ選んで進めます。</p>
     </div>
     <div class="card stack"><h2>再生の速さ</h2>${vRatePanel()}</div>
-    <h2>流し聞き（登録したスピーチ ${list.length}本）</h2>
-    <p class="sub" style="margin:0">${esc(TXT.flowNote)}</p>
-    ${list.length ? `<button class="btn pri big" data-act="flowStart">流す（くり返し）</button><div class="textlist">${list.map(id => `<div class="r"><span>${esc(id)}・${esc(ITEMS[id].speaker.name)}</span><span class="sub">${S.rec[id] ? ymd(new Date(S.rec[id].last)).slice(5) : ""}</span></div>`).join("")}</div>`
-      : `<p class="sub">スピーチの問題を解いて解説を見たときに「聞き流しに登録」を押すと、ここに入ります。</p>`}
-    <h2 style="margin-top:8px">シャドーイング</h2>
-    <p class="sub" style="margin:0">${esc(TXT.shadowNote)}</p>
+    <h2>② 〜 ④　解いた問題から選ぶ</h2>
+    <ol class="steps">
+      <li><b>${esc(TXT.modeName.read)}</b><span class="sub">${esc(TXT.stepRead)}</span></li>
+      <li><b>${esc(TXT.modeName.over)}</b><span class="sub">${esc(TXT.stepOver)}</span></li>
+      <li><b>${esc(TXT.modeName.shadow)}</b><span class="sub">${esc(TXT.stepShadow)}</span></li>
+    </ol>
     ${sp.length || dl.length ? `${sp.length ? `<div class="lab">SPEECH · スピーチ</div><div class="textlist">${sp.map(id => row(id, ITEMS[id].speaker.name)).join("")}</div>` : ""}
       ${dl.length ? `<div class="lab">DIALOG · 対話</div><div class="textlist">${dl.map(id => row(id, ITEMS[id].speakers.map(s => s.name).join(" と "))).join("")}</div>` : ""}`
       : `<p class="sub">${esc(TXT.shadowEmpty)}</p>`}
+    <h2 style="margin-top:8px">おまけ：流し聞き（登録したスピーチ ${list.length}本）</h2>
+    <p class="sub" style="margin:0">${esc(TXT.flowNote)}</p>
+    ${list.length ? `<button class="btn pri big" data-act="flowStart">流す（くり返し）</button><div class="textlist">${list.map(id => `<div class="r"><span>${esc(id)}・${esc(ITEMS[id].speaker.name)}</span><span class="sub">${S.rec[id] ? ymd(new Date(S.rec[id].last)).slice(5) : ""}</span></div>`).join("")}</div>`
+      : `<p class="sub">スピーチの問題を解いて解説を見たときに「聞き流しに登録」を押すと、ここに入ります。</p>`}
   </div>`;
 }
 
-// ---------- 流し聞きとシャドーイング（くり返し＝止めるまで・速さは毎回入れ直す＝applyRate） ----------
+// ---------- 流し聞きとシャドーイング ----------
 let loopTok = 0;
-async function loopWait(sec) {   // 一時停止の間は数えない
+async function loopWait(sec) {
   const tok = loopTok; let left = sec * 1000;
   while (left > 0) {
     await new Promise(r => setTimeout(r, 100));
@@ -724,7 +1710,7 @@ async function loopWait(sec) {   // 一時停止の間は数えない
   }
 }
 async function untilResumed() { const tok = loopTok; while (V.paused) { await new Promise(r => setTimeout(r, 100)); if (tok !== loopTok) throw new Error("stop"); } }
-function setMedia(title, album) {   // ロック画面・通知の表示（Media Session）。画面を消したときの動きは【未実測】（実機の試験待ち）
+function setMedia(title, album) {
   try {
     if (!("mediaSession" in navigator)) return;
     navigator.mediaSession.metadata = new MediaMetadata({ title, artist: "英語リスニング", album });
@@ -736,7 +1722,6 @@ function setMedia(title, album) {   // ロック画面・通知の表示（Media
     }
   } catch (_) {}
 }
-// 流し聞き：登録したスピーチを順に流し、最後まで行ったら最初へ（止めるまで）
 async function runFlow() {
   const tok = ++loopTok, E = V;
   try {
@@ -746,17 +1731,15 @@ async function runFlow() {
       paintLoop();
       const ok = await playFile(it.audio.speech.file);
       if (tok !== loopTok) return;
-      if (!ok) { E.paused = true; E.stalled = true; mountPlayer(vPlayer()); paintPlayer(); await untilResumed(); E.stalled = false; continue; }   // 鳴らせなかった＝▶ で同じスピーチを頭から
+      if (!ok) { E.paused = true; E.stalled = true; mountPlayer(vPlayer()); paintPlayer(); await untilResumed(); E.stalled = false; continue; }
       await loopWait(1.5);
       E.i = (E.i + 1) % E.ids.length;
       if (E.i === 0) E.round++;
     }
   } catch (e) { if (String(e.message) !== "stop") toast("止まりました：" + e.message); }
 }
-// シャドーイングの文の区切り。対話は区間（segments）のまま。スピーチは区間が1本なので、音声の文の間（1.5 秒の無音）から取る＝問題のパックは変えない。
-// 物差し＝-40dB・0.9 秒（ffmpeg silencedetect で 40本とも「文の数−1」と一致した値・2026-11-23）。数が合わなければ字数で割った目安。
 const SENT_CACHE = {};
-function splitSentences(t) {   // Mr. Mt. などで切らない
+function splitSentences(t) {
   const out = []; let cur = "";
   for (const w of String(t).trim().split(/\s+/)) {
     cur = cur ? cur + " " + w : w;
@@ -780,11 +1763,11 @@ async function silenceGaps(file) {
       if (m < thr) { if (run == null) run = t; }
       else if (run != null) { if (t - run >= minRun && run > 0.3) gaps.push([run, t]); run = null; }
     }
-    return gaps;   // 終わりの無音は数えない（最後まで無音のまま＝run が残る）
+    return gaps;
   } finally { if (url.startsWith("blob:")) URL.revokeObjectURL(url); }
 }
 async function sentencesOf(it) {
-  if (it.type === "sz1-pick") return it.audio.main.segments.map(s => ({ text: s.text, who: s.who, start: Math.max(0, s.start - 0.05), end: s.start + s.sec + 0.1 }));
+  if (it.type === "sz1-pick") return it.audio.main.segments.map(s => ({ text: s.text, who: s.who, kind: s.kind, start: Math.max(0, s.start - 0.05), end: s.start + s.sec + 0.1 }));
   const a = it.audio.speech;
   if (SENT_CACHE[a.file]) return SENT_CACHE[a.file];
   const texts = splitSentences(it.speech);
@@ -800,7 +1783,41 @@ async function sentencesOf(it) {
   }
   return (SENT_CACHE[a.file] = out);
 }
-// シャドーイング：文を1つ流す → その文の長さぶん（いまの速さで）待つ → 次の文。最後まで行ったら最初から（止めるまで）
+// 和訳を英文の1文ずつにそろえる（対話＝行ごと・スピーチ＝「。」で区切って数が合うときだけ。合わなければ全文を1つの箱に）
+function jaSplit(t) {
+  const out = []; let cur = "";
+  for (const ch of String(t || "")) {
+    if ("」』）".includes(ch) && !cur && out.length) { out[out.length - 1] += ch; continue; }
+    cur += ch;
+    if ("。！？".includes(ch)) { out.push(cur.trim()); cur = ""; }
+  }
+  if (cur.trim()) out.push(cur.trim());
+  return out;
+}
+function jaOf(it, sents) {
+  if (it.type === "sz1-pick") {
+    const dj = Array.isArray(it.dialog_ja) ? it.dialog_ja : [];
+    let d = 0;
+    const lines = sents.map(s => s.kind === "question" ? (it.question_ja || "") : (dj[d++] || ""));
+    return { lines: lines.every(isNonEmptyStr) ? lines : null, all: [...dj, it.question_ja || ""].filter(isNonEmptyStr).join("\n") };
+  }
+  const parts = jaSplit(it.speech_ja);
+  return { lines: parts.length === sents.length ? parts : null, all: it.speech_ja || "" };
+}
+// 通して鳴らし、読まれる少し前に次の文へ色を移す（④シャドーイングと②の通し聞き）
+async function playTracked(E, tok, file, from, to) {
+  const lead = () => 0.3 * curRate();
+  const iv = setInterval(() => {
+    if (tok !== loopTok || V !== E) { clearInterval(iv); return; }
+    if (curFile !== file || au.paused) return;
+    const t = au.currentTime + lead();
+    let k = E.k;
+    while (k + 1 < E.sents.length && E.sents[k + 1].start <= t && (to == null || E.sents[k + 1].start < to - 0.2)) k++;
+    if (k !== E.k) { E.k = k; paintLoop(); }
+  }, 100);
+  try { return await playFile(file, from, to); } finally { clearInterval(iv); }
+}
+async function stalledWait(E) { E.paused = true; E.stalled = true; mountPlayer(vPlayer()); paintPlayer(); await untilResumed(); E.stalled = false; }
 async function runShadow() {
   const tok = ++loopTok, E = V;
   try {
@@ -808,23 +1825,41 @@ async function runShadow() {
       E.phase = "prep"; paintLoop();
       const sents = await sentencesOf(ITEMS[E.id]);
       if (tok !== loopTok) return;
-      E.sents = sents; render();
+      E.sents = sents; E.phase = "ready"; render();
     }
+    if (!E.started) return;   // ▶ を押すまでは読むだけ
     const it = ITEMS[E.id], file = mainFile(it);
-    setMedia(`${it.id}・シャドーイング`, "シャドーイング");
-    for (;;) {
-      for (; E.k < E.sents.length; E.k++) {
-        const s = E.sents[E.k];
-        E.phase = "listen"; paintLoop();
-        const ok = await playFile(file, s.start, s.end);
-        if (tok !== loopTok) return;
-        if (!ok) { E.paused = true; E.stalled = true; mountPlayer(vPlayer()); paintPlayer(); await untilResumed(); E.stalled = false; E.k--; continue; }
-        E.phase = "say"; paintLoop();
-        await loopWait(Math.max(1, (s.end - s.start) / curRate()));
+    setMedia(`${it.id}・${TXT.modeName[E.mode]}`, TXT.modeName[E.mode]);
+    if (E.mode === "over") {   // ③＝次の文に先に色→音に重ねて読む→（間ありなら）同じ長さだけ止めてなぞって言う
+      for (;;) {
+        for (; E.k < E.sents.length; E.k++) {
+          const s = E.sents[E.k];
+          E.phase = "ready"; paintLoop();
+          await loopWait(0.7);
+          E.phase = "read"; paintLoop();
+          const ok = await playFile(file, s.start, s.end);
+          if (tok !== loopTok) return;
+          if (!ok) { await stalledWait(E); E.k--; continue; }
+          if (E.gap) { E.phase = "say"; paintLoop(); await loopWait(Math.max(1, (s.end - s.start) / curRate())); }
+        }
+        E.k = 0; E.round++;
+        E.phase = "ready"; paintLoop();
+        await loopWait(1.5);
       }
-      E.k = 0; E.round++;
+    }
+    for (;;) {   // ②（1回通すか1文だけ）と④（止まらずに通す→最後だけ数秒待つ→くり返す）
       E.phase = "listen"; paintLoop();
-      await loopWait(1.5);
+      const one = E.mode === "read" && E.one;
+      const ok = await playTracked(E, tok, file, E.sents[E.k].start, one ? E.sents[E.k].end : null);
+      if (tok !== loopTok) return;
+      if (!ok) { await stalledWait(E); continue; }
+      if (E.mode === "read") {
+        E.started = false; E.paused = true; E.one = false; if (!one) E.k = 0; E.phase = "ready";
+        mountPlayer(vPlayer()); paintLoop(); return;
+      }
+      E.phase = "wait"; E.k = E.sents.length; paintLoop();
+      await loopWait(3);
+      E.k = 0; E.round++;
     }
   } catch (e) { if (String(e.message) !== "stop") toast("止まりました：" + e.message); }
 }
@@ -837,21 +1872,48 @@ function vFlowPlay() {
 function vShadow() {
   const E = V, it = ITEMS[E.id];
   const nameOf = w => (it.speakers ? (it.speakers.find(s => s.id === w) || {}).name : it.speaker.name) || "Question";
-  const body = E.sents
-    ? `${E.sents.some(s => s.approx) ? `<p class="small" style="margin:0">${esc(TXT.approx)}</p>` : ""}<div class="lyrics">${E.sents.map((s, k) => `<button class="ln" data-act="shadowJump" data-k="${k}">${s.who ? `<span class="w">${esc(nameOf(s.who))}</span>` : ""}${esc(s.text)}</button>`).join("")}</div>`
-    : `<p class="sub">文の区切りを調べています…</p>`;
+  const enOn = E.mode === "over" || E.showEn, jaOn = E.showJa;
+  const ja = E.sents ? jaOf(it, E.sents) : null;
+  const perLine = jaOn && ja && ja.lines;
+  const tog = (act, on, label, lock) => `<button class="tog${on ? " on" : ""}" data-act="${act}" aria-pressed="${on}"${lock ? " disabled" : ""}>${on ? "✓ " : ""}${label}</button>`;
+  const modes = ["read", "over", "shadow"].map(m => `<button class="seg${E.mode === m ? " on" : ""}" data-act="shadowMode" data-m="${m}" aria-pressed="${E.mode === m}">${esc(TXT.modeName[m]).replace(" ", "<br>")}</button>`).join("");
+  const note = { read: TXT.stepRead, over: TXT.stepOver, shadow: TXT.stepShadow }[E.mode];
+  const ln = (s, k) => {
+    const cls = k === E.k ? " now" : k < E.k ? " past" : "";
+    const en = enOn ? `<span class="en">${esc(s.text)}</span>` : "";
+    const jl = perLine ? `<span class="jl">${esc(ja.lines[k])}</span>` : "";
+    return `<button class="ln${cls}" data-act="shadowJump" data-k="${k}">${s.who ? `<span class="w">${esc(nameOf(s.who))}</span>` : ""}${en}${jl}</button>`;
+  };
+  let body;
+  if (!E.sents) body = `<p class="sub">文の区切りを調べています…</p>`;
+  else if (!enOn && !perLine) {
+    body = jaOn ? `<div class="jaBox"><p class="ja" style="margin:0;white-space:pre-line">${esc(ja.all)}</p></div>` : `<p class="sub">英文は出していません（上の「英文」で出せます）。音のすぐあとを追いかけて言ってください。</p>`;
+  } else {
+    body = `${E.sents.some(s => s.approx) ? `<p class="small" style="margin:0">${esc(TXT.approx)}</p>` : ""}<div class="lyrics">${E.sents.map(ln).join("")}</div>
+      ${jaOn && !ja.lines ? `<div class="lab">和訳（全文）</div><div class="jaBox"><p class="ja" style="margin:0;white-space:pre-line">${esc(ja.all)}</p></div>` : ""}`;
+  }
   return `<div class="stack"><div class="qhead"><button class="close" data-act="loopStop" aria-label="やめる">✕</button>
-    <span class="pos">シャドーイング</span><span class="sub">${esc(it.id)}</span><span class="gap"></span><span class="sub num" id="loopRound"></span></div>
-    <div class="cue" id="shCue"></div>${body}</div>`;
+    <span class="pos">${esc(TXT.modeName[E.mode])}</span><span class="sub">${esc(it.id)}</span><span class="gap"></span><span class="sub num" id="loopRound"></span></div>
+    <div class="segs">${modes}</div>
+    <p class="small" style="margin:0">${esc(note)}</p>
+    <div class="togs">${tog("togEn", enOn, "英文", E.mode === "over")}${tog("togJa", jaOn, "和訳")}${E.mode === "over" ? tog("togGap", !!E.gap, "文ごとに間をあける") : ""}
+      <button class="tog" data-act="rateDet" aria-expanded="${!!E.rateDet}">速さ <b class="num rateLbl">${fmtRate(curRate())}</b>倍 ${E.rateDet ? "▴" : "▾"}</button></div>
+    ${E.rateDet ? `<div class="card stack">${vRatePanel()}</div>` : ""}
+    <div class="cue" id="shCue">${esc(cueText(E))}</div>${body}</div>`;
 }
-// 描き直さずに、いまの文・済んだ文・合図だけ塗り替える
+const CUE = {
+  read: { listen: "聞きながら読む", ready: "▶ で通して聞く・文を押すとその文だけ" },
+  over: { ready: "次の文（色の付いた文）", read: "音に重ねて読む", say: "もう一度なぞって言う" },
+  shadow: { listen: "追いかけて言う", wait: "言い終えたら、また最初から", ready: "▶ で始める" }
+};
+const cueText = E => E.phase === "prep" ? "" : (E.started ? (CUE[E.mode] || {})[E.phase] : E.mode === "over" ? "▶ で始める（色の付いた文から）" : (CUE[E.mode] || {}).ready) || "";
 function paintLoop() {
   const E = V;
   const r = document.getElementById("loopRound"); if (r) r.textContent = E.round > 1 ? `${E.round}周目` : "";
   if (E.name === "flowPlay") document.querySelectorAll(".ln").forEach((b, i) => b.classList.toggle("now", i === E.i));
   if (E.name === "shadow") {
     const c = document.getElementById("shCue");
-    if (c) c.textContent = E.phase === "say" ? "まねして言う" : E.phase === "prep" ? "" : "聞く";
+    if (c) c.textContent = cueText(E);
     document.querySelectorAll(".lyrics .ln").forEach((b, k) => { b.classList.toggle("now", k === E.k); b.classList.toggle("past", k < E.k); });
     const now = document.querySelector(".lyrics .ln.now");
     if (now && now !== paintLoop.last) { paintLoop.last = now; try { now.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); } catch (_) {} }
@@ -860,17 +1922,18 @@ function paintLoop() {
 }
 
 function vSettings() {
-  const st = S.pack ? `保存済み（版 ${esc(S.pack.version)}・音声 ${S.pack.files} 本・${S.pack.persisted ? "消えにくい保存" : "端末の都合で消えることがある保存"}）` : "まだ保存していない（ネットから読んでいます）";
+  const st = S.pack && S.pack.broken ? esc(TXT.packBroken(S.pack.broken)) : S.pack ? `保存済み（版 ${esc(S.pack.version)}・音声 ${S.pack.files} 本・${S.pack.persisted ? "消えにくい保存" : "端末の都合で消えることがある保存"}）` : "まだ保存していない（ネットから読んでいます）";
+  const dis = isOwner ? "" : " disabled";
   return `<div class="stack">
     <div class="row"><button class="btn sm" data-act="back">← 戻る</button></div>
     <div><div class="lab">SETTINGS</div><h1>設定</h1></div>
     <div class="card stack"><h2>アクセントの色</h2>
-      <div class="colors">${ACCENTS.map((a, i) => `<button data-act="accent" data-i="${i}" style="background:${a.c}" aria-label="${a.name}" aria-pressed="${S.settings.accent === i}"></button>`).join("")}</div></div>
+      <div class="colors">${ACCENTS.map((a, i) => `<button data-act="accent" data-i="${i}" style="background:${a.c}" aria-label="${a.name}" aria-pressed="${S.settings.accent === i}"${dis}></button>`).join("")}</div></div>
     <div class="card stack"><h2>再生の速さ</h2>${vRatePanel()}</div>
-    <div class="card stack"><h2>オフラインの保存</h2><span class="sub">${st}</span>${S.pack ? `<button class="btn sm" data-act="resave">保存し直す</button>` : ""}${vSaveNotice()}</div>
+    <div class="card stack"><h2>オフラインの保存</h2><span class="sub">${st}</span>${S.pack ? `<button class="btn sm" data-act="resave"${dis}>保存し直す</button>` : ""}${vSaveNotice()}</div>
     <div class="card stack"><h2>学習の記録</h2>
       <span class="sub">機種を替えるときや、保存が消えたときのために書き出せます（端末の中だけに入っています）。</span>
-      <div class="row"><button class="btn sm" data-act="export">書き出す</button><button class="btn sm" data-act="importOpen">読み込む</button></div>
+      <div class="row"><button class="btn sm" data-act="export">書き出す</button><button class="btn sm" data-act="importOpen"${dis}>読み込む</button></div>
       <div id="ioBox"></div></div>
     ${vFbCard()}
     <p class="small">問題・音声はすべてオリジナル（過去の入試の文・音声は使っていません）。音声は合成音声です。アプリの版 ${APP_VER}／問題の版 ${esc(PACK.version)}</p>
@@ -920,14 +1983,12 @@ function calendarSvg(f) {
   return s + `</svg>`;
 }
 
-// ----- 地図（座標の欄＝grid・streets・landmarks・places[].at・start から描く・2026-11-23） -----
-// 印の建物名は答える前は出さない（show_name の印＝対話が目印に使う印だけ出す）。答えたあとは全部の名前を出す（ans＝正解の印）。
-// 地図の地面は明るい色に固定（ダークモードでも読める）。字は表示で 13px 前後になる大きさ（1ます 44・横7ます）。
+// ----- 地図（座標から描く） -----
 function mapSvg(f, ans, sel) {
   const S = 44, [W, H] = f.grid;
   const cx = c => c[0] * S + S / 2, cy = c => c[1] * S + S / 2;
   const fit = (t, w, max) => Math.min(max, Math.floor((w - 6) / Math.max(1, [...t].length)));
-  const lab = (t, x0, y, fs, col = "#1E293B", w = 700) => { const half = [...t].length * fs / 2 + 2, x = Math.max(half, Math.min(W * S - half, x0)); return `<text x="${x}" y="${y}" dy="0.35em" text-anchor="middle" font-size="${fs}" font-weight="${w}" fill="${col}" stroke="#F8FAFC" stroke-width="3" paint-order="stroke">${esc(t)}</text>`; };   // 字が図の外へ出ないよう横の位置を寄せる
+  const lab = (t, x0, y, fs, col = "#1E293B", w = 700) => { const half = [...t].length * fs / 2 + 2, x = Math.max(half, Math.min(W * S - half, x0)); return `<text x="${x}" y="${y}" dy="0.35em" text-anchor="middle" font-size="${fs}" font-weight="${w}" fill="${col}" stroke="#F8FAFC" stroke-width="3" paint-order="stroke">${esc(t)}</text>`; };
   const marksIn = new Set(f.places.filter(p => p.in).map(p => p.at.join(",")));
   let s = `<svg class="map" viewBox="0 0 ${W * S} ${H * S}" role="img" aria-label="${esc(f.title_ja || "地図")}・目印：${esc([...f.landmarks.map(l => l.name_ja), ...f.places.filter(p => p.show_name).map(p => p.name_ja)].join("・"))}">`;
   s += `<rect width="${W * S}" height="${H * S}" rx="8" fill="#F8FAFC"/>`;
@@ -940,7 +2001,6 @@ function mapSvg(f, ans, sel) {
   for (const l of f.landmarks) {
     const w = (l.w || 1) * S, h = (l.h || 1) * S, x = l.at[0] * S, y = l.at[1] * S;
     s += `<rect x="${x + 3}" y="${y + 3}" width="${w - 6}" height="${h - 6}" rx="6" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5"/>`;
-    // 中に印があるときは、名前を印の無いますへ寄せる
     const free = [];
     for (let i = 0; i < (l.w || 1); i++) for (let j = 0; j < (l.h || 1); j++) if (!marksIn.has(`${l.at[0] + i},${l.at[1] + j}`)) free.push([l.at[0] + i, l.at[1] + j]);
     const lx = free.length ? free.reduce((a, c) => a + cx(c), 0) / free.length : x + w / 2;
@@ -967,8 +2027,7 @@ function mapSvg(f, ans, sel) {
   return s + `</svg>`;
 }
 
-// ----- 2つの性質の絵（選択肢の props から描く・問題のデータは変えない） -----
-// 物の形は質問文の名詞で決め、色・大きさ・柄・中身は props から。知らない形・値が1つでもあれば "" を返す＝文字のカードのまま。
+// ----- 2つの性質の絵 -----
 const PCOL = { black: "#23272E", white: "#F3F4F6", brown: "#9A6A3F", blue: "#3B82F6", pink: "#F472B6", green: "#22C55E", red: "#EF4444" };
 const PEMO = { dog: "🐕", cat: "🐈", guitar: "🎸", birds: "🐦", fish: "🐟", stars: "⭐", hearts: "❤️", animals: "🦁", space: "🪐",
   "Mt. Fuji": "🗻", sea: "🌊", "rice ball": "🍙", sandwich: "🥪", strawberry: "🍓", chocolate: "🍫", sleeping: "💤", "playing with a ball": "⚽" };
@@ -985,7 +2044,7 @@ function propSvg(it, c) {
   const base = (PBASE.find(([re]) => re.test(it.question || "")) || [])[1];
   if (!base || !Object.keys(p).length || Object.entries(p).some(([k, v]) => !PKNOWN[k] || !PKNOWN[k](v))) return "";
   const fill = PCOL[p.color] || "#C9CED6";
-  const ln = `stroke="#4B5563" stroke-width="1.6" stroke-linejoin="round"`;   // 下地は明るい灰（app.css .pic）＝黒も白も縁で見える
+  const ln = `stroke="#4B5563" stroke-width="1.6" stroke-linejoin="round"`;
   const emo = (e, x, y, s = 22) => e ? `<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" dominant-baseline="central">${e}</text>` : "";
   const sc = p.size === "small" ? 0.66 : 1;
   let g = "";
@@ -1008,7 +2067,6 @@ function propSvg(it, c) {
     case "ticket": g = `<path d="M10 22 L90 22 L90 36 Q84 40 90 44 L90 62 L10 62 L10 44 Q16 40 10 36Z" fill="#F3F4F6" ${ln}/><text x="38" y="48" font-size="16" font-weight="800" text-anchor="middle" fill="#1F2937">${p.day === "Saturday" ? "SAT" : "SUN"}</text><line x1="60" y1="26" x2="60" y2="58" stroke="#9CA3AF" stroke-dasharray="3 3"/>${emo(p.time === "morning" ? "🌅" : "🌇", 75, 42, 18)}`; break;
   }
   if (!g) return "";
-  // 大きさ（big／small）は形ごとに縮める（cake・dog は中で縮めた）
   if (p.size && base !== "cake" && base !== "dog") g = `<g transform="translate(50 74) scale(${sc}) translate(-50 -74)">${g}</g>`;
   return `<svg class="pic" viewBox="0 0 100 80" aria-hidden="true">${g}</svg>`;
 }
@@ -1020,14 +2078,28 @@ function vQ() {
   const it = curItem(), st = V.st;
   const head = `<div class="qhead"><button class="close" data-act="quit" aria-label="やめる">✕</button>
     <span class="pos">${V.i + 1} / ${V.ids.length}</span><span class="sub">${esc(V.label)}</span><span class="gap"></span>
-    <div class="dots" aria-label="聞いた回数">${[0, 1].map(k => `<i class="${(it.type === "sz1-pick" ? st.plays : st.plays) > k ? "on" : ""}"></i>`).join("")}</div></div>`;
+    <div class="dots" aria-label="聞いた回数">${[0, 1].map(k => `<i class="${st.plays > k ? "on" : ""}"></i>`).join("")}</div></div>`;
   return head + (it.type === "sz1-pick" ? vSz1(it, st) : vSz2(it, st));
 }
 function speakersLine(it) { return `<div class="who">${it.speakers.map(s => `<b>${esc(s.name)}</b>`).join(" と ")} の会話</div>`; }
+function hasPracticeJa(it) {
+  if (!it) return false;
+  if (it.type === "sz1-pick") return isNonEmptyStr(it.question_ja);
+  return Array.isArray(it.questions) && it.questions.some(q => isNonEmptyStr(q.q_ja) || isNonEmptyStr(q.frame_ja));
+}
+function hasFullJa(it) {
+  if (!it) return false;
+  if (it.type === "sz1-pick") return isNonEmptyStr(it.question_ja) || (Array.isArray(it.dialog_ja) && it.dialog_ja.some(isNonEmptyStr));
+  return isNonEmptyStr(it.speech_ja);
+}
+const JA_UPDATE_NOTE = `<p class="small" style="margin:0">和訳は新しい問題パックに更新すると表示されます（ホームの「更新する」）。</p>`;
 function vSz1(it, st) {
+  const inPractice = V.name === "q", hasJa = hasPracticeJa(it);
   let out = `<div class="stack">${speakersLine(it)}
     ${!st.plays && !st.done ? `<p class="sub" style="margin:0">先に絵を見てから、下の ▶ で会話と質問を聞きます（本番は2回）。</p>` : ""}
-    ${vFigure(it, st, st.done)}`;
+    ${inPractice ? (hasJa ? `<div class="jaBar"><button class="btn sm${st.showJa ? " pri" : ""}" data-act="toggleJa" aria-pressed="${!!st.showJa}" aria-expanded="${!!st.showJa}">${st.showJa ? "和訳を隠す" : "和訳の表示"}</button></div>` : JA_UPDATE_NOTE) : ""}
+    ${inPractice && hasJa && st.showJa ? `<div class="jaBox"><div class="lab">質問の和訳</div><p class="ja" style="margin:0">${esc(it.question_ja || "")}</p></div>` : ""}
+    ${vFigure(it, st, st.done || !isOwner)}`;
   if (st.done) out += vExplainSz1(it, st);
   return out + `</div>`;
 }
@@ -1035,112 +2107,120 @@ function vExplainSz1(it, st) {
   const ok = st.sel === it.answer;
   const lines = it.audio.main.segments;
   const nameOf = w => (it.speakers.find(s => s.id === w) || {}).name || "Question";
+  const dLines = (it.dialog || []).map((d, k) => ({ name: nameOf(d.who), ja: (it.dialog_ja || [])[k] || "" }));
+  const dis = isOwner ? "" : " disabled", inPractice = V.name === "q", hasFull = hasFullJa(it);
   return `<div class="sheet">
     <div class="res ${ok ? "ok" : "ng"}">${ok ? "正解" : "不正解"}<span class="sub" style="font-size:14px;margin-left:10px">正解は ${it.answer}${st.conf ? `・${st.conf === "sure" ? "自信あり" : "たぶん"}` : ""}</span></div>
     <div class="lab">SCRIPT · 文を押すとその文だけ聞けます</div>
     <div>${lines.map((s, k) => `<button class="ln${s.kind === "question" ? " q" : ""}" data-act="line" data-k="${k}"><span class="w">${esc(nameOf(s.who))}</span>${esc(s.text)}</button>`).join("")}</div>
+    ${inPractice ? (hasFull ? `<div class="jaBar"><button class="btn sm${st.showFullJa ? " pri" : ""}" data-act="toggleFullJa" aria-expanded="${!!st.showFullJa}">${st.showFullJa ? "全文の和訳を閉じる" : "全文の和訳"}</button></div>` : (hasPracticeJa(it) ? JA_UPDATE_NOTE : "")) : ""}
+    ${inPractice && hasFull && st.showFullJa ? `<div class="jaBox">${dLines.map(x => `<div class="jaLine"><span class="w">${esc(x.name)}</span>${esc(x.ja)}</div>`).join("")}<div class="jaLine"><span class="w">Question</span>${esc(it.question_ja || "")}</div></div>` : ""}
     <div class="lab">解説</div><p class="ja" style="margin:0">${esc(it.explanation_ja)}</p>
     ${it.distractors ? `<div class="lab">ほかの選択肢</div><div class="small">${MARKS.filter(m => it.distractors[m]).map(m => `${m}：${esc(it.distractors[m])}`).join("<br>")}</div>` : ""}
     <p class="small" style="margin:0">くわしい解説（3段）は準備中です。</p>
-    ${vReport(it, st)}
+    ${vReport(it, st, dis)}
   </div>`;
 }
-function vReport(it, st) {
+function vReport(it, st, dis = "") {
   const f = fbState();
-  if (!f.open) return `<button class="btn sm ghost" data-act="report">この問題おかしい</button>`;
-  return vFbForm(f, FB_KINDS_Q);
+  if (!f.open) return `<button class="btn sm ghost" data-act="report"${dis}>この問題おかしい</button>`;
+  return vFbForm(f, FB_KINDS_Q, dis);
 }
-// 報告の書く欄（問題と設定で同じ形・種類だけ違う）。チップで描き直してもひとことは f.text から戻す
-function vFbForm(f, kinds) {
+function vFbForm(f, kinds, dis = isOwner ? "" : " disabled") {
   const inSet = V.name === "settings";
   return `<div class="stack fbf">
-    <div class="fbk" role="group" aria-label="種類">${kinds.map((k, i) => `<button class="fbc" data-act="fbKind" data-k="${i}" aria-pressed="${f.kind === k}">${esc(k)}</button>`).join("")}</div>
+    <div class="fbk" role="group" aria-label="種類">${kinds.map((k, i) => `<button class="fbc" data-act="fbKind" data-k="${i}" aria-pressed="${f.kind === k}"${dis}>${esc(k)}</button>`).join("")}</div>
     ${f.kind === "音声がおかしい" ? `<p class="small fbwarn" style="margin:0">${esc(TXT.fbAudio)}</p>` : ""}
-    <textarea id="fbTxt" maxlength="${FB_MAX}" placeholder="${esc(inSet ? TXT.fbPhSet : TXT.fbPhQ)}">${esc(f.text)}</textarea>
+    <textarea id="fbTxt" maxlength="${FB_MAX}" placeholder="${esc(inSet ? TXT.fbPhSet : TXT.fbPhQ)}"${dis}>${esc(f.text)}</textarea>
     <p class="small" style="margin:0">${esc(TXT.fbNote)}${FEEDBACK_URL ? "<br>" + esc(inSet ? TXT.fbWhatSet : TXT.fbWhatQ) + "<br>" + esc(TXT.fbCost) : ""}</p>
-    <div class="row">${FEEDBACK_URL ? `<button class="btn sm pri" data-act="fbGo">送る</button>` : ""}<button class="btn sm${FEEDBACK_URL ? "" : " pri"}" data-act="fbSave">端末に残す</button><button class="btn sm ghost" data-act="${inSet ? "fbOpen" : "report"}">閉じる</button></div>
+    <div class="row">${FEEDBACK_URL ? `<button class="btn sm pri" data-act="fbGo"${dis}>送る</button>` : ""}<button class="btn sm${FEEDBACK_URL ? "" : " pri"}" data-act="fbSave"${dis}>端末に残す</button><button class="btn sm ghost" data-act="${inSet ? "fbOpen" : "report"}">閉じる</button></div>
   </div>`;
 }
-// 設定のカード：書く・まだ送っていない報告（1件ずつ消せる＝2回押し）・まとめて送る・送った件数
 function vFbCard() {
   const f = fbState();
   const wait = S.reports.filter(r => !r.sent), sent = S.reports.length - wait.length;
   const cut = s => (s.length > 40 ? s.slice(0, 40) + "…" : s);
-  const list = wait.slice().reverse().map(r => `<li class="fbi"><div><span class="sub num">${esc(fbDate(r.t))}${r.id ? "・" + esc(r.id) : ""}</span><br><b>${esc(r.kind)}</b>${r.text.trim() ? "：" + esc(cut(r.text.trim())) : ""}</div><button class="btn sm ghost" data-act="fbDel" data-rid="${esc(r.rid)}">消す</button></li>`).join("");
+  const dis = isOwner ? "" : " disabled";
+  const list = wait.slice().reverse().map(r => `<li class="fbi"><div><span class="sub num">${esc(fbDate(r.t))}${r.id ? "・" + esc(r.id) : ""}</span><br><b>${esc(r.kind)}</b>${r.text.trim() ? "：" + esc(cut(r.text.trim())) : ""}</div><button class="btn sm ghost" data-act="fbDel" data-rid="${esc(r.rid)}"${dis}>消す</button></li>`).join("");
   return `<div class="card stack"><h2>ご意見・不具合の報告</h2>
     <span class="sub">${FEEDBACK_URL ? `まだ送っていない報告 ${wait.length}件・送った報告 ${sent}件` : esc(TXT.fbCountLocal(wait.length))}</span>
-    ${f.open ? vFbForm(f, FB_KINDS_SET) : `<div class="row"><button class="btn sm" data-act="fbOpen">書く</button>${FEEDBACK_URL && wait.length ? `<button class="btn sm pri" data-act="fbAll" ${fbBusy ? "disabled" : ""}>${fbBusy ? esc(TXT.fbSending) : "まとめて送る"}</button>` : ""}</div>`}
+    ${f.open ? vFbForm(f, FB_KINDS_SET, dis) : `<div class="row"><button class="btn sm" data-act="fbOpen"${dis}>書く</button>${FEEDBACK_URL && wait.length ? `<button class="btn sm pri" data-act="fbAll" ${fbBusy || !isOwner ? "disabled" : ""}>${fbBusy ? esc(TXT.fbSending) : "まとめて送る"}</button>` : ""}</div>`}
     ${wait.length ? `<ul class="fbl">${list}</ul>` : ""}
   </div>`;
 }
 
 // 記述（型の仕様 §3・§5）
 function vSz2(it, st) {
-  const g = st.grade;
+  const inPractice = V.name === "q", hasJa = hasPracticeJa(it);
+  const dis = isOwner ? "" : " disabled";
   let out = `<div class="stack"><div class="who"><b>${esc(it.speaker.name)}</b> のスピーチ</div>
     ${!st.done ? `<p class="sub" style="margin:0">本番は「質問を1回 → スピーチを2回」。下の「質問」で先読み、▶ でスピーチ。</p>` : ""}
-    ${!st.done ? `<label class="paper"><input type="checkbox" data-act="paper" ${st.paper ? "checked" : ""}>紙に書いて、あとで模範解答を見て自己採点する</label>` : ""}
-    <div class="qset">${it.questions.map(q => vQBlock(it, q, st)).join("")}</div>`;
+    ${!st.done ? `<label class="paper"><input type="checkbox" data-act="paper" ${st.paper ? "checked" : ""}${dis}>紙に書いて、あとで模範解答を見て自己採点する</label>` : ""}
+    ${inPractice ? (hasJa ? `<div class="jaBar"><button class="btn sm${st.showJa ? " pri" : ""}" data-act="toggleJa" aria-pressed="${!!st.showJa}" aria-expanded="${!!st.showJa}">${st.showJa ? "和訳を隠す" : "和訳の表示"}</button></div>` : JA_UPDATE_NOTE) : ""}
+    <div class="qset">${it.questions.map(q => vQBlock(it, q, st, inPractice && hasJa && !!st.showJa)).join("")}</div>`;
   if (st.done) out += vExplainSz2(it, st);
   return out + `</div>`;
 }
 function frameHtml(q, st, qi) {
   let k = 0;
-  return esc(q.frame).replace(/\(\s*[①②]\s*\)/g, () => {
+  // 空欄の記号のまわりの空白＝半角・全角スペースだけ（tools\check_pack.py の SLOT_EN と同じ定義・\s は使わない）
+  return esc(q.frame).replace(/\([ 　]*[①②][ 　]*\)/g, () => {
     const key = qi + "-" + k, b = q.blanks[k]; k++;
     const res = st.grade && st.grade[key];
     const wide = q.no === 3 ? " wide" : "";
     if (st.paper && !st.done) return `<span class="num">（　${k === 1 ? "①" : "②"}　）</span>`;
     if (st.paper && st.done) return `<span class="num">（ <b>${esc(b.answer)}</b> ）</span>`;
-    return `<input class="${wide}${res ? (res.ok ? " ok" : " ng") : ""}" data-in="${key}" value="${esc(st.inputs[key] || "")}" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" ${st.done ? "readonly" : ""} aria-label="質問${q.no}の空欄${k}">`;
+    return `<input class="${wide}${res ? (res.ok ? " ok" : " ng") : ""}" data-in="${key}" value="${esc(st.inputs[key] || "")}" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" ${st.done || !isOwner ? "readonly" : ""} aria-label="質問${q.no}の空欄${k}">`;
   });
 }
-function vQBlock(it, q, st) {
+function vQBlock(it, q, st, showJa = false) {
   const qi = q.no;
   let tail = "";
   if (st.done) {
     const r = qResult(it, q, st);
     const keys = q.blanks.map((_, k) => qi + "-" + k);
     const anyNg = keys.some(k => !(st.grade[k] || {}).ok);
+    const selfLocked = !isOwner || (V.name === "examEnd" && V.saved) || (V.name === "q" && st.recorded);
     tail = `<div class="verdict ${r.pt ? "ok" : "ng"}">${r.pt ? "正解（2点）" : r.half ? "片方正解（このアプリでは0点）" : st.paper ? "自己採点してください" : "照合で合わない（模範解答を見て自己採点できます）"}${st.self[qi] != null ? "・自己採点" : ""}</div>`;
     if (!st.paper) tail += `<div class="model">模範解答：${q.blanks.map(b => `<b>${esc(b.answer)}</b>`).join(" ／ ")}${keys.map(k => st.grade[k] && st.grade[k].near ? `<br>綴りが近い：<b>${esc(st.inputs[k])}</b>（ここが違う）` : "").join("")}</div>`;
-    if (anyNg || st.paper) tail += `<div class="self"><span class="sub">模範解答と同じ意味なら：</span><button class="btn sm${st.self[qi] === true ? " pri" : ""}" data-act="self" data-q="${qi}" data-v="1">合っていた</button><button class="btn sm${st.self[qi] === false ? " pri" : ""}" data-act="self" data-q="${qi}" data-v="0">違っていた</button></div>`;
+    if (anyNg || st.paper) tail += `<div class="self"><span class="sub">模範解答と同じ意味なら：</span><button class="btn sm${st.self[qi] === true ? " pri" : ""}" data-act="self" data-q="${qi}" data-v="1" aria-pressed="${st.self[qi] === true}"${selfLocked ? " disabled" : ""}>合っていた</button><button class="btn sm${st.self[qi] === false ? " pri" : ""}" data-act="self" data-q="${qi}" data-v="0" aria-pressed="${st.self[qi] === false}"${selfLocked ? " disabled" : ""}>違っていた</button></div>`;
   }
-  return `<div class="qq"><div class="lab">QUESTION ${q.no}</div><div class="q">${esc(q.q)}</div><div class="frame">${frameHtml(q, st, qi)}</div>${tail}</div>`;
+  return `<div class="qq"><div class="lab">QUESTION ${q.no}</div><div class="q">${esc(q.q)}</div>${showJa && q.q_ja ? `<div class="jaSub">${esc(q.q_ja)}</div>` : ""}<div class="frame">${frameHtml(q, st, qi)}</div>${showJa && q.frame_ja ? `<div class="jaSub">${esc(q.frame_ja)}</div>` : ""}${tail}</div>`;
 }
 function vExplainSz2(it, st) {
   const sc = sz2Score(it, st);
   const inFlow = (S.flow || []).includes(it.id);
+  const dis = isOwner ? "" : " disabled", inPractice = V.name === "q", hasFull = hasFullJa(it);
   return `<div class="sheet">
     <div class="res ${sc.pt === 6 ? "ok" : "ng"}">${sc.pt} / 6 点<span class="sub" style="font-size:14px;margin-left:10px">${sc.pending ? "自己採点のこりあり" : ""}</span></div>
     <div class="lab">SCRIPT</div>
     <button class="ln" data-act="line" data-part="speech" data-k="0">${esc(it.speech)}</button>
+    ${inPractice ? (hasFull ? `<div class="jaBar"><button class="btn sm${st.showFullJa ? " pri" : ""}" data-act="toggleFullJa" aria-expanded="${!!st.showFullJa}">${st.showFullJa ? "全文の和訳を閉じる" : "全文の和訳"}</button></div>` : (hasPracticeJa(it) ? JA_UPDATE_NOTE : "")) : ""}
+    ${inPractice && hasFull && st.showFullJa ? `<div class="jaBox"><p class="ja" style="margin:0">${esc(it.speech_ja || "")}</p></div>` : ""}
     <div class="lab">解説</div><p class="ja" style="margin:0">${esc(it.explanation_ja)}</p>
     <p class="small" style="margin:0">くわしい解説（3段）は準備中です。</p>
     <div class="notice"><b>聞き流しに登録しますか</b><br><span class="sub">台本で意味を確かめたスピーチだけを、あとで流し聞きできます。</span><br>
-      <button class="btn sm${inFlow ? " pri" : ""}" data-act="flowReg" style="margin-top:8px">${inFlow ? "登録しました" : "登録する"}</button></div>
-    ${vReport(it, st)}
+      <button class="btn sm${inFlow ? " pri" : ""}" data-act="flowReg" style="margin-top:8px"${dis}>${inFlow ? "登録しました" : "登録する"}</button></div>
+    ${vReport(it, st, dis)}
   </div>`;
 }
 
 // 採点（型の仕様 §5＝大文字小文字・末尾の記号・短縮形を同じに扱う）
 const CONTR = { "don't": "do not", "doesn't": "does not", "didn't": "did not", "can't": "can not", "cannot": "can not", "won't": "will not",
   "isn't": "is not", "aren't": "are not", "wasn't": "was not", "weren't": "were not", "couldn't": "could not", "wouldn't": "would not",
-  "shouldn't": "should not", "haven't": "have not", "hasn't": "has not", "hadn't": "had not", "i'm": "i am", "it's": "it is",
-  "that's": "that is", "they're": "they are", "we're": "we are", "you're": "you are", "i'll": "i will", "we'll": "we will",
+  "shouldn't": "should not", "haven't": "have not", "hasn't": "has not", "hadn't": "had not", "i'm": "i am",
+  "they're": "they are", "we're": "we are", "you're": "you are", "i'll": "i will", "we'll": "we will",
   "they'll": "they will", "she'll": "she will", "he'll": "he will", "i've": "i have", "we've": "we have", "they've": "they have",
   "you'll": "you will", "it'll": "it will", "you've": "you have", "let's": "let us", "needn't": "need not" };
-// 's は is と has、'd は would と had の両方に取れる＝両方を試す
 const CONTR2 = { "'s": ["is", "has"], "'d": ["would", "had"] };
 const S_WORDS = new Set(["he", "she", "it", "that", "there", "here", "what", "who", "where", "when", "how"]);
 const D_WORDS = new Set(["i", "you", "he", "she", "we", "they", "it", "that"]);
 function normBase(s) {
-  // NFKC＝全角の ３・ｔｈｒｅｅ を半角に
   let t = String(s || "").normalize("NFKC").toLowerCase().replace(/[‘’`´]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, " ").trim();
-  t = t.replace(/^[("']+|[.,!?;:)"']+$/g, "").trim();
+  t = t.replace(/^[("'「『【［\[〈《]+|[.,!?;:)"'。、」』】］\]〉》・…]+$/g, "").trim();
   return t.split(" ").map(w => CONTR[w] || w).join(" ");
 }
-function norms(s) {   // 取りうる読みを全部（多くても 8 通り）
+function norms(s) {
   let outs = [""];
   for (const w of normBase(s).split(" ")) {
     const m = /^([a-z]+)('s|'d)$/.exec(w);
@@ -1158,8 +2238,6 @@ function lev(a, b) {
   for (let i = 1; i <= m; i++) { const c = [i]; for (let j = 1; j <= n; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; }
   return p[n];
 }
-// 綴りが近い＝語の数が同じで、違う語が1つだけ・その語が4字以上で差が1字（8字以上は2字）。
-// her と his・east と west のような語の取り違えは「近い」と言わない
 function nearMiss(x, a) {
   const xs = x.split(" "), as = a.split(" ");
   if (xs.length !== as.length) return false;
@@ -1173,7 +2251,6 @@ function gradeBlank(input, blank, isQ3) {
   if (!raw) return { ok: false };
   const acc = [...new Set([blank.answer, ...(blank.accept || [])].filter(Boolean).flatMap(norms))];
   let xs = norms(raw);
-  // 質問3の Because の書き足し（「Because, she …」のカンマも）＝外した形と外さない形の両方を比べる
   if (isQ3) xs = [...xs, ...xs.filter(x => /^because,? /.test(x)).map(x => x.replace(/^because,? /, ""))];
   xs = xs.filter(Boolean);
   if (xs.some(x => acc.includes(x))) return { ok: true };
@@ -1186,7 +2263,7 @@ function gradeSz2(it, st) {
 function qResult(it, q, st) {
   const oks = q.blanks.map((_, k) => !!(st.grade[q.no + "-" + k] || {}).ok);
   const all = oks.every(Boolean);
-  const half = q.blanks.length === 2 && oks.some(Boolean) && !all;   // 自己採点のあとも注記は残す
+  const half = q.blanks.length === 2 && oks.some(Boolean) && !all;
   if (st.self[q.no] != null) return { pt: st.self[q.no] ? 2 : 0, half: half && !st.self[q.no] };
   return { pt: all ? 2 : 0, half };
 }
@@ -1219,11 +2296,11 @@ function vPlayer() {
       <button class="play" data-act="play" aria-label="再生・一時停止">${V.paused ? playIcon() : pauseIcon()}</button>${rateChip}</div>
       <div class="time" id="ptime"></div></div></div>`;
   }
-  const it = curItem(), st = V.st;
+  const it = curItem(), st = V.st, dis = !isOwner || st.submitting ? " disabled" : "";
   let decide = "";
   if (!st.done) {
-    if (it.type === "sz1-pick" && st.sel) decide = `<div class="decide"><button class="btn" data-act="answer" data-c="maybe">たぶん</button><button class="btn sure" data-act="answer" data-c="sure">自信あり</button></div>`;
-    if (it.type === "sz2-fill") decide = `<div class="decide"><button class="btn" data-act="answer" data-c="maybe">${st.paper ? "答えを見る（たぶん）" : "たぶん"}</button><button class="btn sure" data-act="answer" data-c="sure">${st.paper ? "答えを見る（自信あり）" : "自信あり"}</button></div>`;
+    if (it.type === "sz1-pick" && st.sel) decide = `<div class="decide"><button class="btn" data-act="answer" data-c="maybe"${dis}>たぶん</button><button class="btn sure" data-act="answer" data-c="sure"${dis}>自信あり</button></div>`;
+    if (it.type === "sz2-fill") decide = `<div class="decide"><button class="btn" data-act="answer" data-c="maybe"${dis}>${st.paper ? "答えを見る（たぶん）" : "たぶん"}</button><button class="btn sure" data-act="answer" data-c="sure"${dis}>${st.paper ? "答えを見る（自信あり）" : "自信あり"}</button></div>`;
   } else {
     decide = `<div class="decide"><button class="btn sure" data-act="next">${V.i + 1 < V.ids.length ? "次へ" : "結果を見る"}</button></div>`;
   }
@@ -1240,7 +2317,6 @@ function paintPlayer() {
   const playing = !au.paused && !au.ended;
   p.classList.toggle("playing", playing);
   const b = p.querySelector('[data-act="play"]');
-  // 流し聞き・シャドーイングは、文と文の間（音が止まっている）も動いている＝ボタンは一時停止の状態で決める
   if (b) b.innerHTML = (isLoopView() ? !V.paused : playing) ? pauseIcon() : playIcon();
   const t = document.getElementById("ptime");
   const mine = (V.name === "q" || V.name === "flowPlay") && curFile && Object.values(curItem().audio || {}).some(a => a.file === curFile);
@@ -1261,16 +2337,17 @@ function vEnd() {
   </div>`;
 }
 
-// ---------- 本番モード（型の仕様 §4-2＝令和8年度の放送の順と秒数） ----------
+// ---------- 本番モード（型の仕様 §4-2・和訳一切なし） ----------
 function vExamIntro() {
   const e = PACK.exams.find(x => x.no === V.no);
+  const dis = isOwner ? "" : " disabled";
   return `<div class="stack">
     <div class="row"><button class="btn sm" data-act="back">← 戻る</button></div>
     <div><div class="lab">EXAM · NO.${e.no}</div><h1>本番の形で通す</h1></div>
     <div class="card stack"><span class="ja">(1) 対話を聞いて絵を選ぶ 4問：会話と質問を<b>2回</b>ずつ。答える時間は約6秒。<br>(2) スピーチ 3問：質問を1回読んだあと、スピーチを<b>2回</b>。答える時間は約20秒。<br>全部で約10分。途中で止められるのは一時停止だけです。</span></div>
-    <div class="card stack"><h2>再生の速さ</h2><p class="small" style="margin:0">${esc(TXT.examRate(fmtRate(curRate())))}</p>${vRatePanel()}</div>
-    <label class="paper"><input type="checkbox" data-act="paper" ${S.settings.paper ? "checked" : ""}>(2) は紙に書いて、あとで自己採点する</label>
-    <button class="btn pri big" data-act="examStart">はじめる</button>
+    <div class="card stack"><h2>再生の速さ</h2><p class="small examRateTxt" style="margin:0">${esc(TXT.examRate(fmtRate(curRate())))}</p>${vRatePanel()}</div>
+    <label class="paper"><input type="checkbox" data-act="paper" ${S.settings.paper ? "checked" : ""}${dis}>(2) は紙に書いて、あとで自己採点する</label>
+    <button class="btn pri big" data-act="examStart"${dis}>はじめる</button>
   </div>`;
 }
 function vExam() {
@@ -1278,13 +2355,13 @@ function vExam() {
   if (E.part === 1) {
     const it = ITEMS[E.e.sz1[E.k]];
     return `<div class="stack"><div class="qhead"><span class="pos">(1) ${"ABCD"[E.k]}</span><span class="sub">本番 NO.${E.e.no}</span><span class="gap"></span></div>
-      <div class="cue">${esc(E.cue || "")}</div>${speakersLine(it)}${vFigure(it, E.st[it.id], false)}</div>`;
+      <div class="cue">${esc(E.cue || "")}</div>${speakersLine(it)}${vFigure(it, E.st[it.id], !isOwner)}</div>`;
   }
   const it = ITEMS[E.e.sz2];
   return `<div class="stack"><div class="qhead"><span class="pos">(2)</span><span class="sub">本番 NO.${E.e.no}</span><span class="gap"></span></div>
     <div class="cue">${esc(E.cue || "")}</div><div class="who"><b>${esc(it.speaker.name)}</b> のスピーチ</div>
     <div class="qset">${it.questions.map(q => `<div class="qq"><div class="lab">QUESTION ${q.no}</div><div class="q">${esc(q.q)}</div><div class="frame">${frameHtml(q, E.st[it.id], q.no)}</div></div>`).join("")}</div>
-    ${E.finished ? `<button class="btn pri big" data-act="examGrade">答え合わせ</button>` : ""}</div>`;
+    ${E.finished ? `<button class="btn pri big" data-act="examGrade"${isOwner ? "" : " disabled"}>答え合わせ</button>` : ""}</div>`;
 }
 let examTok = 0;
 async function wait(sec) {
@@ -1295,10 +2372,8 @@ async function wait(sec) {
     if (!V.paused) left -= 100;
   }
 }
-// 一時停止は au.pause() だけ＝playFile の約束は「終わりまで鳴った」で解ける（pause では解けない）
-// 鳴らせなかったときは先へ進まず一時停止にする（▶ で同じ音声を頭から鳴らし直す）＝無音のまま本番が進まない
 async function examPlay(file) {
-  const tok = examTok;
+  const tok = examTok, was = V.cue;
   for (;;) {
     const ok = await playFile(file);
     if (tok !== examTok) throw new Error("stop");
@@ -1308,6 +2383,7 @@ async function examPlay(file) {
     mountPlayer(vPlayer()); paintPlayer();
     while (V.paused) { await new Promise(r => setTimeout(r, 100)); if (tok !== examTok) throw new Error("stop"); }
     V.retry = false;
+    cue(was);
   }
 }
 function cue(s, b) { V.cue = s; if (b) beep(); const c = document.querySelector(".cue"); if (c) c.textContent = s; paintPlayer(); }
@@ -1321,7 +2397,7 @@ async function runExam() {
       render();
       cue(`${"ABCD"[E.k]}　1回目`, true); await wait(1.6);
       cue(`${"ABCD"[E.k]}　1回目`); await examPlay(it.audio.main.file);
-      await wait(2.1);   // 型の仕様 §4-2：1回目の質問の終わりから2回目の対話まで約4.2秒（合図を含む）
+      await wait(2.1);
       cue(`${"ABCD"[E.k]}　2回目`, true); await wait(2.1);
       await examPlay(it.audio.main.file);
       cue("答える時間"); await wait(6.1);
@@ -1340,23 +2416,62 @@ async function runExam() {
   } catch (e) { if (String(e.message) !== "stop") toast("止まりました：" + e.message); }
   if (tok === examTok) keepAwake(false);
 }
-function examGrade() {
+// 本番の対話4問の加算は、DB の中の「この試行は記録済み」の鍵（ansDone の exam-sz1-<試行の時刻>）で1回だけ。
+// 画面側の sz1Recorded の印だけに頼らない（保存の失敗・離脱の保存の重なりでも二重にしない）
+const examSz1Key = t => (t ? "exam-sz1-" + t : "");
+function recordExamSz1Into(s, res, t) {
+  if (!Array.isArray(res)) return;
+  const key = examSz1Key(t);
+  if (key && hasAnsDone(s, key)) return;
+  for (const x of res) addRecordTo(s, x.id, x.ok, "exam", "exam");
+  if (key) markAnsDoneInto(s, key);
+}
+async function examGrade() {
+  if (!isOwner || V.name !== "exam" || V.grading) return;
   const E = V, res = [];
-  let p1 = 0;
-  for (const id of E.e.sz1) {
-    const it = ITEMS[id], st = E.st[id], ok = st.sel === it.answer;
-    if (ok) p1 += 2;
-    st.done = true; record(id, ok, "exam", "exam");
-    res.push({ id, ok });
+  E.grading = true;
+  // 押した時点の解答で採点・表示・途中保存をそろえる：入力欄は押せなくし（日本語入力の確定とぶつからないよう戻さない）、解答は複製して固定する
+  document.querySelectorAll("[data-in]").forEach(i => { i.disabled = true; });
+  { const s2 = E.st[E.e.sz2]; if (s2) s2.inputs = cloneObj(s2.inputs || {}); }
+  try {
+    let p1 = 0;
+    for (const id of E.e.sz1) {
+      const it = ITEMS[id], st = E.st[id], ok = st.sel === it.answer;
+      if (ok) p1 += 2;
+      st.done = true;
+      res.push({ id, ok });
+    }
+    const it2 = ITEMS[E.e.sz2], st2 = E.st[it2.id];
+    st2.done = true; gradeSz2(it2, st2);
+    const sc = sz2Score(it2, st2);
+    const rateVal = isNum(E.rate) && E.rate > 0 ? clampRate(E.rate) : null;
+    const draftT = draftStamp();
+    const examView = { name: "examEnd", e: E.e, st: E.st, p1, res, saved: false, sz1Recorded: false, rate: rateVal, draftT };
+    if (!sc.pending) {
+      const tx = await commitState(s => { saveExamInto(s, examView, false); });
+      if (tx.ok && !tx.aborted) { examView.sz1Recorded = true; examView.saved = true; }
+    } else {
+      const tx = await commitState(s => {
+        recordExamSz1Into(s, res, draftT);
+        if (s.draft && s.draft.t !== draftT) closeDraftInto(s, s.draft);
+        s.draft = makeExamDraft(examView, draftT, true);
+      });
+      if (tx.ok && !tx.aborted) examView.sz1Recorded = true;
+    }
+    go(examView);
+  } finally {
+    E.grading = false;
   }
-  const it2 = ITEMS[E.e.sz2], st2 = E.st[it2.id];
-  st2.done = true; gradeSz2(it2, st2);
-  go({ name: "examEnd", e: E.e, st: E.st, p1, res, saved: false, rate: E.rate });
-  if (saveExam(V)) render();   // 自己採点の残りが無ければ、答え合わせの時点で全部記録
 }
 function vExamEnd() {
   const E = V, it2 = ITEMS[E.e.sz2], st2 = E.st[it2.id];
   const sc = sz2Score(it2, st2), total = E.p1 + sc.pt;
+  const canExit = E.saved;
+  const statusMsg = E.saved
+    ? `<p class="sub" style="margin:0">記録しました。</p>`
+    : sc.pending
+      ? `<p class="sub" style="margin:0;color:var(--ng)">自己採点が残っています（あと ${sc.pending}）。質問ごとに「合っていた／違っていた」を押してください。</p>`
+      : `<p class="sub" style="margin:0">自己採点がそろいました。「記録して戻る」を押す前なら直せます。</p>`;
   return `<div class="stack">
     <div class="lab">EXAM · NO.${E.e.no} · RESULT</div>
     <h1>${total}<span class="sub" style="font-size:18px"> / 14 点</span></h1>
@@ -1366,65 +2481,201 @@ function vExamEnd() {
     <h2>(1) の答え</h2>
     <div class="textlist">${E.res.map((x, k) => `<div class="r"><span>${"ABCD"[k]}・${esc(x.id)}</span><span style="color:${x.ok ? "var(--ac)" : "var(--ng)"}">${x.ok ? "正解" : "不正解（正解 " + ITEMS[x.id].answer + "）"}</span></div>`).join("")}</div>
     <h2>(2) の答え</h2>
-    <div class="qset">${it2.questions.map(q => vQBlock(it2, q, st2)).join("")}</div>
-    ${E.saved ? `<p class="sub" style="margin:0">記録しました。</p>` : `<p class="sub" style="margin:0;color:var(--ng)">自己採点が残っています（あと ${sc.pending}）。質問ごとに「合っていた／違っていた」を押すと記録します。</p>`}
-    <button class="btn big${E.saved ? " pri" : ""}" data-act="examSave" ${E.saved ? "" : "disabled"}>練習へ戻る</button>
+    <div class="qset">${it2.questions.map(q => vQBlock(it2, q, st2, false)).join("")}</div>
+    ${statusMsg}
+    <button class="btn big pri" data-act="examSave" ${sc.pending ? "disabled" : ""}>${canExit ? "練習へ戻る" : "記録して戻る"}</button>
     <p class="small">間違えた問題は「苦手の箱」に入ります（本番で正解しても箱からは抜けません。抜けるのは練習で「自信あり」で正解したとき）。解説は練習で同じ問題を解くと見られます。</p>
   </div>`;
 }
 
-// 解いた sz2 をまだ記録していなければ記録する（「次へ」でも ✕ でも＝自己採点の残りは0点として）
-function recordPendingSz2() {
-  if (V.name !== "q") return;
+// 自己採点の途中管理（すべて単一トランザクション内で原子的に処理）
+const draftStamp = () => Math.max(Date.now(), (S.draftEnd || 0) + 1, (S.draft ? S.draft.t || 0 : 0) + 1);
+function draftEndInto(s, t) { s.draftEnd = Math.max(s.draftEnd || 0, t || 0); if (s.draft && (!t || (s.draft.t || 0) <= t)) s.draft = null; }
+function makeQDraft(it, st, mode, label, t) {
+  return { kind: "q", id: it.id, inputs: cloneObj(st.inputs), self: cloneObj(st.self), paper: !!st.paper, conf: st.conf || null, mode, label: label || "", ansId: st.ansId || fbRid(), t };
+}
+function makeExamDraft(E, t, sz1Done = !!E.sz1Recorded) {
+  const id = E.e.sz2, st = E.st[id];
+  const rVal = isNum(E.rate) && E.rate > 0 ? clampRate(E.rate) : null;
+  return { kind: "exam", id, inputs: cloneObj(st.inputs), self: cloneObj(st.self), paper: !!st.paper, no: E.e.no, ids: [...E.e.sz1, id], p1: E.p1, res: cloneObj(E.res), rate: rVal, sz1Recorded: !!sz1Done, t };
+}
+function saveExamInto(s, E, force) {
+  const it2 = ITEMS[E.e.sz2], st2 = E.st[it2.id], sc = sz2Score(it2, st2);
+  if ((sc.pending && !force) || E.saved) return "skip";
+  if (E.draftT && (s.draftEnd || 0) >= E.draftT && !(s.draft && s.draft.t === E.draftT)) return "already";
+  if (s.draft && s.draft.t !== E.draftT) closeDraftInto(s, s.draft);
+  if (E.draftT) draftEndInto(s, E.draftT);
+  if (!E.sz1Recorded && Array.isArray(E.res)) recordExamSz1Into(s, E.res, E.draftT);
+  addRecordTo(s, it2.id, sc.pt === 6, "exam", "exam", { pt: sc.pt });
+  s.exams = s.exams || {};
+  const ids = [...E.e.sz1, E.e.sz2], total = E.p1 + sc.pt, prev = s.exams[E.e.no], same = prev && String(prev.ids) === String(ids);
+  const rVal = isNum(E.rate) && E.rate > 0 ? clampRate(E.rate) : null;
+  s.exams[E.e.no] = { best: same ? Math.max(total, prev.best) : total, last: total, n: (prev ? prev.n : 0) + 1, t: Date.now(), rate: rVal, ids };
+  return "ok";
+}
+function closeDraftInto(s, d) {
+  if (!d || (s.draftEnd || 0) >= (d.t || 0)) return;
+  const it = ITEMS[d.id];
+  if (!it || (d.kind === "exam" && !d.ids.every(id => ITEMS[id]))) { draftEndInto(s, d.t); return; }
+  const st = draftState(d, it);
+  if (d.kind === "exam") {
+    const E = { e: { no: d.no, sz1: d.ids.slice(0, 4), sz2: d.id }, st: { [d.id]: st }, p1: d.p1, res: d.res, rate: isNum(d.rate) && d.rate > 0 ? d.rate : null, saved: false, sz1Recorded: d.sz1Recorded !== false, draftT: d.t };
+    saveExamInto(s, E, true);
+  } else {
+    const sc = sz2Score(it, st);
+    draftEndInto(s, d.t);
+    if (!d.ansId || !hasAnsDone(s, d.ansId)) {
+      addRecordTo(s, it.id, sc.pt === 6, d.conf, d.mode || "practice", { pt: sc.pt });
+      if (d.ansId) markAnsDoneInto(s, d.ansId);
+    }
+  }
+}
+async function draftSave() {
+  if (!isOwner) return { ok: false, reason: "not_owner" };
+  let make = null, myT = 0, myAnsId = "";
+  if (V.name === "q") {
+    const it = curItem(), st = V.st;
+    if (it.type !== "sz2-fill" || !st.done || st.recorded) return { ok: true };
+    myT = st.draftT || (st.draftT = draftStamp());
+    myAnsId = st.ansId || (st.ansId = fbRid());
+    make = () => makeQDraft(it, st, V.mode, V.label, myT);
+  } else if (V.name === "examEnd" && !V.saved) {
+    myT = V.draftT || (V.draftT = draftStamp());
+    make = () => makeExamDraft(V, myT);
+  } else return { ok: true };
+  let already = false;
+  const res = await commitState(s => {
+    if (hasAnsDone(s, myAnsId) || (s.draftEnd || 0) >= myT) { already = true; return false; }
+    if (s.draft && s.draft.t !== myT) closeDraftInto(s, s.draft);
+    s.draft = make();
+  });
+  if (already) {
+    if (V.name === "q" && V.st) V.st.recorded = true;
+    if (V.name === "examEnd") V.saved = true;
+    return { ok: true, already: true };
+  }
+  return res;
+}
+async function closeDraft(d) {
+  let missed = false;
+  const res = await commitState(s => {
+    if ((s.draftEnd || 0) >= (d.t || 0)) { missed = true; return false; }
+    closeDraftInto(s, d);
+  });
+  return res.ok && !missed;
+}
+function draftState(d, it) {
+  const st = Object.assign(freshQ(), { inputs: cloneObj(d.inputs || {}), self: cloneObj(d.self || {}), paper: !!d.paper, conf: d.conf || null, done: true, ansId: d.ansId || fbRid(), draftT: d.t });
+  gradeSz2(it, st);
+  return st;
+}
+function vDraft() {
+  const d = S.draft;
+  if (!d || !ITEMS[d.id] || (d.kind === "exam" && !d.ids.every(id => ITEMS[id]))) return "";
+  const dis = isOwner ? "" : " disabled";
+  return `<div class="notice ac stack"><b>${esc(d.kind === "exam" ? TXT.draftExam(d.no) : TXT.draftQ(d.id))}</b><span class="sub">${esc(TXT.draftNote)}</span>
+    <div class="row"><button class="btn sm pri" data-act="draftGo"${dis}>${esc(TXT.draftGo)}</button><button class="btn sm" data-act="draftClose"${dis}>${esc(TXT.draftClose)}</button></div></div>`;
+}
+async function recordPendingSz2() {
+  if (V.name !== "q") return true;
   const it = curItem(), st = V.st;
-  if (it.type !== "sz2-fill" || !st.done || st.recorded) return;
+  if (it.type !== "sz2-fill" || !st.done || st.recorded) return true;
   const sc = sz2Score(it, st);
-  record(it.id, sc.pt === 6, st.conf, V.mode, { pt: sc.pt });
+  let already = false;
+  const res = await commitState(s => {
+    if (hasAnsDone(s, st.ansId) || (st.draftT && (s.draftEnd || 0) >= st.draftT)) { already = true; return false; }
+    if (s.draft && s.draft.t === st.draftT) draftEndInto(s, st.draftT);
+    addRecordTo(s, it.id, sc.pt === 6, st.conf, V.mode, { pt: sc.pt });
+    markAnsDoneInto(s, st.ansId);
+  });
+  if (!res.ok && !already) return false;
   st.recorded = true;
   const r = V.results.find(x => x.id === it.id); if (r) Object.assign(r, { ok: sc.pt === 6, pt: sc.pt });
+  return true;
 }
-// 本番の (2) と本番の成績を記録する（自己採点の残りが無いときだけ・1回だけ）
-// force＝閉じるときなど、残りを0点として記録する（記録が消えるよりよい）
-function saveExam(E, force) {
+async function saveExam(E, force) {
   const it2 = ITEMS[E.e.sz2], st2 = E.st[it2.id], sc = sz2Score(it2, st2);
   if ((sc.pending && !force) || E.saved) return false;
-  record(it2.id, sc.pt === 6, "exam", "exam", { pt: sc.pt });
-  S.exams = S.exams || {};
-  const total = E.p1 + sc.pt, prev = S.exams[E.e.no];
-  S.exams[E.e.no] = { best: Math.max(total, prev ? prev.best : 0), last: total, n: (prev ? prev.n : 0) + 1, t: Date.now(), rate: E.rate || 1 };   // 点数は速さに関係なく本番の記録・速さは残しておく
-  E.saved = true; save(true);
-  return true;
+  let status = "skip";
+  const res = await commitState(s => {
+    status = saveExamInto(s, E, force);
+    if (status === "skip" || status === "already") return false;
+  });
+  if (!res.ok) return false;
+  if (status === "already" || status === "ok") {
+    E.sz1Recorded = true;
+    E.saved = true;
+    return status === "ok";
+  }
+  return false;
 }
 
 // ---------- 押したときの動き ----------
+function fbReset() {
+  const f = fbState();
+  f.open = false; f.kind = ""; f.text = "";
+}
 const ACT = {
   async save() { await savePack(); },
   // 保存し直す＝消さずに、1本ずつ大きさを照らして壊れたものだけ取り直す（途中で切れても、いまの保存で使い続けられる）。
-  // 壊れた・切れたの判定は savePack の goodAudio（0バイト・HTML・pack.json の大きさと違う）。古い版は全部そろってから消す
+  // 壊れた・切れたの判定は savePack の goodAudio（0バイト・HTML・pack.json の大きさと SHA-256 を照合）。
   async resave() { await savePack(); },
+  async takeover() { await takeoverOwner(); },
+  toggleJa() { if (V.name !== "q" || !hasPracticeJa(curItem())) return; V.st.showJa = !V.st.showJa; render(); },
+  toggleFullJa() { if (V.name !== "q" || !V.st.done || !hasFullJa(curItem())) return; V.st.showFullJa = !V.st.showFullJa; render(); },
   install() { if (installEvt) { installEvt.prompt(); installEvt = null; render(); } },
   settings() { go({ name: "settings" }); },
   back() { go({ name: TAB }); },
   home() { TAB = "home"; keepAwake(false); go({ name: "home" }); },
-  accent(d) { S.settings.accent = +d.i; save(); render(); },
-  today() {
+  async accent(d) {
+    if (!isOwner) { toast(TXT.readOnlyMsg); return; }
+    const idx = +d.i;
+    if (!Number.isInteger(idx) || idx < 0 || idx >= ACCENTS.length) return;
+    const res = await commitState(s => { s.settings.accent = idx; });
+    if (res.ok) render();
+  },
+  async today() {
+    if (!isOwner) { toast(TXT.readOnlyMsg); return; }
     let t = pickToday();
     let left = t.ids.filter(id => !t.done.includes(id));
-    if (!left.length) { S.today = null; t = pickToday(); left = t.ids; }
+    if (!left.length) {
+      const res = await commitState(s => { s.today = null; });
+      if (!res.ok) return;
+      S.today = null;
+      t = pickToday();
+      left = t.ids;
+    }
     startSession(left, "today", "今日の3問");
   },
   box() {
+    if (!isOwner) { toast(TXT.readOnlyMsg); return; }
+    // 復習する日の早い順＝日の来たものから。まだ日の来ていない問題が混ざるときは、見出しで分かるようにする
     const ids = Object.keys(S.rec).filter(id => ITEMS[id] && inBox(id)).sort((a, b) => S.rec[a].box.due.localeCompare(S.rec[b].box.due)).slice(0, 5);
-    startSession(ids, "box", "苦手の箱");
+    startSession(ids, "box", ids.some(id => !isDue(id)) ? TXT.boxEarly : "苦手の箱");
   },
-  kind(d) { startSession(pickKind(d.kind, d.kind === "sz2" ? 1 : 5), "practice", (KINDS.find(k => k.key === d.kind) || {}).label); },
-  quit() { recordPendingSz2(); stopAudio(); keepAwake(false); go({ name: TAB }); },
+  kind(d) {
+    if (!isOwner) { toast(TXT.readOnlyMsg); return; }
+    startSession(pickKind(d.kind, d.kind === "sz2" ? 1 : 5), "practice", (KINDS.find(k => k.key === d.kind) || {}).label);
+  },
+  async quit() {
+    if (isOwner) await recordPendingSz2();
+    stopAudio(); keepAwake(false); go({ name: TAB });
+  },
   pick(d) {
-    if (V.name === "exam") { const it = ITEMS[V.e.sz1[V.k]]; V.st[it.id].sel = d.m; vibe(); render(); return; }
-    if (V.st.done) return; V.st.sel = d.m; vibe(); render();
+    if (!isOwner) { toast(TXT.readOnlyMsg); return; }
+    if (V.name === "exam") {
+      const it = ITEMS[V.e.sz1[V.k]], st = V.st[it.id];
+      if (st.done) return;
+      st.sel = togglePick(st.sel, d.m, null);
+      vibe(); render(); return;
+    }
+    if (V.st.done || V.st.submitting) return;   // 確定待ちに選び直させない（保存した正誤と解説をずらさない）
+    V.st.sel = togglePick(V.st.sel, d.m, null);
+    vibe(); render();
   },
   async play() {
-    if (isLoopView()) {   // 流し聞き・シャドーイング＝一時停止と続き
+    if (isLoopView()) {   // 流し聞き・②〜④＝一時停止と続き
+      if (V.name === "shadow" && !V.started) { if (V.sents) { V.one = false; ACT.shadowStart(); } return; }
       V.paused = !V.paused;
       if (V.paused) au.pause();
       else if (V.stalled) unlockAudio();   // 鳴らせなかったあと＝押した中で解錠してから、同じ所を鳴らし直す（ループが続ける）
@@ -1448,9 +2699,13 @@ const ACT = {
   },
   rate() { rateOpen = !rateOpen; mountPlayer(vPlayer()); paintPlayer(); },
   // 速さを選ぶ＝端末に保存（次に開いても続く）・鳴っている音にもすぐ効かせる
-  setRate(d) {
-    const x = +d.r; if (!DISP.includes(x)) return; const r = toReal(x);   // d.r は表示の値
-    S.settings.rate = r; S.settings.rateMine = true; save(true); rateFix = 0; applyRate();
+  async setRate(d) {
+    if (!isOwner) { toast(TXT.readOnlyMsg); return; }
+    const x = +d.r; if (!DISP.includes(x)) return; const r = clampRate(toReal(x));   // d.r は表示の値
+    const res = await commitState(s => { s.settings.rate = r; s.settings.rateMine = true; });
+    if (!res.ok) return;
+    ratePreview = null; pendingRate = null;
+    rateFix = 0; applyRate();
     if (hasPlayer()) { mountPlayer(vPlayer()); paintPlayer(); } else render();
   },
   flowStart() {
@@ -1459,21 +2714,33 @@ const ACT = {
     const recent = reg.filter(id => S.rec[id] && S.rec[id].last >= wk);
     const ids = recent.length ? recent : reg;
     if (!ids.length) { toast("登録したスピーチがありません"); return; }
-    unlockAudio();   // 押した中で同期に（iPhone の自動再生の制限）
+    unlockAudio();   // 押した中で同期に（自動再生制限の解除）
     go({ name: "flowPlay", ids, i: 0, round: 1, paused: false });
     runFlow();
   },
   flowJump(d) { V.i = +d.i; V.paused = false; unlockAudio(); runFlow(); mountPlayer(vPlayer()); },
   flowNext() { V.i = (V.i + 1) % V.ids.length; if (V.i === 0) V.round++; V.paused = false; unlockAudio(); runFlow(); mountPlayer(vPlayer()); },
+  // ②〜④の画面＝開いた時点では鳴らさない（まず読む）。▶ か文を押すと始まる
   shadow(d) {
     if (!ITEMS[d.id]) return;
-    unlockAudio();
-    go({ name: "shadow", id: d.id, ids: [d.id], i: 0, k: 0, round: 1, paused: false, sents: null, phase: "prep" });
+    go({ name: "shadow", id: d.id, ids: [d.id], i: 0, k: 0, round: 1, paused: true, started: false, sents: null, phase: "prep", mode: "read", showEn: true, showJa: true, gap: true, rateDet: false, one: false });
     keepAwake(true);
     runShadow();
   },
-  shadowJump(d) { if (!V.sents) return; V.k = +d.k; V.paused = false; unlockAudio(); runShadow(); mountPlayer(vPlayer()); },
-  shadowAgain() { if (!V.sents) return; V.paused = false; unlockAudio(); runShadow(); mountPlayer(vPlayer()); },
+  shadowStart() { V.started = true; V.paused = false; unlockAudio(); runShadow(); mountPlayer(vPlayer()); paintLoop(); },
+  shadowJump(d) { if (!V.sents) return; V.k = +d.k; V.one = V.mode === "read"; ACT.shadowStart(); },
+  shadowAgain() { if (!V.sents) return; if (V.k >= V.sents.length) V.k = 0; V.one = V.mode === "read"; ACT.shadowStart(); },
+  shadowMode(d) {
+    if (!TXT.modeName[d.m] || V.mode === d.m) return;
+    if (V.sents) stopAudio();   // 文の区切りを調べている途中は止めない（止めると区切りが入らない）
+    const show = { read: [true, true], over: [true, false], shadow: [false, false] }[d.m];
+    Object.assign(V, { mode: d.m, started: false, paused: true, one: false, k: 0, round: 1, phase: V.sents ? "ready" : "prep", showEn: show[0], showJa: show[1] });
+    render();
+  },
+  togEn() { if (V.mode === "over") return; V.showEn = !V.showEn; render(); },
+  togJa() { V.showJa = !V.showJa; render(); },
+  togGap() { V.gap = !V.gap; render(); },
+  rateDet() { V.rateDet = !V.rateDet; render(); },
   loopStop() { stopAudio(); keepAwake(false); TAB = "flow"; go({ name: "flow" }); },
   async line(d) {
     const it = curItem();
@@ -1483,155 +2750,312 @@ const ACT = {
       await playFile(it.audio.main.file, Math.max(0, s.start - 0.05), s.start + s.sec + 0.1);
     } else await playFile(it.audio.speech.file);
   },
-  answer(d) {
-    const it = curItem(), st = V.st;
-    stopAudio();
-    st.conf = d.c; st.done = true;
-    if (it.type === "sz1-pick") {
-      const ok = st.sel === it.answer; vibe(ok ? 20 : 8);
-      record(it.id, ok, d.c, V.mode);
-      V.results.push({ id: it.id, ok });
-    } else {
-      gradeSz2(it, st);
-      const sc = sz2Score(it, st);
-      V.results.push({ id: it.id, ok: sc.pt === 6, pt: sc.pt, pending: sc.pending });
-      if (!sc.pending) { record(it.id, sc.pt === 6, d.c, V.mode, { pt: sc.pt }); st.recorded = true; }
+  async answer(d) {
+    if (!isOwner) { toast(TXT.readOnlyMsg); return; }
+    const it = curItem(), st = V.st, V0 = V, mode = V.mode, label = V.label;   // 押した時点の画面で固定（確定待ちに画面が変わっても、その試行の記録として書く）
+    if (st.done || st.submitting) return;
+    st.submitting = true;
+    document.querySelectorAll("[data-in]").forEach(i => { i.disabled = true; });   // 押した時点の解答で固定（本番と同じ扱い）
+    mountPlayer(vPlayer()); paintPlayer();
+    try {
+      stopAudio();
+      const ansId = st.ansId || (st.ansId = fbRid()), conf = d.c;
+      if (it.type === "sz1-pick") {
+        const ok = st.sel === it.answer;
+        let already = false;
+        const res = await commitState(s => {
+          if (hasAnsDone(s, ansId)) { already = true; return false; }
+          addRecordTo(s, it.id, ok, conf, mode);
+          markAnsDoneInto(s, ansId);
+          if (mode === "today" && s.today && !s.today.done.includes(it.id)) s.today.done.push(it.id);
+        });
+        if (!res.ok) { st.submitting = false; render(); return; }
+        if (!already) vibe(ok ? 20 : 8);
+        st.conf = conf; st.done = true; st.recorded = true;
+        if (!already || !V0.results.some(x => x.id === it.id)) V0.results.push({ id: it.id, ok });
+        st.submitting = false; render();
+        return;
+      }
+      const snapInputs = cloneObj(st.inputs || {});
+      const tmp = Object.assign({}, st, { inputs: snapInputs, grade: null, conf, ansId });
+      gradeSz2(it, tmp);
+      const sc = sz2Score(it, tmp);
+      const needDraft = sc.pending > 0;
+      const draftT = needDraft ? draftStamp() : 0;
+      let already = false;
+      const res = await commitState(s => {
+        if (hasAnsDone(s, ansId)) { already = true; return false; }
+        if (mode === "today" && s.today && !s.today.done.includes(it.id)) s.today.done.push(it.id);
+        if (!needDraft) {
+          if (s.draft) closeDraftInto(s, s.draft);
+          addRecordTo(s, it.id, sc.pt === 6, conf, mode, { pt: sc.pt });
+          markAnsDoneInto(s, ansId);
+        } else {
+          if (s.draft && s.draft.t !== draftT) closeDraftInto(s, s.draft);
+          s.draft = makeQDraft(it, tmp, mode, label, draftT);
+        }
+      });
+      if (!res.ok) { st.submitting = false; render(); return; }
+      st.inputs = snapInputs;
+      st.grade = tmp.grade;
+      st.conf = conf;
+      st.done = true;
+      if (!needDraft || already) st.recorded = true;
+      else st.draftT = draftT;
+      if (!already || !V0.results.some(x => x.id === it.id)) V0.results.push({ id: it.id, ok: sc.pt === 6, pt: sc.pt, pending: sc.pending });
+      st.submitting = false; render();
+    } finally {
+      st.submitting = false;
     }
-    if (V.mode === "today" && S.today && !S.today.done.includes(it.id)) { S.today.done.push(it.id); save(); }
-    render();
   },
-  self(d) {
+  async self(d) {
+    if (!isOwner) { toast(TXT.readOnlyMsg); return; }
     const st = V.name === "examEnd" ? V.st[ITEMS[V.e.sz2].id] : V.st;
     if (V.name === "examEnd" && V.saved) return;   // 記録したあとは変えない
     if (V.name === "q" && st.recorded) { toast("記録したあとは変えられません"); return; }
-    st.self[+d.q] = d.v === "1";
-    if (V.name === "examEnd") saveExam(V);   // 残りが無くなったら、その場で記録
+    const prevSelf = cloneObj(st.self);
+    const q = +d.q, nextVal = d.v === "1";
+    const curVal = q in st.self ? st.self[q] : undefined;
+    const after = togglePick(curVal, nextVal, undefined);
+    if (after === undefined) delete st.self[q];
+    else st.self[q] = after;
+    vibe();
+    const ok = (await draftSave()).ok;
+    if (!ok && !V.saved && !(V.name === "q" && st.recorded)) {
+      st.self = prevSelf;
+    }
+    render();
+  },
+  // ホームの「自己採点の途中」：続ける＝採点画面へ戻る／記録して閉じる＝残りを0点として記録
+  draftGo() {
+    if (!isOwner) { toast(TXT.readOnlyMsg); return; }
+    const d = S.draft;
+    if (!d || !ITEMS[d.id] || (d.kind === "exam" && !d.ids.every(id => ITEMS[id]))) return;
+    const st = draftState(d, ITEMS[d.id]);
+    if (d.kind === "exam") {
+      const rateVal = isNum(d.rate) && d.rate > 0 ? clampRate(d.rate) : null;
+      go({ name: "examEnd", e: { no: d.no, sz1: d.ids.slice(0, 4), sz2: d.id }, st: { [d.id]: st }, p1: d.p1, res: cloneObj(d.res), saved: false, sz1Recorded: d.sz1Recorded !== false, rate: rateVal, draftT: d.t });
+    } else {
+      const sc = sz2Score(ITEMS[d.id], st);
+      go({ name: "q", mode: d.mode || "practice", label: d.label || "", ids: [d.id], i: 0, results: [{ id: d.id, ok: sc.pt === 6, pt: sc.pt, pending: sc.pending }], st });
+    }
+  },
+  async draftClose() {
+    if (!isOwner) { toast(TXT.readOnlyMsg); return; }
+    const d = S.draft; if (!d) return;
+    const known = !!ITEMS[d.id] && (d.kind !== "exam" || d.ids.every(id => ITEMS[id]));
+    if ((await closeDraft(d)) && known) toast("記録しました。");
     render();
   },
   report() { const f = fbState(); fbTake(); f.open = !f.open; render(); },   // 問題の「この問題おかしい」と「閉じる」
   fbOpen() { const f = fbState(); fbTake(); f.open = !f.open; render(); },   // 設定の「書く」と「閉じる」
   fbKind(d) {
+    if (!isOwner) { toast(TXT.readOnlyMsg); return; }
     const kinds = V.name === "settings" ? FB_KINDS_SET : FB_KINDS_Q;
     const k = kinds[+d.k]; if (!k) return;
-    fbTake(); fbState().kind = k; render();
+    fbTake();
+    const f = fbState();
+    f.kind = togglePick(f.kind, k, "");
+    render();
   },
-  fbSave() { if (fbMake()) { toast(FEEDBACK_URL ? TXT.fbSavedLater : TXT.fbSaved, 3500); render(); } },
+  async fbSave() {
+    if (!isOwner) { toast(TXT.readOnlyMsg); return; }
+    const r = fbBuild(); if (!r) return;
+    const saved = await commitState(s => { s.reports.push(cloneObj(r)); });
+    if (!saved.ok) return;
+    fbReset();
+    toast(FEEDBACK_URL ? TXT.fbSavedLater : TXT.fbSaved, 3500);
+    render();
+  },
   async fbGo() {
-    const r = fbMake(); if (!r) return;
-    render(); toast(TXT.fbSending, 1500);
+    if (!isOwner) { toast(TXT.readOnlyMsg); return; }
+    const r = fbBuild(); if (!r) return;
+    const saved = await commitState(s => { s.reports.push(cloneObj(r)); });
+    if (!saved.ok) return;
+    fbReset();
+    render();
+    toast(TXT.fbSending, 1500);
     const res = await fbSend(r);
     toast(fbMsg(res), res === "ok" ? 2600 : 4500);
     if (V.name === "settings") render();
   },
   async fbAll() {
+    if (!isOwner) { toast(TXT.readOnlyMsg); return; }
     if (fbBusy || !FEEDBACK_URL) return;
     const list = S.reports.filter(r => !r.sent); if (!list.length) return;
     fbBusy = true; render();
     let n = 0, res = "ok";
-    for (const r of list) { res = await fbSend(r); if (res !== "ok") break; n++; }   // closed・limit・つながらないで止める
+    for (const r of list) {
+      if (!isOwner) { res = "fail"; break; }
+      res = await fbSend(r);
+      if (res !== "ok") break;
+      n++;
+    }   // closed・limit・つながらないで止める
     fbBusy = false;
     // 途中で止まったとき：つながらない＝残りの知らせ／受付の休み・上限＝届いた件数のあとにその知らせ
     toast(res === "ok" ? `${n}件 ${TXT.fbOk}` : n && res === "fail" ? TXT.fbAllPart(n) : (n ? `${n}件 届きました。` : "") + fbMsg(res), 4500);
     if (V.name === "settings") render();
   },
-  fbDel(d, el) {   // 2回押しで消す（3秒たつと戻る）
+  async fbDel(d, el) {   // 2回押しで消す（3秒たつと戻る）
+    if (!isOwner) { toast(TXT.readOnlyMsg); return; }
     if (el.dataset.sure !== "1") { el.dataset.sure = "1"; el.textContent = "もう一度押すと消えます"; setTimeout(() => { el.dataset.sure = ""; el.textContent = "消す"; }, 3000); return; }
-    S.reports = S.reports.filter(r => r.rid !== d.rid); save(true); render();
+    const res = await commitState(s => { s.reports = s.reports.filter(r => r.rid !== d.rid); });
+    if (res.ok) render();
   },
-  flowReg() {
-    const id = curItem().id; S.flow = S.flow || [];
-    if (!S.flow.includes(id)) S.flow.push(id); save(); render();
+  async flowReg() {
+    if (!isOwner) { toast(TXT.readOnlyMsg); return; }
+    const id = curItem().id;
+    const res = await commitState(s => { s.flow = s.flow || []; if (!s.flow.includes(id)) s.flow.push(id); });
+    if (res.ok) render();
   },
-  paper(d, el) {
-    S.settings.paper = el.checked; save();
-    if (V.name === "q") V.st.paper = el.checked;
+  async paper(d, el) {
+    if (!isOwner) { el.checked = !!S.settings.paper; toast(TXT.readOnlyMsg); return; }
+    const chk = !!el.checked;
+    const res = await commitState(s => { s.settings.paper = chk; });
+    if (!res.ok) { el.checked = !!S.settings.paper; render(); return; }
+    if (V.name === "q") V.st.paper = chk;
     render();
   },
-  next() {
-    recordPendingSz2();   // 自己採点のあとで記録する
+  async next() {
+    if (isOwner && !(await recordPendingSz2())) { render(); return; }
     stopAudio();
     if (V.i + 1 < V.ids.length) { V.i++; V.st = freshQ(); window.scrollTo(0, 0); render(); }
     else { keepAwake(false); go({ name: "end", results: V.results }); }
   },
   exam(d) { go({ name: "examIntro", no: +d.no }); },
   examStart() {
+    if (!isOwner) { toast(TXT.readOnlyMsg); return; }
     const e = PACK.exams.find(x => x.no === V.no);
+    if (!e) return;
     const st = {}; for (const id of [...e.sz1, e.sz2]) st[id] = freshQ();
     st[e.sz2].paper = !!S.settings.paper;
-    unlockAudio();   // 押した中で同期に（iPhone の自動再生の制限・合図の音の AudioContext も）
+    unlockAudio();   // 押した中で同期に（自動再生制限・合図の音の AudioContext も）
     go({ name: "exam", e, st, part: 1, k: 0, paused: false, cue: "", rate: curRate() });   // 速さは始めたときの値（本番の途中では変えない）
     keepAwake(true);
     runExam();
   },
   examPause() {
     V.paused = !V.paused;
+    if (!V.paused && V.held != null) { cue(V.held); V.held = null; }   // 「止まりました」から元の合図に戻す
     if (V.paused) au.pause();
     else if (V.retry) unlockAudio();   // 鳴らし直しの前に、押した中で解錠し直す
-    else if (pending) { const p = au.play(); if (p && p.catch) p.catch(() => { if (pending) failPlay(); }); }   // 戻せなかった＝examPlay が一時停止にして鳴らし直す
+    else if (pending) startPlay(pending.tok);   // 戻せなかった＝examPlay が一時停止にして鳴らし直す
     mountPlayer(vPlayer()); paintPlayer();
   },
   examQuit(d, el) {
     if (el.dataset.sure !== "1") { el.dataset.sure = "1"; el.textContent = "本当にやめる"; setTimeout(() => { el.dataset.sure = ""; el.textContent = "やめる"; }, 3000); return; }
     examTok++; stopAudio(); keepAwake(false); go({ name: "practice" });
   },
-  examGrade() { examGrade(); },
-  examSave() {
-    saveExam(V);
-    if (!V.saved) { toast("自己採点が残っています（質問ごとに「合っていた／違っていた」を押してください）"); return; }
+  async examGrade() { await examGrade(); },
+  async examSave() {
+    const it2 = ITEMS[V.e.sz2], st2 = V.st[it2.id], sc = sz2Score(it2, st2);
+    if (sc.pending) { toast("自己採点が残っています（質問ごとに「合っていた／違っていた」を押してください）"); return; }
+    if (!V.saved) {
+      if (!isOwner) { toast(TXT.readOnlyMsg); return; }
+      await saveExam(V);
+    }
+    if (!V.saved) return;
     TAB = "practice"; go({ name: "practice" });
   },
   export() {
     const data = JSON.stringify({ app: "eigo-listening", ver: 1, exported: new Date().toISOString(), appVer: APP_VER, pack: PACK.version,
-      settings: S.settings, rec: S.rec, flow: S.flow, listen: S.listen, reports: S.reports, exams: S.exams || {} });
+      settings: S.settings, rec: S.rec, flow: S.flow, listen: S.listen, reports: S.reports, exams: S.exams || {}, today: S.today || null });   // today＝同じ日に別の端末で続きから
     let link = "";
     if (ACT.export.url) URL.revokeObjectURL(ACT.export.url);
-    try { const u = ACT.export.url = URL.createObjectURL(new Blob([data], { type: "application/json" })); link =`<a class="btn sm" href="${u}" download="listening-record-${ymd()}.json" style="display:inline-grid;place-items:center;text-decoration:none">ファイルに保存</a>`; } catch (_) {}
+    try { const u = ACT.export.url = URL.createObjectURL(new Blob([data], { type: "application/json" })); link = `<a class="btn sm" href="${u}" download="listening-record-${ymd()}.json" style="display:inline-grid;place-items:center;text-decoration:none">ファイルに保存</a>`; } catch (_) {}
     $("#ioBox").innerHTML = `<div class="stack"><textarea readonly id="ioTxt">${esc(data)}</textarea><div class="row">${link}<button class="btn sm" data-act="copy">コピー</button></div></div>`;
   },
   async copy() { try { await navigator.clipboard.writeText($("#ioTxt").value); toast("コピーしました"); } catch (_) { $("#ioTxt").select(); toast("選んだ状態にしました。長押しでコピーしてください"); } },
   importOpen() {
-    $("#ioBox").innerHTML = `<div class="stack"><input type="file" accept="application/json,.json" id="ioFile"><textarea id="ioTxt" placeholder="書き出した中身を貼り付け"></textarea><button class="btn sm pri" data-act="importGo">読み込む（今の記録と入れ替え）</button></div>`;
-    $("#ioFile").addEventListener("change", async e => { const f = e.target.files[0]; if (f) $("#ioTxt").value = await f.text(); });
+    if (!isOwner) { toast(TXT.readOnlyMsg); return; }
+    $("#ioBox").innerHTML = `<div class="stack"><input type="file" accept="application/json,.json" id="ioFile"><textarea id="ioTxt" placeholder="${esc(TXT.importPh)}"></textarea><div class="row"><button class="btn sm pri" data-act="importGo">読み込む（今の記録と入れ替え）</button><button class="btn sm" data-act="importRedo" hidden>${esc(TXT.importRedo)}</button></div></div>`;
+    // 取り込みは一本道：①ファイル・本文を用意（読み込み中は押せない・最後に選んだファイルの結果だけ使う）→②1回目で検査し、入力欄を閉じて確認だけの状態へ→③2回目で、検査した本文のまま入れ替える。「やり直す」で①へ戻る
+    let seq = 0;
+    $("#ioFile").addEventListener("change", async e => {
+      const my = ++seq, f = e.target.files[0], txt = $("#ioTxt"), go = document.querySelector('[data-act="importGo"]');
+      importReset();
+      if (!txt || !go) return;
+      txt.value = "";
+      if (!f) return;
+      go.disabled = true; txt.readOnly = true; txt.placeholder = TXT.importReading;
+      try { const v = await f.text(); if (my === seq) txt.value = v; }
+      catch (_) { if (my === seq) { txt.value = ""; toast(TXT.importBad(TXT.importReadFail), 4000); } }
+      finally { if (my === seq) { go.disabled = false; txt.readOnly = false; txt.placeholder = TXT.importPh; } }
+    });
+    $("#ioTxt").addEventListener("input", importReset);
   },
-  importGo(d, el) {
-    let x; try { x = JSON.parse($("#ioTxt").value); } catch (_) { toast("読めませんでした（JSON の形ではありません）"); return; }
-    const obj = v => v != null && typeof v === "object" && !Array.isArray(v);
-    if (!obj(x) || x.app !== "eigo-listening") { toast("このアプリの記録ではありません"); return; }
-    if (x.ver !== 1) { toast("記録の形の版が違います（版 " + esc(x.ver) + "）"); return; }
-    const bad = [["rec", obj], ["listen", obj], ["settings", obj], ["exams", obj], ["flow", Array.isArray], ["reports", Array.isArray]]
-      .filter(([k, f]) => x[k] !== undefined && !f(x[k])).map(([k]) => k);
-    if (!obj(x.rec) || bad.length) { toast("記録が壊れています（" + (bad.join("・") || "rec") + "）"); return; }
-    if (Object.values(x.rec).some(r => !obj(r) || !Array.isArray(r.hist))) { toast("記録が壊れています（rec の中身）"); return; }
-    if (el.dataset.sure !== "1") { el.dataset.sure = "1"; el.textContent = "もう一度押すと入れ替えます"; return; }
-    fixOldRate(x.settings);   // 前の版で書き出した既定の 1.1 は「選んでいない」＝いまの速さを残す
-    Object.assign(S, { settings: Object.assign(S.settings, x.settings || {}), rec: x.rec || {}, flow: x.flow || [], listen: x.listen || {}, reports: fbFixAll(x.reports), exams: x.exams || {}, today: null });
-    save(true); toast("読み込みました"); render();
+  importRedo() { importReset(); },
+  async importGo(d, el) {
+    if (!isOwner) { toast(TXT.readOnlyMsg); return; }
+    const raw = $("#ioTxt").value;
+    if (el.dataset.sure === "1" && raw !== importChecked) { importReset(); return; }   // 確認したものと本文が違えば、入れ替えずに最初から
+    let x; try { x = JSON.parse(raw); } catch (_) { importReset(); toast(TXT.importBad("JSON の形ではありません"), 4000); return; }
+    // 検査は importProblem の1か所だけ。1つでも合わなければ、直さずに断り、今の記録はそのまま
+    const why = importProblem(x);
+    if (why) { importReset(); toast(TXT.importBad(why), 4000); return; }
+    if (el.dataset.sure !== "1") {
+      el.dataset.sure = "1"; el.textContent = "もう一度押すと入れ替えます"; importChecked = raw;
+      $("#ioTxt").readOnly = true; $("#ioFile").disabled = true;
+      const rb = document.querySelector('[data-act="importRedo"]'); if (rb) rb.hidden = false;
+      return;
+    }
+    const settings = cleanSettings(x.settings);
+    const mergedSettings = Object.assign({ accent: 0, paper: false }, S.settings, settings);
+    if ("rate" in settings && !("rateMine" in settings)) delete mergedSettings.rateMine;
+    // 今日の進み具合は、今日の分で問題が全部そろっているときだけ戻す（別の日・別の版なら作り直す）
+    const t = x.today && x.today.date === ymd() && x.today.ids.every(id => ITEMS[id]) ? { date: x.today.date, ids: x.today.ids.slice(), done: x.today.done.filter(id => x.today.ids.includes(id)) } : null;
+    const exams = cloneObj(x.exams || {});
+    fillLegacyExamIds(exams);
+    const res = await commitState(async (s, cur, store) => {
+      // 置き換える前の記録を、同じトランザクションで IDB の別キーへ1世代だけ退避（退避が書けなければ入れ替えもしない）
+      await idbPut(store, { at: Date.now(), state: cloneObj(cur) }, PRE_IMPORT_KEY);
+      s.settings = mergedSettings;
+      s.rec = cloneObj(x.rec || {});
+      s.flow = cloneObj(x.flow || []);
+      s.listen = cloneObj(x.listen || {});
+      s.reports = cloneObj(x.reports || []);
+      s.exams = exams;
+      s.today = t;
+      s.draft = null;
+      s.ansDone = [];
+    });
+    if (!res.ok) { render(); return; }
+    importChecked = null;
+    ratePreview = null; pendingRate = null; applyRate();
+    toast("読み込みました");
+    render();
   },
 };
 
-// iPhone の自動再生の制限：練習の ▶ は play() の前に保存からの読み出し（await）を挟む＝押した操作の外と見なされうる。
-// 最初に押したとき（と、鳴らせなかったあとの次の1回）に同期で解錠しておく（推定＝実機で確かめる）
+// 自動再生の制限対策：練習の ▶ は play() の前に保存からの読み出し（await）を挟むため、最初に押した操作で同期解錠しておく
 let unlocked = false;
-document.addEventListener("click", () => { if (!unlocked && !pending) { unlocked = true; unlockAudio(); } }, true);
+document.addEventListener("click", () => { clickSeq++; if (!unlocked && !pending) { unlocked = true; unlockAudio(); } }, true);
 document.addEventListener("click", e => {
   // 速さのバーは、右下のボタンをもう一度押すか、バーの外を押すと閉じる（外を押した操作はそのまま効かせる）
   if (rateOpen && !e.target.closest('.ratebox, [data-act="rate"]')) { rateOpen = false; mountPlayer(vPlayer()); paintPlayer(); }
   const tab = e.target.closest("[data-tab]");
+  const el0 = e.target.closest("[data-act]");
+  if ((tab || el0) && uiBusy()) { e.preventDefault(); return; }   // 保存の確定待ち＝押しても何もしない
   if (tab) { TAB = tab.dataset.tab; stopAudio(); go({ name: TAB }); return; }
-  const el = e.target.closest("[data-act]");
+  const el = el0;
   if (!el || el.disabled) return;
   const f = ACT[el.dataset.act];
   if (f && el.type !== "checkbox") { e.preventDefault(); f(el.dataset, el); }
 });
 document.addEventListener("change", e => {
   const el = e.target;
-  if (el.matches('input[type="checkbox"][data-act]')) ACT[el.dataset.act](el.dataset, el);
+  if (el.matches('input[type="checkbox"][data-act]')) {
+    if (uiBusy()) { el.checked = !el.checked; return; }   // 保存の確定待ちは押す前に戻す
+    ACT[el.dataset.act](el.dataset, el);
+  }
   if (el.matches("input[data-rate]")) onRateInput(el, true);
 });
 document.addEventListener("input", e => {
   if (e.target.matches && e.target.matches("input[data-rate]")) { onRateInput(e.target, false); return; }
+  if (!isOwner) return;
   if (e.target.id === "fbTxt") { fbState().text = e.target.value; return; }   // チップで描き直しても消えないように
   const el = e.target.closest("[data-in]"); if (!el) return;
+  if (uiBusy() || V.grading || (V.st && V.st.submitting)) return;   // 採点・保存の確定待ちの間は解答を変えない
   const st = V.name === "exam" ? V.st[V.e.sz2] : V.st;
   if (st) st.inputs[el.dataset.in] = el.value;
 });
@@ -1642,6 +3066,7 @@ window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); instal
 
 // ---------- はじまり ----------
 (async () => {
+  await initStorage();
   applyAccent();
   render();
   if ("serviceWorker" in navigator) {
@@ -1661,23 +3086,70 @@ window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); instal
     } catch (_) {}
   }
   try {
-    await loadPack();
+    await loadPack(true);
     render();
   } catch (e) {
     // 保存が無い・消えていた＝ネットから。それも駄目なら案内
     const el = $("#loadErr"); if (el) el.textContent = "問題を読み込めませんでした。最初の1回はネットにつないで開いてください（" + (e.message || e) + "）";
   }
+  await reconcileState();
+  if (PACK) render();
   // 新しい版の確かめは後追い（保存済みなら、つながらない回線でも待たずに開く）
   await checkRemote();
   if (PACK && (V.name === "home" || V.name === "settings")) render();
 })();
 
-// 閉じる・裏に回るときに、残っている記録を書き切る（自己採点の残りは0点として）
+// 閉じる・裏に回るときに、残っている記録を同期トランザクションで可能な限り書き切る。
+// 自己採点の残りがあるときは0点にせず途中として残す。残りが無ければ記録する
+window.addEventListener("pageshow", () => { reconcileState(); });
 window.addEventListener("pagehide", () => {
   try {
-    if (V.name === "examEnd" && !V.saved) saveExam(V, true);
-    recordPendingSz2();
+    let extra = null, onCommitted = null;
+    if (V.name === "examEnd" && !V.saved) {
+      const E = V, it2 = ITEMS[E.e.sz2], st2 = E.st[it2.id], sc = sz2Score(it2, st2);
+      const myT = E.draftT || (E.draftT = draftStamp());
+      extra = s => {
+        if (!sc.pending) {
+          return saveExamInto(s, E, false) === "ok";
+        } else if ((s.draftEnd || 0) < myT) {
+          if (s.draft && s.draft.t !== myT) closeDraftInto(s, s.draft);
+          if (!E.sz1Recorded && Array.isArray(E.res)) recordExamSz1Into(s, E.res, E.draftT);
+          s.draft = makeExamDraft(E, myT, true);
+          return true;
+        }
+        return false;
+      };
+      onCommitted = () => {
+        E.sz1Recorded = true;
+        if (!sc.pending) E.saved = true;
+        if (V.name === "examEnd") render();
+      };
+    } else if (V.name === "q" && curItem() && curItem().type === "sz2-fill" && V.st.done && !V.st.recorded) {
+      const it = curItem(), st = V.st, sc = sz2Score(it, st), mode = V.mode, label = V.label;
+      const myT = st.draftT || (st.draftT = draftStamp());
+      const ansId = st.ansId || (st.ansId = fbRid());
+      extra = s => {
+        if (hasAnsDone(s, ansId) || (s.draftEnd || 0) >= myT) return false;
+        if (!sc.pending) {
+          if (s.draft && s.draft.t === myT) draftEndInto(s, myT);
+          addRecordTo(s, it.id, sc.pt === 6, st.conf, mode, { pt: sc.pt });
+          markAnsDoneInto(s, ansId);
+          return true;
+        } else {
+          if (s.draft && s.draft.t !== myT) closeDraftInto(s, s.draft);
+          s.draft = makeQDraft(it, st, mode, label, myT);
+          return true;
+        }
+      };
+      onCommitted = () => {
+        if (!sc.pending) {
+          st.recorded = true;
+          const r = V.results.find(x => x.id === it.id);
+          if (r) Object.assign(r, { ok: sc.pt === 6, pt: sc.pt, pending: 0 });
+          if (V.name === "q") render();
+        }
+      };
+    }
+    syncSaveOnLeave(extra, onCommitted);
   } catch (_) {}
-  save(true);
 });
-document.addEventListener("visibilitychange", () => { if (document.hidden) save(true); });

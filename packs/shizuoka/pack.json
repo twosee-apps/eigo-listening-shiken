@@ -1,8 +1,8 @@
 {
  "pack": "shizuoka",
  "name": "静岡県 公立高校入試 大問1（放送）",
- "version": "p-460df7e72b87",
- "built": "2026-11-23 14:35",
+ "version": "p-40019eeec216",
+ "built": "2026-11-28 20:43",
  "note": "台本・設問・図・音声はすべてオリジナル（過去問の文・音声は使わない）。放送の順と秒数は令和8年度の実測（型の仕様 §4-2）。",
  "sources": [
   {
@@ -224,8 +224,8 @@
   {
    "id": "sz1-001",
    "type": "sz1-pick",
-   "figure_kind": "four-cards",
    "pattern": "物を1つ選ぶ",
+   "figure_kind": "four-cards",
    "speakers": [
     {
      "id": "A",
@@ -262,7 +262,15 @@
      "text": "That's great! You can ask him to teach you."
     }
    ],
+   "dialog_ja": [
+    "ルーシー、先月日本に来たんだよね。何かスポーツはやってる？",
+    "自分の国ではテニスをしていたけど、ここでは何か新しいことに挑戦してみたいんだ。",
+    "バスケットボールはどう？ぼくたちのチームは放課後に練習しているよ。",
+    "楽しそうだけど、わたし背が高くないの。剣道に興味があるんだ。ホストファーザーが毎週日曜日にやっているのよ。",
+    "いいね！教えてもらえるように頼んでみなよ。"
+   ],
    "question": "What sport does Lucy want to try?",
+   "question_ja": "ルーシーは何のスポーツをやってみたいと思っていますか。",
    "choices": {
     "ア": {
      "icon": "tennis",
@@ -294,6 +302,7 @@
      "file": "audio/sz1-001.m4a",
      "sec": 37.628,
      "bytes": 195119,
+     "sha256": "f0e0bb9aa254cd2a12511a0c0ddc846d2b6febf77bfd23700e81ecaf6ee062d5",
      "segments": [
       {
        "who": "A",
@@ -344,8 +353,8 @@
   {
    "id": "sz1-002",
    "type": "sz1-pick",
-   "figure_kind": "four-cards",
    "pattern": "物を1つ選ぶ",
+   "figure_kind": "four-cards",
    "speakers": [
     {
      "id": "A",
@@ -386,7 +395,16 @@
      "text": "That's a good idea. She drinks tea every morning. I'll buy one."
     }
    ],
+   "dialog_ja": [
+    "ユイ、何を探しているの？",
+    "お母さんへのプレゼント。今週の土曜日が誕生日なんだ。",
+    "花はどう？駅の近くに花屋があるよ。",
+    "お父さんがいつも花を贈るんだよね。ケーキを買おうかと思ったけど、姉か妹が作る予定なの。",
+    "じゃあ、カップはどう？毎日使えるよ。",
+    "それいい考え！お母さん毎朝お茶を飲むの。カップを買うよ。"
+   ],
    "question": "What will Yui buy for her mother?",
+   "question_ja": "ユイはお母さんに何を買いますか。",
    "choices": {
     "ア": {
      "icon": "cake",
@@ -407,17 +425,18 @@
    },
    "answer": "イ",
    "distractors": {
-    "ア": "買いたかったが、姉が作るので買わない",
+    "ア": "買いたかったが、姉か妹が作るので買わない",
     "ウ": "父がいつも贈る＝別の人",
     "エ": "会話に出ない"
    },
-   "explanation_ja": "花は父がいつも贈る。ケーキは姉が作る。ベンが勧めたカップに「いい考えね」と答えている。",
+   "explanation_ja": "花は父がいつも贈る。ケーキは姉か妹が作る。ベンがカップを勧めると、結衣は「いい考えね」と答え、カップを買うことにした。",
    "src": "shizuoka-trial",
    "audio": {
     "main": {
      "file": "audio/sz1-002.m4a",
      "sec": 40.046,
      "bytes": 207082,
+     "sha256": "f7314b1c61224a24c03f8a378827bff73631ccb95c229f6861a8344032be3388",
      "segments": [
       {
        "who": "B",
@@ -475,12 +494,8 @@
   {
    "id": "sz1-003",
    "type": "sz1-pick",
-   "figure_kind": "four-cards",
    "pattern": "2つの性質",
-   "props": {
-    "A": "色（black／white）",
-    "B": "絵（dog／guitar）"
-   },
+   "figure_kind": "four-cards",
    "speakers": [
     {
      "id": "A",
@@ -517,7 +532,15 @@
      "text": "Good choice. It'll look nice on you."
     }
    ],
+   "dialog_ja": [
+    "陸、どのTシャツが好き？この2つは犬がついてるよ。",
+    "犬は好きだけど、ギターのがほしいんだ。先月弾き始めたんだよね。",
+    "なるほど。ギターのTシャツは黒と白があるよ。",
+    "黒い服はたくさん持っているから、白いのにする。",
+    "いい選択だね。似合うと思うよ。"
+   ],
    "question": "Which T-shirt will Riku buy?",
+   "question_ja": "陸はどのTシャツを買いますか。",
    "choices": {
     "ア": {
      "props": {
@@ -555,12 +578,17 @@
     "ア": "両方違う"
    },
    "explanation_ja": "犬は好きだがギターの絵のTシャツがほしい。黒い服はたくさん持っているので白を選ぶ。",
+   "props": {
+    "A": "色（black／white）",
+    "B": "絵（dog／guitar）"
+   },
    "src": "shizuoka-trial",
    "audio": {
     "main": {
      "file": "audio/sz1-003.m4a",
      "sec": 33.031,
      "bytes": 167570,
+     "sha256": "335790490ef19a2216c504ce77291dac8304090a00ff9f7a5e89c0eabdf033ba",
      "segments": [
       {
        "who": "B",
@@ -611,12 +639,8 @@
   {
    "id": "sz1-004",
    "type": "sz1-pick",
-   "figure_kind": "four-cards",
    "pattern": "2つの性質",
-   "props": {
-    "A": "食べ物（rice ball／sandwich）",
-    "B": "飲み物（orange juice／milk）"
-   },
+   "figure_kind": "four-cards",
    "speakers": [
     {
      "id": "A",
@@ -649,7 +673,14 @@
      "text": "I usually drink milk, but today I'll have orange juice. It's very hot."
     }
    ],
+   "dialog_ja": [
+    "さくら、ここでお昼を買おう。ぼくはサンドイッチにするよ。きみは？",
+    "わたしはおにぎりがいいな。お気に入りなの。",
+    "オッケー。牛乳もどう？今日安いよ。",
+    "いつもは牛乳を飲むけど、今日はオレンジジュースにする。とても暑いからね。"
+   ],
    "question": "What will Sakura have for lunch?",
+   "question_ja": "さくらはお昼ご飯に何を食べたり飲んだりしますか。",
    "choices": {
     "ア": {
      "props": {
@@ -687,12 +718,17 @@
     "エ": "両方違う"
    },
    "explanation_ja": "サンドイッチはトム。さくらはおにぎり。ふだんは牛乳だが、今日は暑いのでオレンジジュース。",
+   "props": {
+    "A": "食べ物（rice ball／sandwich）",
+    "B": "飲み物（orange juice／milk）"
+   },
    "src": "shizuoka-trial",
    "audio": {
     "main": {
      "file": "audio/sz1-004.m4a",
      "sec": 30.134,
      "bytes": 149709,
+     "sha256": "e0aeff1efebf0399fa9c41fa8f9fa54a9a4fcfc3545a3706e356014b4ad46f1c",
      "segments": [
       {
        "who": "B",
@@ -736,12 +772,8 @@
   {
    "id": "sz1-005",
    "type": "sz1-pick",
-   "figure_kind": "four-cards",
    "pattern": "2つの性質",
-   "props": {
-    "A": "絵（Mt. Fuji／sea）",
-    "B": "文字（English／Japanese）"
-   },
+   "figure_kind": "four-cards",
    "speakers": [
     {
      "id": "A",
@@ -782,7 +814,16 @@
      "text": "No, I wrote them in English, because many visitors come from other countries."
     }
    ],
+   "dialog_ja": [
+    "花、これが文化祭のポスター？",
+    "うん。クラスで4枚作ったの。そのうちの1枚をわたしが作ったんだ。",
+    "富士山が描いてあるのが花のかな？",
+    "ううん、わたしのは海だよ。沼津で描いたんだ。",
+    "すてきだね。文字は日本語で書いたの？",
+    "ううん、英語で書いたよ。外国からたくさんお客さんが来るからね。"
+   ],
    "question": "Which poster did Hana make?",
+   "question_ja": "花はどのポスターを作りましたか。",
    "choices": {
     "ア": {
      "props": {
@@ -820,12 +861,17 @@
     "ウ": "両方違う"
    },
    "explanation_ja": "富士山かと聞かれて「いいえ、私のは海」と答え、日本語かと聞かれて「英語で書いた」と言っている。",
+   "props": {
+    "A": "絵（Mt. Fuji／sea）",
+    "B": "文字（English／Japanese）"
+   },
    "src": "shizuoka-trial",
    "audio": {
     "main": {
      "file": "audio/sz1-005.m4a",
      "sec": 35.768,
      "bytes": 182344,
+     "sha256": "515c3812ee7f3f47ba9587ef1a329e20233b64a36d5722b250a3a79c27878313",
      "segments": [
       {
        "who": "B",
@@ -883,8 +929,8 @@
   {
    "id": "sz1-006",
    "type": "sz1-pick",
-   "figure_kind": "one-figure",
    "pattern": "場面の中の人",
+   "figure_kind": "one-figure",
    "figure": {
     "kind": "scene",
     "title_ja": "キャンプの家族写真（左から順に並ぶ）",
@@ -951,7 +997,16 @@
      "text": "No, that's my father. My brother is cooking curry."
     }
    ],
+   "dialog_ja": [
+    "海斗、これきみの家族の写真？",
+    "うん。去年の夏にキャンプへ行ったときの写真だよ。",
+    "帽子をかぶっている男の子はだれ？",
+    "いとこだよ。ぼくの兄か弟はそのとなりの背の高い人だよ。",
+    "魚を持っている人？",
+    "いや、それはお父さん。兄か弟はカレーを作っているところだよ。"
+   ],
    "question": "Which person is Kaito's brother?",
+   "question_ja": "どの人が海斗の兄か弟ですか。",
    "choices": {
     "ア": {
      "label_ja": "犬を連れた女性"
@@ -972,13 +1027,14 @@
     "エ": "会話に出るが別の人（いとこ）",
     "ア": "会話に出ない"
    },
-   "explanation_ja": "帽子の男の子はいとこ。兄はその隣の背の高い男の子。魚を持っているのは父で、兄はカレーを作っている。",
+   "explanation_ja": "帽子の男の子はいとこ。兄か弟はその隣の背の高い男の子。魚を持っているのは父で、兄か弟はカレーを作っている。",
    "src": "shizuoka-trial",
    "audio": {
     "main": {
      "file": "audio/sz1-006.m4a",
      "sec": 30.782,
      "bytes": 152813,
+     "sha256": "5dd070729fdeac34ef7cc5dbf9a77742413e04b78e9f791b3139430786242fbb",
      "segments": [
       {
        "who": "B",
@@ -1036,8 +1092,8 @@
   {
    "id": "sz1-007",
    "type": "sz1-pick",
-   "figure_kind": "one-figure",
    "pattern": "地図の4か所",
+   "figure_kind": "one-figure",
    "figure": {
     "kind": "map",
     "title_ja": "駅のまわりの地図",
@@ -1150,7 +1206,14 @@
      "text": "OK. See you there at nine."
     }
    ],
+   "dialog_ja": [
+    "リサ、あしたの9時に駅の前で待ち合わせしよう。",
+    "日曜日の駅はいつも混んでいるよ。図書館はどう？",
+    "日曜日は休みだよ。じゃあ、図書館の向かいにある公園で会おう。",
+    "わかった。9時にそこで会おうね。"
+   ],
    "question": "Where will Sota and Lisa meet tomorrow?",
+   "question_ja": "蒼太とリサはあしたどこで待ち合わせしますか。",
    "choices": {
     "ア": {
      "label_ja": "公園"
@@ -1178,6 +1241,7 @@
      "file": "audio/sz1-007.m4a",
      "sec": 29.11,
      "bytes": 147422,
+     "sha256": "84e8202ea8ed7bb88ea7e92a6b2566a8b928c13cd173bd29d1da0459a6b621a2",
      "segments": [
       {
        "who": "A",
@@ -1221,8 +1285,8 @@
   {
    "id": "sz1-008",
    "type": "sz1-pick",
-   "figure_kind": "one-figure",
    "pattern": "カレンダー",
+   "figure_kind": "one-figure",
    "figure": {
     "kind": "calendar",
     "title_ja": "5月のカレンダー（4つの日に印）",
@@ -1271,7 +1335,15 @@
      "text": "We planned that, but my father has to work that day. So we'll go the next day."
     }
    ],
+   "dialog_ja": [
+    "勇樹、来月わたしの両親が日本に来るの。",
+    "それはいいね！いつ到着するの？",
+    "5月3日だよ。東京に1週間滞在して、それから浜松へ行くの。",
+    "じゃあ5月10日に浜松へ行くんだね？",
+    "その予定だったんだけど、その日お父さんが仕事をしなければならなくて。だから次の日に行くことになったの。"
+   ],
    "question": "When will Emma's family go to Hamamatsu?",
+   "question_ja": "エマの家族はいつ浜松へ行きますか。",
    "choices": {
     "ア": {
      "label_ja": "5月3日"
@@ -1299,6 +1371,7 @@
      "file": "audio/sz1-008.m4a",
      "sec": 32.902,
      "bytes": 167759,
+     "sha256": "91c35dd3d7d1039a723b64d624ad5f90b32f46bc4ce637db312b591f68966405",
      "segments": [
       {
        "who": "B",
@@ -1349,8 +1422,8 @@
   {
    "id": "sz1-009",
    "type": "sz1-pick",
-   "figure_kind": "four-cards",
    "pattern": "状況の絵",
+   "figure_kind": "four-cards",
    "speakers": [
     {
      "id": "A",
@@ -1383,7 +1456,14 @@
      "text": "It took me all morning. In the afternoon, I studied for the test. I didn't have time to play video games."
     }
    ],
+   "dialog_ja": [
+    "健、先週の日曜日にテレビでサッカーの試合を見た？",
+    "ううん。見たかったんだけど、お母さんに部屋を掃除するよう頼まれてね。",
+    "えっ、そうなの？一日中かかったの？",
+    "午前中いっぱいかかったよ。午後はテストの勉強をしたんだ。テレビゲームをする時間はなかったよ。"
+   ],
    "question": "What did Ken do on Sunday afternoon?",
+   "question_ja": "健は日曜日の午後に何をしましたか。",
    "choices": {
     "ア": {
      "scene": "watching soccer on TV",
@@ -1415,6 +1495,7 @@
      "file": "audio/sz1-009.m4a",
      "sec": 31.149,
      "bytes": 158416,
+     "sha256": "c26a9a5a5377272a0bb9c5607d60a7eeab5dceb58d73b6053054d26a2eea9a78",
      "segments": [
       {
        "who": "B",
@@ -1458,8 +1539,8 @@
   {
    "id": "sz1-010",
    "type": "sz1-pick",
-   "figure_kind": "four-cards",
    "pattern": "物を1つ選ぶ",
+   "figure_kind": "four-cards",
    "speakers": [
     {
      "id": "A",
@@ -1500,7 +1581,16 @@
      "text": "OK. I'll meet you at the station."
     }
    ],
+   "dialog_ja": [
+    "デイビッド、今週の土曜日に博物館へ行こうよ。",
+    "いいね。自転車で行こうか？",
+    "遠すぎるよ。バスでも行けるけど、電車のほうが速いよ。",
+    "電車のほうが料金が高いよね？",
+    "うん、でも50円高いだけだよ。電車で行こう。",
+    "わかった。駅で待ち合わせしよう。"
+   ],
    "question": "How will they go to the museum?",
+   "question_ja": "2人はどうやって博物館へ行きますか。",
    "choices": {
     "ア": {
      "icon": "bus",
@@ -1532,6 +1622,7 @@
      "file": "audio/sz1-010.m4a",
      "sec": 31.751,
      "bytes": 157878,
+     "sha256": "73adada95e374f80aea72d02115dade051bee3148283c81ee7f589641ca567d9",
      "segments": [
       {
        "who": "A",
@@ -1589,8 +1680,8 @@
   {
    "id": "sz1-011",
    "type": "sz1-pick",
-   "figure_kind": "four-cards",
    "pattern": "物を1つ選ぶ",
+   "figure_kind": "four-cards",
    "speakers": [
     {
      "id": "A",
@@ -1627,7 +1718,15 @@
      "text": "Great. Everyone loves pizza."
     }
    ],
+   "dialog_ja": [
+    "マイク、金曜日にクラスのパーティーを開くんだよ。何を持ってくる？",
+    "クッキーを持っていくつもりだったんだけど、エマが焼く予定なんだ。",
+    "じゃあ飲み物はどう？たくさん必要なんだ。",
+    "健太が飲み物を持ってくるよ。ぼくは家の近くの店の大きなピザを持っていくよ。",
+    "いいね。みんなピザが大好きだからね。"
+   ],
    "question": "What will Mike bring to the party?",
+   "question_ja": "マイクはパーティーに何を持っていきますか。",
    "choices": {
     "ア": {
      "icon": "cookies",
@@ -1652,13 +1751,14 @@
     "ウ": "勧められたが健太が持っていく＝別の人",
     "エ": "会話に出ない"
    },
-   "explanation_ja": "クッキーはエマが焼くのでやめた。飲み物は健太が持っていく。マイクは家の近くの店の大きなピザを持っていく。",
+   "explanation_ja": "エマがクッキーを焼くので、マイクはクッキーを持っていくのをやめた。飲み物は健太が持っていく。マイクは家の近くの店の大きなピザを持っていく。",
    "src": "shizuoka-batch1",
    "audio": {
     "main": {
      "file": "audio/sz1-011.m4a",
      "sec": 32.81,
      "bytes": 166523,
+     "sha256": "78370b52e0753a2072a0dedbc2d796a0020e85588e094f4a2c773a05ae5c0fc8",
      "segments": [
       {
        "who": "A",
@@ -1709,12 +1809,8 @@
   {
    "id": "sz1-012",
    "type": "sz1-pick",
-   "figure_kind": "four-cards",
    "pattern": "2つの性質",
-   "props": {
-    "A": "大きさ（big／small）",
-    "B": "色（black／brown）"
-   },
+   "figure_kind": "four-cards",
    "speakers": [
     {
      "id": "A",
@@ -1751,7 +1847,15 @@
      "text": "My shoes are brown, so I'll take the brown one."
     }
    ],
+   "dialog_ja": [
+    "陽翔、学校用の新しいかばんが必要なの。選ぶのを手伝ってくれる？",
+    "もちろん。この大きな黒いのはどう？本をたくさん入れられるよ。",
+    "すてきだけど、わたしには重すぎるわ。小さいのがほしいの。",
+    "じゃあ色は黒と茶色のどっちが好き？",
+    "わたしの靴が茶色だから、茶色のほうにするわ。"
+   ],
    "question": "Which bag will Sarah buy?",
+   "question_ja": "サラはどのかばんを買いますか。",
    "choices": {
     "ア": {
      "props": {
@@ -1789,12 +1893,17 @@
     "ア": "両方違う（勧められたが重すぎる）"
    },
    "explanation_ja": "大きい黒いかばんは重すぎるので小さいのがいい。靴が茶色なので茶色を選ぶ。",
+   "props": {
+    "A": "大きさ（big／small）",
+    "B": "色（black／brown）"
+   },
    "src": "shizuoka-batch1",
    "audio": {
     "main": {
      "file": "audio/sz1-012.m4a",
      "sec": 34.031,
      "bytes": 174369,
+     "sha256": "f849322151cfe5d305729118fce130fe9587553b9661bc7dd8f6f54c573e0713",
      "segments": [
       {
        "who": "B",
@@ -1845,8 +1954,8 @@
   {
    "id": "sz1-013",
    "type": "sz1-pick",
-   "figure_kind": "one-figure",
    "pattern": "場面の中の人",
+   "figure_kind": "one-figure",
    "figure": {
     "kind": "scene",
     "title_ja": "文化祭のステージの写真（左から順に並ぶ）",
@@ -1913,7 +2022,16 @@
      "text": "No, the guitar. She practices it every night."
     }
    ],
+   "dialog_ja": [
+    "恵美、これ文化祭の写真？",
+    "うん。ステージで姉か妹のバンドが演奏したの。",
+    "眼鏡をかけて歌っている女の子が姉か妹？",
+    "ううん、その子は姉か妹の友だち。姉か妹は楽器を演奏しているよ。",
+    "ピアノかな？",
+    "ううん、ギターだよ。毎晩練習しているの。"
+   ],
    "question": "Which person is Emi's sister?",
+   "question_ja": "どの人が恵美の姉か妹ですか。",
    "choices": {
     "ア": {
      "label_ja": "ギターを弾く女の子"
@@ -1930,17 +2048,18 @@
    },
    "answer": "ア",
    "distractors": {
-    "イ": "途中で出て取り消された候補（姉の友だち）",
+    "イ": "途中で出て取り消された候補（姉か妹の友だち）",
     "ウ": "「ピアノ？」という質問は否定された（絵で正解の人の隣にいる）",
     "エ": "楽器を弾いているが男の子"
    },
-   "explanation_ja": "眼鏡をかけて歌っているのは姉の友だち。姉は楽器を弾いている。ピアノかと聞かれて「いいえ、ギター」。",
+   "explanation_ja": "眼鏡をかけて歌っているのは友だち。姉か妹は楽器を弾いている。ピアノかと聞かれて「いいえ、ギター」。",
    "src": "shizuoka-batch1",
    "audio": {
     "main": {
      "file": "audio/sz1-013.m4a",
      "sec": 32.258,
      "bytes": 162662,
+     "sha256": "8e427617c1be5817e41c00878e29339505b993d085c40b5a3b51f6751654c805",
      "segments": [
       {
        "who": "B",
@@ -1998,8 +2117,8 @@
   {
    "id": "sz1-014",
    "type": "sz1-pick",
-   "figure_kind": "one-figure",
    "pattern": "地図の4か所",
+   "figure_kind": "one-figure",
    "figure": {
     "kind": "map",
     "title_ja": "駅から続く通りの地図",
@@ -2166,7 +2285,14 @@
      "text": "Oh, today is Wednesday, so it's closed. There's another one in front of the station. Go there."
     }
    ],
+   "dialog_ja": [
+    "蒼太、ホストマザーに花を買いたいんだ。この近くに花屋さんはある？",
+    "うん。まっすぐ行って病院の所で左に曲がって。銀行のとなりにあるよ。",
+    "銀行のとなりだね？わかった。今日は開いているかな？",
+    "あっ、今日は水曜日だから休みだよ。駅の前に別の店があるから、そこへ行きなよ。"
+   ],
    "question": "Where will Lucy buy the flowers?",
+   "question_ja": "ルーシーはどこで花を買いますか。",
    "choices": {
     "ア": {
      "label_ja": "病院"
@@ -2194,6 +2320,7 @@
      "file": "audio/sz1-014.m4a",
      "sec": 35.251,
      "bytes": 179341,
+     "sha256": "f88a07c8cd855d71f59e0754c13db839bfe1f00310434afe257a890439dab2db",
      "segments": [
       {
        "who": "B",
@@ -2237,8 +2364,8 @@
   {
    "id": "sz1-015",
    "type": "sz1-pick",
-   "figure_kind": "one-figure",
    "pattern": "カレンダー",
+   "figure_kind": "one-figure",
    "figure": {
     "kind": "calendar",
     "title_ja": "6月のカレンダー（4つの日に印）",
@@ -2287,7 +2414,15 @@
      "text": "Yes, I'm free on Sunday. Let's go then."
     }
    ],
+   "dialog_ja": [
+    "理奈、今月一緒に動物園へ行こうよ。",
+    "楽しそう。14日の土曜日はどう？",
+    "ごめん、その日はサッカーの試合があるんだ。次の土曜日はどう？",
+    "21日ね。その日はおばあちゃんを訪ねる予定なの。あなたの試合の次の日は大丈夫？",
+    "うん、日曜日は空いているよ。その日に行こう。"
+   ],
    "question": "When will they go to the zoo?",
+   "question_ja": "2人はいつ動物園へ行きますか。",
    "choices": {
     "ア": {
      "label_ja": "6月14日"
@@ -2315,6 +2450,7 @@
      "file": "audio/sz1-015.m4a",
      "sec": 34.532,
      "bytes": 177342,
+     "sha256": "5665f6129557e047eb535e5faf23cdd8a9e75f68544c2e655fe91d384042e251",
      "segments": [
       {
        "who": "B",
@@ -2365,8 +2501,8 @@
   {
    "id": "sz1-016",
    "type": "sz1-pick",
-   "figure_kind": "four-cards",
    "pattern": "状況の絵",
+   "figure_kind": "four-cards",
    "speakers": [
     {
      "id": "A",
@@ -2399,7 +2535,14 @@
      "text": "Yes. After that, he'll take a bath and eat dinner. I'll tell him to call you."
     }
    ],
+   "dialog_ja": [
+    "ユイ、お兄さんか弟さんと話せるかな？宿題について聞きたいことがあるんだ。",
+    "ごめんね、今いないの。公園でうちの犬の散歩をしているよ。",
+    "そうなんだ。もうすぐ帰ってくるかな？",
+    "うん。そのあとおふろに入って夜ご飯を食べるよ。あなたに電話するよう伝えておくね。"
+   ],
    "question": "What is Yui's brother doing now?",
+   "question_ja": "ユイの兄か弟は今何をしていますか。",
    "choices": {
     "ア": {
      "scene": "walking a dog",
@@ -2424,13 +2567,14 @@
     "ウ": "このあとすること（時の取り違え）",
     "エ": "会話に出るがベンが聞きたいこと"
    },
-   "explanation_ja": "兄はいま公園で犬の散歩をしている。おふろと夕食はそのあと。宿題はベンが聞きたいこと。",
+   "explanation_ja": "兄か弟はいま公園で犬の散歩をしている。おふろと夕食はそのあと。宿題はベンが聞きたいこと。",
    "src": "shizuoka-batch1",
    "audio": {
     "main": {
      "file": "audio/sz1-016.m4a",
      "sec": 28.839,
      "bytes": 144627,
+     "sha256": "9a306834c6e026de89b6f59aa9fc81285095a0f32ed6f7e5508a34e433b979d4",
      "segments": [
       {
        "who": "B",
@@ -2474,8 +2618,8 @@
   {
    "id": "sz1-017",
    "type": "sz1-pick",
-   "figure_kind": "four-cards",
    "pattern": "物を1つ選ぶ",
+   "figure_kind": "four-cards",
    "speakers": [
     {
      "id": "A",
@@ -2512,7 +2656,15 @@
      "text": "Maybe it's in the gym. You took it off before basketball practice."
     }
    ],
+   "dialog_ja": [
+    "陸、どうしたの？悲しそうだね。",
+    "腕時計が見つからないんだ。おじいちゃんからもらったものなのに。",
+    "かばんの中は確かめた？",
+    "うん。筆箱と帽子は入っていたけど、腕時計はなかったんだ。",
+    "体育館にあるのかも。バスケットボールの練習の前に外していたよ。"
+   ],
    "question": "What is Riku looking for?",
+   "question_ja": "陸は何を探していますか。",
    "choices": {
     "ア": {
      "icon": "pencil case",
@@ -2544,6 +2696,7 @@
      "file": "audio/sz1-017.m4a",
      "sec": 30.448,
      "bytes": 153011,
+     "sha256": "2be341b0ed96aef5721e7baa926851ed008af929411f02de71475a3115a125e1",
      "segments": [
       {
        "who": "B",
@@ -2594,12 +2747,8 @@
   {
    "id": "sz1-018",
    "type": "sz1-pick",
-   "figure_kind": "four-cards",
    "pattern": "2つの性質",
-   "props": {
-    "A": "味（vanilla／chocolate）",
-    "B": "入れ物（cone／cup）"
-   },
+   "figure_kind": "four-cards",
    "speakers": [
     {
      "id": "A",
@@ -2632,7 +2781,14 @@
      "text": "No, in a cone, please. It's more fun to eat."
     }
    ],
+   "dialog_ja": [
+    "沙紀、どのアイスクリームにする？ぼくはカップでチョコレートにするよ。",
+    "チョコレートもおいしそうだけど、昨日チョコレートケーキを食べたのよね。わたしはバニラにする。",
+    "わかった。きみもカップにする？",
+    "ううん、コーンでお願い。そのほうが食べていて楽しいから。"
+   ],
    "question": "What ice cream will Saki have?",
+   "question_ja": "沙紀はどのアイスクリームを食べますか。",
    "choices": {
     "ア": {
      "props": {
@@ -2670,12 +2826,17 @@
     "エ": "両方違う（トムの分）"
    },
    "explanation_ja": "チョコレートは昨日ケーキで食べたのでバニラ。カップかと聞かれて「いいえ、コーン」。カップのチョコレートはトムの分。",
+   "props": {
+    "A": "味（vanilla／chocolate）",
+    "B": "入れ物（cone／cup）"
+   },
    "src": "shizuoka-batch1",
    "audio": {
     "main": {
      "file": "audio/sz1-018.m4a",
      "sec": 27.25,
      "bytes": 136095,
+     "sha256": "b588fc2bb0d5c09218bf1c1da18c6e653ca11978920de0d860987d7026dd3c5f",
      "segments": [
       {
        "who": "B",
@@ -2719,8 +2880,8 @@
   {
    "id": "sz1-019",
    "type": "sz1-pick",
-   "figure_kind": "one-figure",
    "pattern": "場面の中の人",
+   "figure_kind": "one-figure",
    "figure": {
     "kind": "scene",
     "title_ja": "公園の絵（左から順に並ぶ）",
@@ -2783,7 +2944,15 @@
      "text": "No, he's taking pictures. He likes birds."
     }
    ],
+   "dialog_ja": [
+    "海斗、これわたしの家の近くの公園の写真なの。",
+    "先生も写っている？よくそこへ行くって言っていたよね。",
+    "うん。帽子をかぶっているよ。",
+    "ベンチに座っている男性かな？",
+    "ううん、写真を撮っているよ。鳥が好きなの。"
+   ],
    "question": "Which person is Lisa's teacher?",
+   "question_ja": "どの人がリサの先生ですか。",
    "choices": {
     "ア": {
      "label_ja": "ベンチで本を読む帽子の男性"
@@ -2811,6 +2980,7 @@
      "file": "audio/sz1-019.m4a",
      "sec": 27.509,
      "bytes": 136055,
+     "sha256": "5aec09bfdea331ac57535e8b39489dc5534eee164a58adedb4c26ea18f71432a",
      "segments": [
       {
        "who": "B",
@@ -2861,8 +3031,8 @@
   {
    "id": "sz1-020",
    "type": "sz1-pick",
-   "figure_kind": "one-figure",
    "pattern": "地図の4か所",
+   "figure_kind": "one-figure",
    "figure": {
     "kind": "map",
     "title_ja": "駅のまわりの地図",
@@ -3021,7 +3191,14 @@
      "text": "Noodles? Sounds good. Let's go there."
     }
    ],
+   "dialog_ja": [
+    "デイビッド、もうすぐ正午だね。図書館のカフェで食べようか？",
+    "月曜日だから今日は休みだよ。駅の向かいのハンバーガーショップはどう？",
+    "昨日そこで食べたんだ。公園のとなりの新しいめん類のお店に行ってみたいな。",
+    "めん類？いいね。そこへ行こう。"
+   ],
    "question": "Where will Hana and David eat lunch?",
+   "question_ja": "花とデイビッドはどこでお昼ご飯を食べますか。",
    "choices": {
     "ア": {
      "label_ja": "駅の中のレストラン"
@@ -3049,6 +3226,7 @@
      "file": "audio/sz1-020.m4a",
      "sec": 32.065,
      "bytes": 161705,
+     "sha256": "912d226e63644b4d6379f26be29d00e58e23e1616eb0944f8f0163f6de61ee77",
      "segments": [
       {
        "who": "A",
@@ -3092,8 +3270,8 @@
   {
    "id": "sz1-021",
    "type": "sz1-pick",
-   "figure_kind": "one-figure",
    "pattern": "カレンダー",
+   "figure_kind": "one-figure",
    "figure": {
     "kind": "calendar",
     "title_ja": "10月のカレンダー（4つの日に印）",
@@ -3142,7 +3320,15 @@
      "text": "OK. I'll come and listen to your speech."
     }
    ],
+   "dialog_ja": [
+    "勇樹、スピーチコンテストは10月7日だよね？",
+    "その予定だったんだけど、その日ホールが空いていなくてね。それで日が変わったんだ。",
+    "1週間後に変わったの？",
+    "ううん、2週間後だよ。今朝先生が教えてくれたんだ。",
+    "わかった。きみのスピーチを聴きに行くね。"
+   ],
    "question": "When is the speech contest now?",
+   "question_ja": "今、スピーチコンテストはいつですか。",
    "choices": {
     "ア": {
      "label_ja": "10月7日"
@@ -3170,6 +3356,7 @@
      "file": "audio/sz1-021.m4a",
      "sec": 29.179,
      "bytes": 146395,
+     "sha256": "c35195e663863334c596db4f31bb45fabb6f9b3efde3c38ca31ebc02b5fe6c1b",
      "segments": [
       {
        "who": "B",
@@ -3220,8 +3407,8 @@
   {
    "id": "sz1-022",
    "type": "sz1-pick",
-   "figure_kind": "four-cards",
    "pattern": "状況の絵",
+   "figure_kind": "four-cards",
    "speakers": [
     {
      "id": "A",
@@ -3254,7 +3441,14 @@
      "text": "Oh no! I forgot. I'll read it at lunch time."
     }
    ],
+   "dialog_ja": [
+    "健太、眠そうだね。遅くまで起きていたの？",
+    "うん。真夜中まで映画を見ていたんだ。",
+    "英語の授業の本は読んだ？今日までに読み終えなきゃいけないよ。",
+    "うわっ！忘れてた。お昼休みに読むよ。"
+   ],
    "question": "What will Kenta do at lunch time?",
+   "question_ja": "健太はお昼休みに何をしますか。",
    "choices": {
     "ア": {
      "scene": "watching a movie",
@@ -3286,6 +3480,7 @@
      "file": "audio/sz1-022.m4a",
      "sec": 27.404,
      "bytes": 132930,
+     "sha256": "f3bcb6cb4327d2cad2dd23d05b48bc2daedfbfff39c1e37c1374ec5022165edc",
      "segments": [
       {
        "who": "B",
@@ -3329,8 +3524,8 @@
   {
    "id": "sz1-023",
    "type": "sz1-pick",
-   "figure_kind": "four-cards",
    "pattern": "物を1つ選ぶ",
+   "figure_kind": "four-cards",
    "speakers": [
     {
      "id": "A",
@@ -3367,7 +3562,15 @@
      "text": "No, it won't. So we can play."
     }
    ],
+   "dialog_ja": [
+    "芽衣、あしたの午後テニスをしようよ。",
+    "ニュースではあしたの午前中は雨が降るって言っていたよ。",
+    "うん、でも昼ごろにはやむよ。そのあとはくもりになるんだ。",
+    "風も強いかな？",
+    "ううん、強くならないよ。だからテニスできるよ。"
+   ],
    "question": "What will the weather be like tomorrow afternoon?",
+   "question_ja": "あしたの午後の天気はどうなりますか。",
    "choices": {
     "ア": {
      "icon": "cloudy",
@@ -3399,6 +3602,7 @@
      "file": "audio/sz1-023.m4a",
      "sec": 26.342,
      "bytes": 129373,
+     "sha256": "3e0c3d6a94b44c11d9a87923e0bb1461586eac8e4e31f01438f031e785abacf3",
      "segments": [
       {
        "who": "B",
@@ -3449,12 +3653,8 @@
   {
    "id": "sz1-024",
    "type": "sz1-pick",
-   "figure_kind": "four-cards",
    "pattern": "2つの性質",
-   "props": {
-    "A": "動物（dog／cat）",
-    "B": "様子（playing with a ball／sleeping）"
-   },
+   "figure_kind": "four-cards",
    "speakers": [
     {
      "id": "A",
@@ -3487,7 +3687,14 @@
      "text": "No. Mine is sleeping. She sleeps all day."
     }
    ],
+   "dialog_ja": [
+    "健、どれがあなたの絵？ボールで遊んでいる犬の絵が好きだな。",
+    "ありがとう、でもそれは理奈の絵だよ。ぼくは自分の猫を描いたんだ。",
+    "猫の絵が2つあるね。ボールで遊んでいる猫のがあなたの？",
+    "ううん。ぼくのは寝ているよ。一日中寝ているんだ。"
+   ],
    "question": "Which picture did Ken draw?",
+   "question_ja": "健はどの絵を描きましたか。",
    "choices": {
     "ア": {
      "props": {
@@ -3525,12 +3732,17 @@
     "ア": "両方違う（理奈の絵）"
    },
    "explanation_ja": "ボールで遊ぶ犬の絵は理奈のもの。健は自分の猫を描いた。ボールで遊ぶ猫かと聞かれて「いいえ、寝ている」。",
+   "props": {
+    "A": "動物（dog／cat）",
+    "B": "様子（playing with a ball／sleeping）"
+   },
    "src": "shizuoka-batch1",
    "audio": {
     "main": {
      "file": "audio/sz1-024.m4a",
      "sec": 28.576,
      "bytes": 142262,
+     "sha256": "86ab7f11c7acbac25db09c47d648a47a93964b1739f0325c767082ca0c5a8648",
      "segments": [
       {
        "who": "B",
@@ -3574,8 +3786,8 @@
   {
    "id": "sz1-025",
    "type": "sz1-pick",
-   "figure_kind": "one-figure",
    "pattern": "場面の中の人",
+   "figure_kind": "one-figure",
    "figure": {
     "kind": "scene",
     "title_ja": "運動会の観客席の絵（左から順に並ぶ）",
@@ -3634,7 +3846,14 @@
      "text": "No, that's my father. My mother is taking a video of me."
     }
    ],
+   "dialog_ja": [
+    "奈々、家族が運動会を見に来たんだよね？",
+    "うん。あそこにお母さんがいるよ。白いシャツを着ているの。",
+    "手を振っている白い服の人がお母さん？",
+    "ううん、それはお父さん。お母さんはわたしを動画に撮っているよ。"
+   ],
    "question": "Which person is Nana's mother?",
+   "question_ja": "どの人が奈々のお母さんですか。",
    "choices": {
     "ア": {
      "label_ja": "白いシャツで手を振る男性"
@@ -3662,6 +3881,7 @@
      "file": "audio/sz1-025.m4a",
      "sec": 27.761,
      "bytes": 139363,
+     "sha256": "94461617dc2a7269271bea11c658422258f71b9a081a4d22eaf9e3fcf2d2401f",
      "segments": [
       {
        "who": "B",
@@ -3705,8 +3925,8 @@
   {
    "id": "sz1-026",
    "type": "sz1-pick",
-   "figure_kind": "one-figure",
    "pattern": "地図の4か所",
+   "figure_kind": "one-figure",
    "figure": {
     "kind": "map",
     "title_ja": "公園のまわりの地図（4つの家に印）",
@@ -3848,7 +4068,14 @@
      "text": "No, that's my friend's house. Mine is next to the post office, on the corner."
     }
    ],
+   "dialog_ja": [
+    "さくら、どこに住んでいるの？日曜日に遊びに行きたいな。",
+    "大きな公園を知ってる？わたしの家はその近くなの。",
+    "公園の向かいにある家？",
+    "ううん、それは友だちの家。わたしのは郵便局のとなりで、角にあるよ。"
+   ],
    "question": "Which house is Sakura's house?",
+   "question_ja": "どの家がさくらの家ですか。",
    "choices": {
     "ア": {
      "label_ja": "公園の向かいの家"
@@ -3876,6 +4103,7 @@
      "file": "audio/sz1-026.m4a",
      "sec": 28.825,
      "bytes": 144914,
+     "sha256": "97d0121f7472d912fb39ed264efc477da32ce12dc3f1495785d6e0e26191a3e3",
      "segments": [
       {
        "who": "B",
@@ -3919,8 +4147,8 @@
   {
    "id": "sz1-027",
    "type": "sz1-pick",
-   "figure_kind": "one-figure",
    "pattern": "カレンダー",
+   "figure_kind": "one-figure",
    "figure": {
     "kind": "calendar",
     "title_ja": "11月のカレンダー（4つの日に印）",
@@ -3965,7 +4193,14 @@
      "text": "Thank you. It starts at two in the afternoon."
     }
    ],
+   "dialog_ja": [
+    "陸、ピアノの発表会はいつ？11月9日だよね？",
+    "ううん。その1週間前だよ。その月の最初の日曜日なんだ。",
+    "わあ、もうすぐだね。ホストファミリーと一緒に行くよ。",
+    "ありがとう。午後2時に始まるよ。"
+   ],
    "question": "When is Riku's piano concert?",
+   "question_ja": "陸のピアノの発表会はいつですか。",
    "choices": {
     "ア": {
      "label_ja": "11月2日"
@@ -3993,6 +4228,7 @@
      "file": "audio/sz1-027.m4a",
      "sec": 29.039,
      "bytes": 144283,
+     "sha256": "efa59a20c81b1abcd1a818c6de32fd7a9afdefd8f450620743b96cff8fd007e5",
      "segments": [
       {
        "who": "B",
@@ -4036,8 +4272,8 @@
   {
    "id": "sz1-028",
    "type": "sz1-pick",
-   "figure_kind": "four-cards",
    "pattern": "状況の絵",
+   "figure_kind": "four-cards",
    "speakers": [
     {
      "id": "A",
@@ -4070,7 +4306,14 @@
      "text": "Really? My host father runs in the park every morning. I want to try it, too."
     }
    ],
+   "dialog_ja": [
+    "エマ、土曜日の朝はふだん何をしているの？",
+    "たいてい泳ぎに行っているよ。でも先週の土曜日はホストマザーと買い物に行ったの。",
+    "なるほど。ぼくはふだん10時まで寝ているんだ。",
+    "本当に？わたしのホストファーザーは毎朝公園を走っているよ。わたしもやってみたいな。"
+   ],
    "question": "What does Emma usually do on Saturday mornings?",
+   "question_ja": "エマは土曜日の朝、ふだん何をしていますか。",
    "choices": {
     "ア": {
      "scene": "shopping",
@@ -4102,6 +4345,7 @@
      "file": "audio/sz1-028.m4a",
      "sec": 31.399,
      "bytes": 160128,
+     "sha256": "7dcb1401fa1634e478d0bce87399fb248a72ce17014b2c55bd527539581449ef",
      "segments": [
       {
        "who": "A",
@@ -4145,8 +4389,8 @@
   {
    "id": "sz1-029",
    "type": "sz1-pick",
-   "figure_kind": "four-cards",
    "pattern": "物を1つ選ぶ",
+   "figure_kind": "four-cards",
    "speakers": [
     {
      "id": "A",
@@ -4179,7 +4423,14 @@
      "text": "Not so much. I can't sing well."
     }
    ],
+   "dialog_ja": [
+    "陽翔、一番好きな教科は何？数学かな？",
+    "数学も得意だけど、理科が一番好きだよ。実験をするのが楽しいんだ。",
+    "わたしは音楽が好き。音楽も好き？",
+    "それほどでもないな。上手に歌えないんだ。"
+   ],
    "question": "What subject does Haruto like the best?",
+   "question_ja": "陽翔が一番好きな教科は何ですか。",
    "choices": {
     "ア": {
      "icon": "math",
@@ -4211,6 +4462,7 @@
      "file": "audio/sz1-029.m4a",
      "sec": 26.939,
      "bytes": 133357,
+     "sha256": "cdbb5bbdd471d3ed9d8be8fd77e1df490353d054fbf61cee3f181e5c98eead63",
      "segments": [
       {
        "who": "B",
@@ -4254,12 +4506,8 @@
   {
    "id": "sz1-030",
    "type": "sz1-pick",
-   "figure_kind": "four-cards",
    "pattern": "2つの性質",
-   "props": {
-    "A": "色（blue／pink）",
-    "B": "柄（star／heart）"
-   },
+   "figure_kind": "four-cards",
    "speakers": [
     {
      "id": "A",
@@ -4296,7 +4544,15 @@
      "text": "Her favorite color is pink. I'll get the pink one with stars."
     }
    ],
+   "dialog_ja": [
+    "ルーシー、姉か妹に傘を買ってあげようと思うんだ。どれがいいかな？",
+    "ハートのついたピンクのはどう？女の子はハートが好きな人が多いよ。",
+    "姉か妹はハートより星のほうが好きなんだ。",
+    "じゃあ星がついたこの青いのはどう？",
+    "姉か妹の一番好きな色はピンクなんだよね。星のついたピンクのにするよ。"
+   ],
    "question": "Which umbrella will Yuki buy?",
+   "question_ja": "勇樹はどの傘を買いますか。",
    "choices": {
     "ア": {
      "props": {
@@ -4333,13 +4589,18 @@
     "ア": "色だけ違う（勧められた）",
     "エ": "両方違う"
    },
-   "explanation_ja": "妹はハートより星が好き。好きな色はピンク。だからピンクで星柄の傘を買う。",
+   "explanation_ja": "姉か妹はハートより星が好き。好きな色はピンク。だからピンクで星柄の傘を買う。",
+   "props": {
+    "A": "色（blue／pink）",
+    "B": "柄（star／heart）"
+   },
    "src": "shizuoka-batch1",
    "audio": {
     "main": {
      "file": "audio/sz1-030.m4a",
      "sec": 30.783,
      "bytes": 154031,
+     "sha256": "ce036149234ed5a24a9c89b9441470bf9773d04badd1cd22e556d9fd89c64386",
      "segments": [
       {
        "who": "A",
@@ -4390,8 +4651,8 @@
   {
    "id": "sz1-031",
    "type": "sz1-pick",
-   "figure_kind": "four-cards",
    "pattern": "物を1つ選ぶ",
+   "figure_kind": "four-cards",
    "speakers": [
     {
      "id": "A",
@@ -4428,7 +4689,15 @@
      "text": "That's great. My birthday is next month, and I want a new book."
     }
    ],
+   "dialog_ja": [
+    "海斗、今日はすごくうれしそうだね。何かいいことがあったの？",
+    "うん。昨日が誕生日で、両親がプレゼントをくれたんだ。",
+    "ほしがっていた新しい靴をくれたの？",
+    "ううん。靴は先月おばあちゃんにもらったんだ。今回は自転車をもらったよ。これで図書館まで乗って行けるんだ。",
+    "それはすごいね。ぼくの誕生日は来月で、新しい本がほしいんだ。"
+   ],
    "question": "What did Kaito get from his parents?",
+   "question_ja": "海斗は両親から何をもらいましたか。",
    "choices": {
     "ア": {
      "icon": "shoes",
@@ -4460,6 +4729,7 @@
      "file": "audio/sz1-031.m4a",
      "sec": 40.527,
      "bytes": 210330,
+     "sha256": "8b3d1296a365d1611c38b898b8e72b75e4aa07289fec6afb0bbe6d16dab5c121",
      "segments": [
       {
        "who": "B",
@@ -4510,12 +4780,8 @@
   {
    "id": "sz1-032",
    "type": "sz1-pick",
-   "figure_kind": "four-cards",
    "pattern": "2つの性質",
-   "props": {
-    "A": "色（white／blue）",
-    "B": "絵（birds／fish）"
-   },
+   "figure_kind": "four-cards",
    "speakers": [
     {
      "id": "A",
@@ -4552,7 +4818,15 @@
      "text": "She loves birds, so I'll buy that one."
     }
    ],
+   "dialog_ja": [
+    "さくら、お母さんにカップを買いたいんだ。どれがいいかな？",
+    "魚のついたこの青いのはどう？すごく人気だよ。",
+    "すてきだけど、お母さんの台所は全部白だから、白いカップのほうがいいかな。",
+    "じゃあ白いのが2つあるよ。1つは魚で、もう1つは鳥がついているの。",
+    "お母さんは鳥が大好きだから、それを買うよ。"
+   ],
    "question": "Which cup will David buy?",
+   "question_ja": "デイビッドはどのカップを買いますか。",
    "choices": {
     "ア": {
      "props": {
@@ -4590,12 +4864,17 @@
     "エ": "両方違う（勧められたが台所が白いのでやめた）"
    },
    "explanation_ja": "お母さんの台所が全部白いので白いカップにする。白は2つあり、お母さんは鳥が好きなので鳥の絵のほう。",
+   "props": {
+    "A": "色（white／blue）",
+    "B": "絵（birds／fish）"
+   },
    "src": "shizuoka-batch2",
    "audio": {
     "main": {
      "file": "audio/sz1-032.m4a",
      "sec": 37.205,
      "bytes": 194534,
+     "sha256": "1a0e154ed5891f9d30eded761d4aca27c739fed042769599693eb4df1f9bb57c",
      "segments": [
       {
        "who": "B",
@@ -4646,8 +4925,8 @@
   {
    "id": "sz1-033",
    "type": "sz1-pick",
-   "figure_kind": "one-figure",
    "pattern": "場面の中の人",
+   "figure_kind": "one-figure",
    "figure": {
     "kind": "scene",
     "title_ja": "キャンプ場の写真（左から順に並ぶ）",
@@ -4714,7 +4993,16 @@
      "text": "No, that's my uncle's friend. My uncle is fishing in the river. He caught five fish that day."
     }
    ],
+   "dialog_ja": [
+    "陸、この写真に写っている人たちはだれ？",
+    "おじさんの家族とキャンプに行ったときの写真だよ。ぼくのおじさんもこの中にいるんだ。",
+    "ギターを弾いている男性かな？",
+    "ううん、それはお父さん。おじさんは眼鏡をかけているよ。",
+    "じゃあ、たき火のそばで料理をしている男性？",
+    "ううん、それはおじさんの友だち。おじさんは川で釣りをしているよ。その日5匹釣ったんだ。"
+   ],
    "question": "Which person is Riku's uncle?",
+   "question_ja": "どの人が陸のおじさんですか。",
    "choices": {
     "ア": {
      "label_ja": "ギターを弾く男性"
@@ -4742,6 +5030,7 @@
      "file": "audio/sz1-033.m4a",
      "sec": 37.701,
      "bytes": 192706,
+     "sha256": "1b4422e627f976be7f4eae857ff2d8a9c134292758f22c319024d6a245980d83",
      "segments": [
       {
        "who": "B",
@@ -4799,8 +5088,8 @@
   {
    "id": "sz1-034",
    "type": "sz1-pick",
-   "figure_kind": "one-figure",
    "pattern": "地図の4か所",
+   "figure_kind": "one-figure",
    "figure": {
     "kind": "map",
     "title_ja": "駅のまわりの地図",
@@ -4928,7 +5217,15 @@
      "text": "You're right. I'll go to the post office first, then."
     }
    ],
+   "dialog_ja": [
+    "ユイ、郵便局とスーパーへ行かなきゃいけないんだ。行き方を教えてくれる？",
+    "もちろん。スーパーは駅の向かいにあるよ。郵便局は図書館のとなり。",
+    "わかった。牛乳を買いたいから、先にスーパーへ行くよ。",
+    "じゃあ牛乳はあとにしたほうがいいよ。郵便局は5時に閉まるし、もう4時を過ぎているから。",
+    "そうだね。じゃあ先に郵便局へ行くよ。"
+   ],
    "question": "Where will Tom go first?",
+   "question_ja": "トムは最初にどこへ行きますか。",
    "choices": {
     "ア": {
      "label_ja": "駅の向かいのスーパー"
@@ -4956,6 +5253,7 @@
      "file": "audio/sz1-034.m4a",
      "sec": 42.648,
      "bytes": 224244,
+     "sha256": "bf7261706453fbbf8f8e9e739b0e24c2f8301688ef6334daded41d97bc4e7d3d",
      "segments": [
       {
        "who": "B",
@@ -5006,8 +5304,8 @@
   {
    "id": "sz1-035",
    "type": "sz1-pick",
-   "figure_kind": "one-figure",
    "pattern": "カレンダー",
+   "figure_kind": "one-figure",
    "figure": {
     "kind": "calendar",
     "title_ja": "9月のカレンダー（4つの日に印）",
@@ -5056,7 +5354,15 @@
      "text": "Don't worry. It's in the evening. Your game will be over by then."
     }
    ],
+   "dialog_ja": [
+    "陽翔、誕生日パーティーを開くの。来られる？",
+    "もちろん。いつなの？誕生日は9月10日だよね？",
+    "うん、でもその日は水曜日なの。だからパーティーは誕生日の前の土曜日にすることにしたんだ。",
+    "6日だね？その日はテニスの試合があるなあ。",
+    "心配しないで。夕方からだから。そのころには試合は終わっているよ。"
+   ],
    "question": "When is Lisa's birthday party?",
+   "question_ja": "リサの誕生日パーティーはいつですか。",
    "choices": {
     "ア": {
      "label_ja": "9月6日"
@@ -5084,6 +5390,7 @@
      "file": "audio/sz1-035.m4a",
      "sec": 37.201,
      "bytes": 188867,
+     "sha256": "0305bfcf1362cd6c9a9ad40069b0ba1ae0be01a17ffb73e37d61cf6e23e72223",
      "segments": [
       {
        "who": "B",
@@ -5134,8 +5441,8 @@
   {
    "id": "sz1-036",
    "type": "sz1-pick",
-   "figure_kind": "four-cards",
    "pattern": "状況の絵",
+   "figure_kind": "four-cards",
    "speakers": [
     {
      "id": "A",
@@ -5168,7 +5475,14 @@
      "text": "I did it before dinner. I can show it to you after school."
     }
    ],
+   "dialog_ja": [
+    "ベン、昨夜電話したんだけど出なかったよね。",
+    "ごめん。そのときお皿を洗っていたんだ。ホストマザーが病気だったから手伝っていたんだよ。",
+    "優しいね。数学の宿題について聞きたかったの。",
+    "夕食の前に終わらせたよ。放課後に見せてあげるね。"
+   ],
    "question": "What was Ben doing when Mei called him?",
+   "question_ja": "芽衣が電話したとき、ベンは何をしていましたか。",
    "choices": {
     "ア": {
      "scene": "eating dinner",
@@ -5200,6 +5514,7 @@
      "file": "audio/sz1-036.m4a",
      "sec": 29.8,
      "bytes": 149526,
+     "sha256": "ad50876693278a2521309619e6bbec36d5ca053c13738277fe19490e0bf60893",
      "segments": [
       {
        "who": "A",
@@ -5243,8 +5558,8 @@
   {
    "id": "sz1-037",
    "type": "sz1-pick",
-   "figure_kind": "four-cards",
    "pattern": "物を1つ選ぶ",
+   "figure_kind": "four-cards",
    "speakers": [
     {
      "id": "A",
@@ -5281,7 +5596,15 @@
      "text": "Good idea. My cousin has two rabbits, and you can visit her house to see them."
     }
    ],
+   "dialog_ja": [
+    "サラ、ペットを飼いたいって聞いたよ。犬かな？",
+    "犬も好きなんだけど、わたしの家は犬を飼うには小さすぎるの。",
+    "猫はどう？うちの猫は世話が楽だよ。",
+    "お父さんが猫を好きではないから、うさぎがほしいの。小さくて静かだしね。",
+    "いい考えだね。ぼくのいとこがうさぎを2羽飼っているから、彼女の家に見に行けるよ。"
+   ],
    "question": "What pet does Sarah want to get?",
+   "question_ja": "サラは何のペットを飼いたがっていますか。",
    "choices": {
     "ア": {
      "icon": "dog",
@@ -5313,6 +5636,7 @@
      "file": "audio/sz1-037.m4a",
      "sec": 34.825,
      "bytes": 177972,
+     "sha256": "1cc28e6722b0f313108e227642c5059ee806b2dbe539127738b4e274d73dd0f4",
      "segments": [
       {
        "who": "A",
@@ -5363,12 +5687,8 @@
   {
    "id": "sz1-038",
    "type": "sz1-pick",
-   "figure_kind": "four-cards",
    "pattern": "2つの性質",
-   "props": {
-    "A": "言葉（English／Japanese）",
-    "B": "中身（animals／space）"
-   },
+   "figure_kind": "four-cards",
    "speakers": [
     {
      "id": "A",
@@ -5409,7 +5729,16 @@
      "text": "Perfect. I'll take it."
     }
    ],
+   "dialog_ja": [
+    "奈々、どの本を借りる予定？",
+    "星についてのレポートを書いているから、宇宙についての本が必要なの。",
+    "きれいな写真が載った英語の本がここにあるよ。",
+    "ありがとう、でも月曜日までに終わらせなければいけないの。日本語の本のほうが早く読めそうだわ。",
+    "じゃあこの日本語のはどう？あ、ごめん、これは動物についての本だった。でもこっちに宇宙についての別の日本語の本があるよ。",
+    "完璧！それにするわ。"
+   ],
    "question": "Which book will Nana borrow?",
+   "question_ja": "奈々はどの本を借りますか。",
    "choices": {
     "ア": {
      "props": {
@@ -5447,12 +5776,17 @@
     "ア": "両方違う"
    },
    "explanation_ja": "星のレポートなので宇宙の本がいる。月曜までに書くので日本語の本のほうが速く読める。日本語の1冊目は動物の本だったので、もう1冊の宇宙の本にする。",
+   "props": {
+    "A": "言葉（English／Japanese）",
+    "B": "中身（animals／space）"
+   },
    "src": "shizuoka-batch2",
    "audio": {
     "main": {
      "file": "audio/sz1-038.m4a",
      "sec": 40.572,
      "bytes": 214683,
+     "sha256": "a9c611392f0e76a57314ceb00c491cf04bdb37543a7e383192534eb8e4bb7f33",
      "segments": [
       {
        "who": "B",
@@ -5510,8 +5844,8 @@
   {
    "id": "sz1-039",
    "type": "sz1-pick",
-   "figure_kind": "one-figure",
    "pattern": "場面の中の人",
+   "figure_kind": "one-figure",
    "figure": {
     "kind": "scene",
     "title_ja": "学校の図書室の写真（左から順に並ぶ）",
@@ -5578,7 +5912,16 @@
      "text": "The tall one. He always sits there and reads books about history."
     }
    ],
+   "dialog_ja": [
+    "蒼太、これ学校の図書館の写真？",
+    "うん。ぼくの友だちの健太も写っているよ。毎日そこへ行っているんだ。",
+    "本を戻している背の高い男の子がそう？",
+    "ううん、違うよ。健太は窓のそばで本を読んでいるんだ。",
+    "窓のそばに男の子が2人いるね。どっちが健太なの？",
+    "背の高いほうだよ。いつもそこに座って歴史の本を読んでいるんだ。"
+   ],
    "question": "Which person is Sota's friend Kenta?",
+   "question_ja": "どの人が蒼太の友だちの健太ですか。",
    "choices": {
     "ア": {
      "label_ja": "窓のそばで読む背の高い男の子"
@@ -5606,6 +5949,7 @@
      "file": "audio/sz1-039.m4a",
      "sec": 38.96,
      "bytes": 201780,
+     "sha256": "e691848b948a8c810effabf189b9d5bbd6bde0772b6ff5b44adcbcd8005c3998",
      "segments": [
       {
        "who": "B",
@@ -5663,8 +6007,8 @@
   {
    "id": "sz1-040",
    "type": "sz1-pick",
-   "figure_kind": "one-figure",
    "pattern": "地図の4か所",
+   "figure_kind": "one-figure",
    "figure": {
     "kind": "map",
     "title_ja": "動物園の地図（4つの場所）",
@@ -5799,7 +6143,15 @@
      "text": "OK. Let's go."
     }
    ],
+   "dialog_ja": [
+    "理奈、ライオンはもう見たから、次はペンギンを見ようよ。",
+    "ペンギンのショーは2時からで、今はまだ1時だよ。",
+    "じゃあ先にレストランでお昼ご飯を食べよう。",
+    "わたしはまだおなかが空いていないの。ゾウはどう？ペンギンの近くにいるから、ショーの前に歩いて見に行けるよ。",
+    "わかった。行こう。"
+   ],
    "question": "Where will Rina and David go next?",
+   "question_ja": "理奈とデイビッドは次にどこへ行きますか。",
    "choices": {
     "ア": {
      "label_ja": "ライオン"
@@ -5827,6 +6179,7 @@
      "file": "audio/sz1-040.m4a",
      "sec": 34.809,
      "bytes": 180132,
+     "sha256": "b679b660153b705b81a41ee4cc37b0d47653bab4cabdc2a704dd8f82009f3aff",
      "segments": [
       {
        "who": "B",
@@ -5877,8 +6230,8 @@
   {
    "id": "sz1-041",
    "type": "sz1-pick",
-   "figure_kind": "one-figure",
    "pattern": "カレンダー",
+   "figure_kind": "one-figure",
    "figure": {
     "kind": "calendar",
     "title_ja": "12月のカレンダー（4つの日に印）",
@@ -5927,7 +6280,15 @@
      "text": "I see. Have a good time in Canada."
     }
    ],
+   "dialog_ja": [
+    "サラ、冬休みにいつカナダへ帰るの？",
+    "12月20日に出発する予定だったんだけど、父が2日早い便にチケットを変更したの。",
+    "じゃあ金曜日に出発するんだね？",
+    "ええ。放課後すぐ空港へ行くわ。",
+    "そうなんだ。カナダで楽しい時間を過ごしてね。"
+   ],
    "question": "When will Sarah leave for Canada?",
+   "question_ja": "サラはいつカナダへ向けて出発しますか。",
    "choices": {
     "ア": {
      "label_ja": "12月20日"
@@ -5955,6 +6316,7 @@
      "file": "audio/sz1-041.m4a",
      "sec": 31.451,
      "bytes": 160332,
+     "sha256": "03d2430e4bba8770cad4b201eac14323aaf4edbaeb136dc79633c82bea80859f",
      "segments": [
       {
        "who": "A",
@@ -6005,8 +6367,8 @@
   {
    "id": "sz1-042",
    "type": "sz1-pick",
-   "figure_kind": "four-cards",
    "pattern": "状況の絵",
+   "figure_kind": "four-cards",
    "speakers": [
     {
      "id": "A",
@@ -6039,7 +6401,14 @@
      "text": "I'd like to, but I have to go shopping with my mother that day. Maybe next week."
     }
    ],
+   "dialog_ja": [
+    "花、今週の日曜日に映画を見に行かない？",
+    "ごめん、行けないの。部活の仲間と川の近くの公園を掃除する予定なんだ。",
+    "すごいね。じゃあ土曜日ならテニスできる？",
+    "したいところなんだけど、その日はお母さんと買い物に行かなきゃいけないの。たぶん来週かな。"
+   ],
    "question": "What will Hana do this Sunday?",
+   "question_ja": "花は今週の日曜日に何をしますか。",
    "choices": {
     "ア": {
      "scene": "shopping",
@@ -6071,6 +6440,7 @@
      "file": "audio/sz1-042.m4a",
      "sec": 31.804,
      "bytes": 165176,
+     "sha256": "8b4086a3fcc1efd00cd7bf243733718a7ff004127985c952b793edfb192c45b3",
      "segments": [
       {
        "who": "B",
@@ -6114,8 +6484,8 @@
   {
    "id": "sz1-043",
    "type": "sz1-pick",
-   "figure_kind": "four-cards",
    "pattern": "物を1つ選ぶ",
+   "figure_kind": "four-cards",
    "speakers": [
     {
      "id": "A",
@@ -6148,7 +6518,14 @@
      "text": "No, it was easy because our teacher helped us. Next time, we'll make cookies for the school festival."
     }
    ],
+   "dialog_ja": [
+    "エマ、昨日の調理実習では何をしたの？",
+    "パンケーキを作る予定だったんだけど、牛乳がぜんぜんなくて。それで代わりにカレーを作ったの。",
+    "おいしそうだね。作るのは難しかった？",
+    "ううん、先生が手伝ってくれたから簡単だったよ。次回は文化祭のためにクッキーを作る予定なんだ。"
+   ],
    "question": "What did Emma make in the cooking class?",
+   "question_ja": "エマは調理実習で何を作りましたか。",
    "choices": {
     "ア": {
      "icon": "pancakes",
@@ -6180,6 +6557,7 @@
      "file": "audio/sz1-043.m4a",
      "sec": 30.988,
      "bytes": 159960,
+     "sha256": "5ef2b1452205f873bbca36e1e7c4a8ad0cfa96ab9b81b2516c7fcc08412b6030",
      "segments": [
       {
        "who": "A",
@@ -6223,12 +6601,8 @@
   {
    "id": "sz1-044",
    "type": "sz1-pick",
-   "figure_kind": "four-cards",
    "pattern": "2つの性質",
-   "props": {
-    "A": "色（white／red）",
-    "B": "かご（あり／なし）"
-   },
+   "figure_kind": "four-cards",
    "speakers": [
     {
      "id": "A",
@@ -6261,7 +6635,14 @@
      "text": "I need a basket for my school bag, so I'll take that one."
     }
    ],
+   "dialog_ja": [
+    "健太、この赤い自転車かっこいいね。これを買うの？",
+    "いいね、でも姉か妹が赤い自転車を持っているんだ。ぼくは違う色がほしいな。",
+    "じゃあこの白い自転車はどう？こっちはかごがなくてすっきり見えるよ。あっちにはかごがついているね。",
+    "学校のかばんを入れるかごが必要だから、あっちにするよ。"
+   ],
    "question": "Which bike will Kenta buy?",
+   "question_ja": "健太はどの自転車を買いますか。",
    "choices": {
     "ア": {
      "props": {
@@ -6298,13 +6679,18 @@
     "ウ": "色だけ違う",
     "エ": "両方違う"
    },
-   "explanation_ja": "妹が赤い自転車を持っているので、健太はちがう色がいいと言っている。勧められた白い自転車には、かごのないものとあるものがある。学校のかばんを入れるかごが必要なので、かごのある白い自転車にする。",
+   "explanation_ja": "姉か妹が赤い自転車を持っているので、健太はちがう色がいいと言っている。勧められた白い自転車には、かごのないものとあるものがある。学校のかばんを入れるかごが必要なので、かごのある白い自転車にする。",
+   "props": {
+    "A": "色（white／red）",
+    "B": "かご（あり／なし）"
+   },
    "src": "shizuoka-batch2",
    "audio": {
     "main": {
      "file": "audio/sz1-044.m4a",
      "sec": 35.551,
      "bytes": 187395,
+     "sha256": "4bc2d8690e08083a4c5fe0a6c799aa274bc3f7bdfae69c086395c757a40e82eb",
      "segments": [
       {
        "who": "B",
@@ -6348,8 +6734,8 @@
   {
    "id": "sz1-045",
    "type": "sz1-pick",
-   "figure_kind": "one-figure",
    "pattern": "場面の中の人",
+   "figure_kind": "one-figure",
    "figure": {
     "kind": "scene",
     "title_ja": "夏祭りの写真（左から順に並ぶ）",
@@ -6416,7 +6802,16 @@
      "text": "He's the one without a hat. His noodles were delicious."
     }
    ],
+   "dialog_ja": [
+    "デイビッド、ホストファミリーと一緒に夏祭りに行ったの？",
+    "うん。この写真を見てよ。ホストファーザーも写っているんだ。",
+    "太鼓をたたいている男性かな？力強そうだね。",
+    "ううん、違うよ。ホストファーザーはお祭りでみんなのためにめんを作っているよ。",
+    "写真の中にめんを作っている男性が2人いるね。",
+    "帽子をかぶっていないほうだよ。ホストファーザーのめんはとてもおいしかったんだ。"
+   ],
    "question": "Which person is David's host father?",
+   "question_ja": "どの人がデイビッドのホストファーザーですか。",
    "choices": {
     "ア": {
      "label_ja": "太鼓の帽子の男性"
@@ -6444,6 +6839,7 @@
      "file": "audio/sz1-045.m4a",
      "sec": 40.187,
      "bytes": 206693,
+     "sha256": "b309181da06dfa6a7d49ea3f9e9e9bb732992f77ec928827795ebc06db572b6e",
      "segments": [
       {
        "who": "A",
@@ -6501,8 +6897,8 @@
   {
    "id": "sz1-046",
    "type": "sz1-pick",
-   "figure_kind": "one-figure",
    "pattern": "地図の4か所",
+   "figure_kind": "one-figure",
    "figure": {
     "kind": "map",
     "title_ja": "町の地図（バス停と建物）",
@@ -6664,7 +7060,14 @@
      "text": "Go to the stop in front of the hospital. It's just across from our school. The same bus stops there."
     }
    ],
+   "dialog_ja": [
+    "恵美、バスで市の博物館に行きたいんだ。どこでバスに乗れるかな？",
+    "ふだんは駅の前のバス停がいいんだけど、今週はそこで道路工事をしているの。",
+    "じゃあどこへ行けばいい？",
+    "病院の前のバス停へ行って。わたしたちの学校のちょうど向かいにあるよ。同じバスがそこに止まるから。"
+   ],
    "question": "Where will Ben take the bus?",
+   "question_ja": "ベンはどこでバスに乗りますか。",
    "choices": {
     "ア": {
      "label_ja": "駅の前のバス停"
@@ -6685,13 +7088,14 @@
     "ウ": "バス停の目印として出る（向かい）",
     "エ": "会話に出ない"
    },
-   "explanation_ja": "ふだんは駅の前のバス停でよいが、今週はそこで道路の工事をしている。学校の向かいにある病院の前のバス停にも同じバスが止まるので、そこから乗る。",
+   "explanation_ja": "ふだんは駅の前のバス停でよいが、今週はそこで道路の工事をしている。病院の前のバス停は、学校のちょうど向かいにある。そのバス停にも同じバスが止まるので、ベンはそこから乗る。",
    "src": "shizuoka-batch2",
    "audio": {
     "main": {
      "file": "audio/sz1-046.m4a",
      "sec": 35.278,
      "bytes": 185138,
+     "sha256": "2e8ccb9e915aa806df95234f61c4616fbbfc2456087a6b0c2a7e7c95e31365ce",
      "segments": [
       {
        "who": "B",
@@ -6735,8 +7139,8 @@
   {
    "id": "sz1-047",
    "type": "sz1-pick",
-   "figure_kind": "one-figure",
    "pattern": "カレンダー",
+   "figure_kind": "one-figure",
    "figure": {
     "kind": "calendar",
     "title_ja": "7月のカレンダー（4つの日に印）",
@@ -6781,7 +7185,14 @@
      "text": "It starts at eight. You can come."
     }
    ],
+   "dialog_ja": [
+    "蒼太、花火大会は7月18日だよね？",
+    "その予定だったんだけど、ニュースではその日は大雨が降るって言っていて。それで次の日に移動したんだ。",
+    "その日曜日は沼津の友だちを訪ねるんだけど、夕方には戻ってくるよ。",
+    "8時に始まるから、来られるよ。"
+   ],
    "question": "When is the fireworks festival this year?",
+   "question_ja": "今年の花火大会はいつですか。",
    "choices": {
     "ア": {
      "label_ja": "7月18日"
@@ -6809,6 +7220,7 @@
      "file": "audio/sz1-047.m4a",
      "sec": 33.501,
      "bytes": 175968,
+     "sha256": "6d3177d05648f98ec13faa45f8d9bbda5cd2a87bf7b5a87468479a98bacc2520",
      "segments": [
       {
        "who": "B",
@@ -6852,8 +7264,8 @@
   {
    "id": "sz1-048",
    "type": "sz1-pick",
-   "figure_kind": "four-cards",
    "pattern": "状況の絵",
+   "figure_kind": "four-cards",
    "speakers": [
     {
      "id": "A",
@@ -6886,7 +7298,14 @@
      "text": "No. Our coach is away this week, so there's no practice."
     }
    ],
+   "dialog_ja": [
+    "ルーシー、今日放課後に図書館へ行くの？",
+    "いつもは木曜日に行くんだけど、今日はピアノのレッスンがあるの。あした行くわ。",
+    "あしたもバレーボールの練習があるの？",
+    "ううん。今週はコーチが不在だから、練習はないの。"
+   ],
    "question": "What will Lucy do after school today?",
+   "question_ja": "ルーシーは今日の放課後何をしますか。",
    "choices": {
     "ア": {
      "scene": "taking a piano lesson",
@@ -6918,6 +7337,7 @@
      "file": "audio/sz1-048.m4a",
      "sec": 29.516,
      "bytes": 151103,
+     "sha256": "a9fea2ac9d8ba7e27b28e0745a9619318d0871713492458f9becfff0f4fa9078",
      "segments": [
       {
        "who": "A",
@@ -6961,8 +7381,8 @@
   {
    "id": "sz1-049",
    "type": "sz1-pick",
-   "figure_kind": "four-cards",
    "pattern": "物を1つ選ぶ",
+   "figure_kind": "four-cards",
    "speakers": [
     {
      "id": "A",
@@ -6999,7 +7419,15 @@
      "text": "Don't worry. Let's look at my textbook together before the test."
     }
    ],
+   "dialog_ja": [
+    "マイク、どうしたの？心配そうだね。",
+    "何か家に忘れてきちゃったみたいなんだ。",
+    "お弁当かな？",
+    "いや、お弁当と水筒はあるよ。でも英語の教科書を忘れたんだ。今日テストがあるのに。",
+    "心配しないで。テストの前にぼくの教科書を一緒に見よう。"
+   ],
    "question": "What did Mike forget to bring?",
+   "question_ja": "マイクは何を持ってくるのを忘れましたか。",
    "choices": {
     "ア": {
      "icon": "lunch box",
@@ -7031,6 +7459,7 @@
      "file": "audio/sz1-049.m4a",
      "sec": 30.478,
      "bytes": 150185,
+     "sha256": "f69f887196feb44966e7d0747ba68fe39eaa7c97ff653e39d5f67756ff78c1d8",
      "segments": [
       {
        "who": "A",
@@ -7081,12 +7510,8 @@
   {
    "id": "sz1-050",
    "type": "sz1-pick",
-   "figure_kind": "four-cards",
    "pattern": "2つの性質",
-   "props": {
-    "A": "種類（strawberry／chocolate）",
-    "B": "大きさ（big／small）"
-   },
+   "figure_kind": "four-cards",
    "speakers": [
     {
      "id": "A",
@@ -7123,7 +7548,15 @@
      "text": "Then let's buy it."
     }
    ],
+   "dialog_ja": [
+    "陽翔、鈴木先生にケーキを買おうよ。来月わたしたちの学校を離れるんだから。",
+    "いいね。この小さないちごケーキはどう？",
+    "チョコレートが一番好きって先生言っていたよ。チョコレートケーキにしよう。",
+    "わかった。小さいのだとわたしたちのクラスには足りないね。大きいのを買おう。",
+    "じゃあそれにしよう。"
+   ],
    "question": "Which cake will they buy?",
+   "question_ja": "2人はどのケーキを買いますか。",
    "choices": {
     "ア": {
      "props": {
@@ -7161,12 +7594,17 @@
     "ア": "両方違う（春人が最初に提案した）"
    },
    "explanation_ja": "鈴木先生はチョコレートがいちばん好きなのでチョコレートのケーキ。小さいのはクラスには足りないので大きいのを買う。",
+   "props": {
+    "A": "種類（strawberry／chocolate）",
+    "B": "大きさ（big／small）"
+   },
    "src": "shizuoka-batch2",
    "audio": {
     "main": {
      "file": "audio/sz1-050.m4a",
      "sec": 33.232,
      "bytes": 167100,
+     "sha256": "2a50cfd39e0aebb72df9251dfed64d834ffe732541c56ee60883ea7e5bac2093",
      "segments": [
       {
        "who": "B",
@@ -7217,8 +7655,8 @@
   {
    "id": "sz1-051",
    "type": "sz1-pick",
-   "figure_kind": "one-figure",
    "pattern": "場面の中の人",
+   "figure_kind": "one-figure",
    "figure": {
     "kind": "scene",
     "title_ja": "運動会の写真（左から順に並ぶ）",
@@ -7285,7 +7723,16 @@
      "text": "Yes. She took a lot of pictures of me that day."
     }
    ],
+   "dialog_ja": [
+    "花、これ運動会の写真？",
+    "うん。いとこが見に来てくれて、この写真にも写っているの。",
+    "旗を持っている女の子かな？",
+    "ううん、それは同級生。いとこは長い髪で、写真を撮るのが好きなの。",
+    "じゃあカメラを持っている女の子だね？",
+    "そう。その日、わたしの写真をたくさん撮ってくれたの。"
+   ],
    "question": "Which person is Hana's cousin?",
+   "question_ja": "どの人が花のいとこですか。",
    "choices": {
     "ア": {
      "label_ja": "旗を持つ髪の長い女の子"
@@ -7313,6 +7760,7 @@
      "file": "audio/sz1-051.m4a",
      "sec": 35.481,
      "bytes": 180690,
+     "sha256": "c968df7cd09a13ae184444b6364ea33c47bc09cdc6442f5e3d68e492ec6c9366",
      "segments": [
       {
        "who": "B",
@@ -7370,8 +7818,8 @@
   {
    "id": "sz1-052",
    "type": "sz1-pick",
-   "figure_kind": "one-figure",
    "pattern": "地図の4か所",
+   "figure_kind": "one-figure",
    "figure": {
     "kind": "map",
     "title_ja": "駅のまわりの地図（4つの店に印）",
@@ -7499,7 +7947,7 @@
    "dialog": [
     {
      "who": "B",
-     "text": "Ken, a new bookstore opened near the station. Do you know where it is?"
+     "text": "Ken, a new bookstore opened in town. Do you know where it is?"
     },
     {
      "who": "A",
@@ -7514,7 +7962,14 @@
      "text": "Oh, you're right. Sorry. The bookstore is next to the bank, not across from it."
     }
    ],
+   "dialog_ja": [
+    "健、町に新しい本屋が開店したんだよ。どこにあるか知ってる？",
+    "うん。駅を出て銀行のほうへ歩いて行って。銀行の向かいにあるよ。",
+    "銀行の向かい？そこには喫茶店があると思うけど。昨日そこでお昼を食べたよ。",
+    "あっ、そのとおりだ。ごめん。本屋は銀行の向かいじゃなくて、銀行のとなりだよ。"
+   ],
    "question": "Where is the new bookstore?",
+   "question_ja": "新しい本屋はどこにありますか。",
    "choices": {
     "ア": {
      "label_ja": "銀行の向かいの店"
@@ -7532,7 +7987,7 @@
    "answer": "エ",
    "distractors": {
     "ア": "最初に教えたが喫茶店だった＝取り消された候補",
-    "イ": "「駅を出て」から駅のそばと取り違える",
+    "イ": "駅は道案内の出発点（「駅を出て」）＝本屋は駅の隣ではなく銀行の隣",
     "ウ": "会話に出ない"
    },
    "explanation_ja": "健は最初「銀行の向かい」と言ったが、そこはルーシーが昼ご飯を食べた喫茶店。本屋は銀行の隣。",
@@ -7540,42 +7995,43 @@
    "audio": {
     "main": {
      "file": "audio/sz1-052.m4a",
-     "sec": 35.13,
-     "bytes": 179953,
+     "sec": 34.812,
+     "bytes": 177723,
+     "sha256": "8fa62e6495b578eff1ca6fae377241e3281b5697083bdef720ef3edaf9d7b88f",
      "segments": [
       {
        "who": "B",
        "kind": "dialog",
-       "text": "Ken, a new bookstore opened near the station. Do you know where it is?",
+       "text": "Ken, a new bookstore opened in town. Do you know where it is?",
        "start": 0.2,
-       "sec": 5.433
+       "sec": 5.105
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "Yes. Go out of the station and walk to the bank. It's across from the bank.",
-       "start": 6.283,
-       "sec": 7.213
+       "start": 5.955,
+       "sec": 7.196
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "Across from the bank? I think there's a coffee shop there. I had lunch there yesterday.",
-       "start": 14.146,
-       "sec": 6.814
+       "start": 13.801,
+       "sec": 6.815
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "Oh, you're right. Sorry. The bookstore is next to the bank, not across from it.",
-       "start": 21.61,
-       "sec": 7.76
+       "start": 21.266,
+       "sec": 7.786
       },
       {
        "who": "N",
        "kind": "question",
        "text": "Where is the new bookstore?",
-       "start": 33.17,
+       "start": 32.852,
        "sec": 1.76
       }
      ]
@@ -7585,8 +8041,8 @@
   {
    "id": "sz1-053",
    "type": "sz1-pick",
-   "figure_kind": "one-figure",
    "pattern": "カレンダー",
+   "figure_kind": "one-figure",
    "figure": {
     "kind": "calendar",
     "title_ja": "7月のカレンダー（4つの日に印）",
@@ -7631,7 +8087,14 @@
      "text": "No, the fourth is a Sunday. We'll do it on Saturday, one week after the third. I hope it will be sunny."
     }
    ],
+   "dialog_ja": [
+    "陸、わたしたちのクラスは7月3日に海岸を掃除する予定だよね？",
+    "その計画だったんだけど、その日は雨が降りそうなんだ。だから別の日にやるよ。",
+    "次の日ってこと？4日？",
+    "いや、4日は日曜日だよ。3日の1週間後の土曜日にやるんだ。晴れるといいな。"
+   ],
    "question": "When will the class clean the beach?",
+   "question_ja": "クラスはいつ海岸を掃除しますか。",
    "choices": {
     "ア": {
      "label_ja": "7月3日"
@@ -7659,6 +8122,7 @@
      "file": "audio/sz1-053.m4a",
      "sec": 34.246,
      "bytes": 177492,
+     "sha256": "394d110ddf6b7ed2c4fd3f01eb00b880b7678ee0a410dd7169dd8c6534b7bef8",
      "segments": [
       {
        "who": "B",
@@ -7702,8 +8166,8 @@
   {
    "id": "sz1-054",
    "type": "sz1-pick",
-   "figure_kind": "four-cards",
    "pattern": "状況の絵",
+   "figure_kind": "four-cards",
    "speakers": [
     {
      "id": "A",
@@ -7736,7 +8200,14 @@
      "text": "Yes. I'll send it with a present tomorrow."
     }
    ],
+   "dialog_ja": [
+    "さくら、夕食のあとぼくたちと一緒に映画を見ない？",
+    "ごめん、見られないの。いつもは夕食のあとピアノを練習するんだけど、今夜はオーストラリアの友だちに手紙を書く予定なの。",
+    "すてきだね。誕生日の手紙なの？",
+    "うん。あしたプレゼントと一緒に送るよ。"
+   ],
    "question": "What will Sakura do after dinner tonight?",
+   "question_ja": "さくらは今夜、夕食のあとに何をしますか。",
    "choices": {
     "ア": {
      "scene": "writing a letter",
@@ -7768,6 +8239,7 @@
      "file": "audio/sz1-054.m4a",
      "sec": 31.353,
      "bytes": 159669,
+     "sha256": "09db79989c79ec4112eb3a3f17d194ba6725c86f4014e5d577645e443ee91624",
      "segments": [
       {
        "who": "B",
@@ -7811,8 +8283,8 @@
   {
    "id": "sz1-055",
    "type": "sz1-pick",
-   "figure_kind": "four-cards",
    "pattern": "物を1つ選ぶ",
+   "figure_kind": "four-cards",
    "speakers": [
     {
      "id": "A",
@@ -7849,7 +8321,15 @@
      "text": "Let's go to the station office after school. Someone may find it."
     }
    ],
+   "dialog_ja": [
+    "ケイト、心配そうだね。どうしたの？",
+    "今朝、電車の中に忘れ物をしたの。",
+    "傘かな？今朝雨が降っていたからね。",
+    "ううん、傘はここにあるわ。辞書を忘れたの。となりの席に置いて、持ってくるのを忘れてしまったの。",
+    "放課後に駅の事務室へ行ってみよう。だれかが見つけてくれているかもしれないよ。"
+   ],
    "question": "What did Kate leave on the train?",
+   "question_ja": "ケイトは電車の中に何を忘れましたか。",
    "choices": {
     "ア": {
      "icon": "umbrella",
@@ -7881,6 +8361,7 @@
      "file": "audio/sz1-055.m4a",
      "sec": 33.89,
      "bytes": 173095,
+     "sha256": "f8c404b5cf10ae8fa94b8923833c3a54e90991f5c3cf60c6579697f75e8593d7",
      "segments": [
       {
        "who": "A",
@@ -7931,12 +8412,8 @@
   {
    "id": "sz1-056",
    "type": "sz1-pick",
-   "figure_kind": "four-cards",
    "pattern": "2つの性質",
-   "props": {
-    "A": "色（pink／green）",
-    "B": "大きさ（big／small）"
-   },
+   "figure_kind": "four-cards",
    "speakers": [
     {
      "id": "A",
@@ -7977,7 +8454,16 @@
      "text": "I'll take the big one, of course."
     }
    ],
+   "dialog_ja": [
+    "芽衣、どのお弁当箱を買うつもり？",
+    "大きいのがほしいの。放課後にテニスをするから、とてもおなかが空くのよ。",
+    "このピンクのはどう？大きくてかわいいよ。",
+    "かわいいね、でも姉か妹が同じのを持っているの。緑のにするわ。",
+    "緑のは大きいのと小さいのの2つがあるよ。",
+    "もちろん大きいのを選ぶわ。"
+   ],
    "question": "Which lunch box will Mei buy?",
+   "question_ja": "芽衣はどのお弁当箱を買いますか。",
    "choices": {
     "ア": {
      "props": {
@@ -8010,17 +8496,22 @@
    },
    "answer": "イ",
    "distractors": {
-    "ア": "色だけ違う（勧められたが妹が同じ物を持っている）",
+    "ア": "色だけ違う（勧められたが姉か妹が同じ物を持っている）",
     "ウ": "大きさだけ違う",
     "エ": "両方違う"
    },
-   "explanation_ja": "放課後にテニスをしてお腹がすくので大きいのがほしい。ピンクの大きいのは妹が同じ物を持っているので緑にする。緑は2つあり、大きいほう。",
+   "explanation_ja": "放課後にテニスをしてお腹がすくので大きいのがほしい。ピンクの大きいのは姉か妹が同じ物を持っているので緑にする。緑は2つあり、大きいほう。",
+   "props": {
+    "A": "色（pink／green）",
+    "B": "大きさ（big／small）"
+   },
    "src": "shizuoka-batch3",
    "audio": {
     "main": {
      "file": "audio/sz1-056.m4a",
      "sec": 38.373,
      "bytes": 199897,
+     "sha256": "7761d554810dc8f6ebd98d3823762c498bc81afc5a3433d46f8acfc473ef6f8b",
      "segments": [
       {
        "who": "B",
@@ -8078,8 +8569,8 @@
   {
    "id": "sz1-057",
    "type": "sz1-pick",
-   "figure_kind": "one-figure",
    "pattern": "場面の中の人",
+   "figure_kind": "one-figure",
    "figure": {
     "kind": "scene",
     "title_ja": "体育館の写真（左から順に並ぶ）",
@@ -8142,7 +8633,15 @@
      "text": "I found him. He looks kind."
     }
    ],
+   "dialog_ja": [
+    "健太、これきみのバスケットボールチーム？コーチはだれ？",
+    "とても背が高いよ。見つけられるかな？",
+    "笛を持っている男性かな？",
+    "ううん、その人はキャプテンのお父さん。よくぼくたちを手伝ってくれるんだ。ぼくのコーチはボールを持っているよ。",
+    "見つけた！優しそうだね。"
+   ],
    "question": "Which person is Kenta's coach?",
+   "question_ja": "どの人が健太のコーチですか。",
    "choices": {
     "ア": {
      "label_ja": "笛を首にかけた背の高い男性"
@@ -8170,6 +8669,7 @@
      "file": "audio/sz1-057.m4a",
      "sec": 30.852,
      "bytes": 155067,
+     "sha256": "22e7fd636d8e272455adf9d5dd3f90ad85d11f5bc5d338d46d0d652284f9e4a2",
      "segments": [
       {
        "who": "B",
@@ -8220,8 +8720,8 @@
   {
    "id": "sz1-058",
    "type": "sz1-pick",
-   "figure_kind": "one-figure",
    "pattern": "地図の4か所",
+   "figure_kind": "one-figure",
    "figure": {
     "kind": "map",
     "title_ja": "学校の2階の地図（4つの部屋に印）",
@@ -8273,7 +8773,7 @@
       "name_ja": "部屋",
       "where_ja": "階段の隣",
       "at": [
-       2,
+       0,
        0
       ]
      },
@@ -8352,7 +8852,14 @@
      "text": "No, that's the science room. The music room is next to the library, at the end."
     }
    ],
+   "dialog_ja": [
+    "ユイ、ここに来たばかりなんだ。音楽室はどこにある？",
+    "2階だよ。階段を上ると、図書室が見えるよ。",
+    "音楽室は階段のとなり？",
+    "ううん、それは理科室。音楽室は図書室のとなりで、突き当たりにあるよ。"
+   ],
    "question": "Where is the music room?",
+   "question_ja": "音楽室はどこにありますか。",
    "choices": {
     "ア": {
      "label_ja": "図書室の隣・廊下の端の部屋"
@@ -8380,6 +8887,7 @@
      "file": "audio/sz1-058.m4a",
      "sec": 27.225,
      "bytes": 134109,
+     "sha256": "a5f9dcce0e53b2004fd5b4b8afa162db4acdbe8d7150650c8046d7520ff6f7a3",
      "segments": [
       {
        "who": "B",
@@ -8423,8 +8931,8 @@
   {
    "id": "sz1-059",
    "type": "sz1-pick",
-   "figure_kind": "one-figure",
    "pattern": "カレンダー",
+   "figure_kind": "one-figure",
    "figure": {
     "kind": "calendar",
     "title_ja": "8月のカレンダー（4つの日に印）",
@@ -8469,7 +8977,14 @@
      "text": "Three days after my birthday. We'll have a late birthday party together."
     }
    ],
+   "dialog_ja": [
+    "ルーシー、この夏にご両親が日本に来るんだよね？",
+    "うん。わたしの誕生日の8月12日より前に来たがっていたんだけど、飛行機のチケットが取れなかったの。",
+    "それは残念だね。じゃあいつ来るの？",
+    "わたしの誕生日の3日後だよ。一緒に遅めの誕生日パーティーをするんだ。"
+   ],
    "question": "When will Lucy's parents come to Japan?",
+   "question_ja": "ルーシーのご両親はいつ日本に来ますか。",
    "choices": {
     "ア": {
      "label_ja": "8月12日"
@@ -8497,6 +9012,7 @@
      "file": "audio/sz1-059.m4a",
      "sec": 31.079,
      "bytes": 157685,
+     "sha256": "e3808bf55031ca8889b2ff03e01a8e6c17745092baa4a186341bbb18eb4f6288",
      "segments": [
       {
        "who": "A",
@@ -8540,8 +9056,8 @@
   {
    "id": "sz1-060",
    "type": "sz1-pick",
-   "figure_kind": "four-cards",
    "pattern": "状況の絵",
+   "figure_kind": "four-cards",
    "speakers": [
     {
      "id": "A",
@@ -8574,7 +9090,14 @@
      "text": "Yes. We planted a lot of flowers. After that, I went to the library and studied in the evening."
     }
    ],
+   "dialog_ja": [
+    "トム、昨日の午後サッカーの練習で見かけなかったね。",
+    "行きたかったんだけど、ホームステイ先のおばあさんが庭の手伝いを必要としていて。",
+    "親切だね。大変な作業だった？",
+    "うん。花をたくさん植えたよ。そのあと、図書館へ行って夕方に勉強したんだ。"
+   ],
    "question": "What did Tom do yesterday afternoon?",
+   "question_ja": "トムは昨日の午後に何をしましたか。",
    "choices": {
     "ア": {
      "scene": "playing soccer",
@@ -8606,6 +9129,7 @@
      "file": "audio/sz1-060.m4a",
      "sec": 31.917,
      "bytes": 164391,
+     "sha256": "32d41520fe0c8d442359d8901414e7597e407e1bd3e0c690d462add0cbea54c5",
      "segments": [
       {
        "who": "A",
@@ -8649,8 +9173,8 @@
   {
    "id": "sz1-061",
    "type": "sz1-pick",
-   "figure_kind": "four-cards",
    "pattern": "物を1つ選ぶ",
+   "figure_kind": "four-cards",
    "speakers": [
     {
      "id": "A",
@@ -8683,7 +9207,14 @@
      "text": "Sure. I'll buy some juice and tea at the store tonight."
     }
    ],
+   "dialog_ja": [
+    "海斗、あしたピクニックに行くよね。わたしがみんなのためにサンドイッチを作るよ。",
+    "すごいね。じゃあぼくはクッキーを持ってくるよ。",
+    "ありがとう、でもエマがクッキーを焼くって言っていたわ。何か飲み物を買ってきてくれる？",
+    "もちろん。今夜お店でジュースとお茶を買っておくよ。"
+   ],
    "question": "What will Kaito buy for the picnic?",
+   "question_ja": "海斗はピクニックのために何を買いますか。",
    "choices": {
     "ア": {
      "icon": "drinks",
@@ -8715,6 +9246,7 @@
      "file": "audio/sz1-061.m4a",
      "sec": 28.761,
      "bytes": 144205,
+     "sha256": "a3ec0ff546363953a067ad4029f9f53f8579b96b874f4faf58db7d9e6ab1c97d",
      "segments": [
       {
        "who": "B",
@@ -8758,12 +9290,8 @@
   {
    "id": "sz1-062",
    "type": "sz1-pick",
-   "figure_kind": "four-cards",
    "pattern": "2つの性質",
-   "props": {
-    "A": "曜日（Saturday／Sunday）",
-    "B": "時間（morning／afternoon）"
-   },
+   "figure_kind": "four-cards",
    "speakers": [
     {
      "id": "A",
@@ -8796,7 +9324,14 @@
      "text": "I want to sleep a little on Sunday morning. Let's go to the afternoon show."
     }
    ],
+   "dialog_ja": [
+    "ベン、今週末水族館に行こうよ。何曜日が都合いい？",
+    "土曜日はダンスのレッスンがあるから、日曜日のほうがいいな。",
+    "わかった。イルカのショーは午前10時と午後2時にあるよ。",
+    "日曜日の朝は少し寝たいな。午後のショーを見ようよ。"
+   ],
    "question": "Which show will Nana and Ben see?",
+   "question_ja": "奈々とベンはどのショーを見ますか。",
    "choices": {
     "ア": {
      "props": {
@@ -8834,12 +9369,17 @@
     "エ": "時間だけ違う（日曜の朝は少し寝たい）"
    },
    "explanation_ja": "ベンは土曜にダンスのレッスンがあるので日曜。日曜の朝は少し寝たいので、午後のイルカのショー。",
+   "props": {
+    "A": "曜日（Saturday／Sunday）",
+    "B": "時間（morning／afternoon）"
+   },
    "src": "shizuoka-batch3",
    "audio": {
     "main": {
      "file": "audio/sz1-062.m4a",
      "sec": 32.329,
      "bytes": 168454,
+     "sha256": "548709dd7e4dd180d654673aed25e628a49bee5c5a132c322f4e0407a4e07a91",
      "segments": [
       {
        "who": "A",
@@ -8883,8 +9423,8 @@
   {
    "id": "sz1-063",
    "type": "sz1-pick",
-   "figure_kind": "one-figure",
    "pattern": "場面の中の人",
+   "figure_kind": "one-figure",
    "figure": {
     "kind": "scene",
     "title_ja": "公園の写真（左から順に並ぶ）",
@@ -8943,7 +9483,14 @@
      "text": "No, that's her friend. My host sister is on the bench. She is holding our dog."
     }
    ],
+   "dialog_ja": [
+    "マイク、これホストファミリーの写真？",
+    "うん。うちの犬と一緒に公園へ行ったんだ。ホームステイ先の姉か妹は帽子をかぶっているよ。",
+    "自転車に乗っている女の子かな？",
+    "ううん、それはお友だち。ホームステイ先の姉か妹はベンチにいて、うちの犬を抱いているよ。"
+   ],
    "question": "Which person is Mike's host sister?",
+   "question_ja": "どの人がマイクのホームステイ先の姉か妹ですか。",
    "choices": {
     "ア": {
      "label_ja": "自転車に乗る帽子の女の子"
@@ -8964,13 +9511,14 @@
     "イ": "犬といるが帽子がない",
     "ウ": "帽子をかぶってベンチにいるが犬を抱いていない"
    },
-   "explanation_ja": "ホストシスターは帽子をかぶっている。自転車の女の子は友だち。ベンチにいて犬を抱いている女の子がホストシスター。",
+   "explanation_ja": "ホームステイ先の姉か妹は帽子をかぶっている。自転車の女の子は友だち。ベンチにいて犬を抱いている女の子がホームステイ先の姉か妹。",
    "src": "shizuoka-batch3",
    "audio": {
     "main": {
      "file": "audio/sz1-063.m4a",
      "sec": 29.074,
      "bytes": 145814,
+     "sha256": "824475496aca99e4e645d2655f6bea5877f4c146af95c9c7ee3988f13107c8e9",
      "segments": [
       {
        "who": "A",
@@ -9014,8 +9562,8 @@
   {
    "id": "sz1-064",
    "type": "sz1-pick",
-   "figure_kind": "one-figure",
    "pattern": "地図の4か所",
+   "figure_kind": "one-figure",
    "figure": {
     "kind": "map",
     "title_ja": "町の地図（建物の名前つき）",
@@ -9075,7 +9623,14 @@
      "text": "No, I still had it at the library. I put it under a desk there. I'll go back now."
     }
    ],
+   "dialog_ja": [
+    "デイビッド、傘はどこ？今日の午後雨が降るよ。",
+    "えっ！今朝は持っていたのに。本屋へ行って、そのあと図書館へ行ったんだ。",
+    "本屋に忘れたのかも？",
+    "いや、図書館ではまだ持っていたよ。あそこの机の下に置いたんだ。今から図書館に戻るよ。"
+   ],
    "question": "Where did David leave his umbrella?",
+   "question_ja": "デイビッドはどこに傘を置き忘れましたか。",
    "choices": {
     "ア": {
      "label_ja": "公園の隣の図書館"
@@ -9103,6 +9658,7 @@
      "file": "audio/sz1-064.m4a",
      "sec": 31.547,
      "bytes": 158606,
+     "sha256": "47e96c817d0e76f0bd7763b2bd2c1d701b19661b7057196c81f9a7e5ec6c3abb",
      "segments": [
       {
        "who": "A",
@@ -9146,8 +9702,8 @@
   {
    "id": "sz1-065",
    "type": "sz1-pick",
-   "figure_kind": "one-figure",
    "pattern": "カレンダー",
+   "figure_kind": "one-figure",
    "figure": {
     "kind": "calendar",
     "title_ja": "12月のカレンダー（4つの日に印）",
@@ -9192,7 +9748,14 @@
      "text": "No, I'll go the day before his birthday. I'll take him a cake."
     }
    ],
+   "dialog_ja": [
+    "蒼太、今月沼津のおじいちゃんを訪ねる予定？",
+    "うん。おじいちゃんの誕生日は12月20日なんだけど、その日は友だちと旅行に行くんだ。",
+    "じゃあ旅行のあとに訪ねるの？",
+    "ううん、誕生日の前の日に行くよ。ケーキを持っていくんだ。"
+   ],
    "question": "When will Sota visit his grandfather?",
+   "question_ja": "蒼太はいつおじいさんを訪ねますか。",
    "choices": {
     "ア": {
      "label_ja": "12月20日"
@@ -9220,6 +9783,7 @@
      "file": "audio/sz1-065.m4a",
      "sec": 30.667,
      "bytes": 157610,
+     "sha256": "c82978bb6aa71bc931b256d25cd151f73f94775a09f97a2a7611814a527779c6",
      "segments": [
       {
        "who": "B",
@@ -9263,8 +9827,8 @@
   {
    "id": "sz1-066",
    "type": "sz1-pick",
-   "figure_kind": "four-cards",
    "pattern": "状況の絵",
+   "figure_kind": "four-cards",
    "speakers": [
     {
      "id": "A",
@@ -9297,7 +9861,14 @@
      "text": "Yes. I used to take swimming lessons on Wednesdays, but I stopped them last month."
     }
    ],
+   "dialog_ja": [
+    "エマ、水曜日の夕方、わたしたちの勉強会に参加しない？",
+    "参加したいんだけど、その時間は公民館で小さな子どもたちに英語を教えているの。",
+    "わあ。毎週それをやっているの？",
+    "うん。以前は水曜日に水泳のレッスンを受けていたけど、先月やめたんだ。"
+   ],
    "question": "What does Emma do on Wednesday evenings?",
+   "question_ja": "エマは水曜日の夕方に何をしていますか。",
    "choices": {
     "ア": {
      "scene": "studying with friends",
@@ -9329,6 +9900,7 @@
      "file": "audio/sz1-066.m4a",
      "sec": 30.501,
      "bytes": 159176,
+     "sha256": "3a5ad24b5b755157779751715da0878b7f130da2855484d3aa7bb7974ba8e9ef",
      "segments": [
       {
        "who": "A",
@@ -9372,8 +9944,8 @@
   {
    "id": "sz1-067",
    "type": "sz1-pick",
-   "figure_kind": "four-cards",
    "pattern": "物を1つ選ぶ",
+   "figure_kind": "four-cards",
    "speakers": [
     {
      "id": "A",
@@ -9406,7 +9978,14 @@
      "text": "Sorry, I have only one umbrella. But Ms. Tanaka has some for students in the teachers' room."
     }
    ],
+   "dialog_ja": [
+    "ユキ、今日はとても寒いね。家に上着を忘れちゃった。",
+    "ぼくのを使っていいよ。ロッカーにもう1枚あるから。",
+    "ありがとう。傘も借りられるかな？雨が激しく降っているから。",
+    "ごめん、傘は1本しか持っていないんだ。でも田中先生が職員室に生徒用の傘をいくつか置いているよ。"
+   ],
    "question": "What will Yuki lend to Lisa?",
+   "question_ja": "ユキはリサに何を貸しますか。",
    "choices": {
     "ア": {
      "icon": "umbrella",
@@ -9438,6 +10017,7 @@
      "file": "audio/sz1-067.m4a",
      "sec": 32.063,
      "bytes": 163754,
+     "sha256": "ac50eeb64b3fd4f1c171f977ea5179d8502c94f235b71fbd0881ff500ae751de",
      "segments": [
       {
        "who": "B",
@@ -9481,12 +10061,8 @@
   {
    "id": "sz1-068",
    "type": "sz1-pick",
-   "figure_kind": "four-cards",
    "pattern": "2つの性質",
-   "props": {
-    "A": "色（white／black）",
-    "B": "大きさ（big／small）"
-   },
+   "figure_kind": "four-cards",
    "speakers": [
     {
      "id": "A",
@@ -9519,7 +10095,14 @@
      "text": "Come to my house this Sunday. You can bring your dog, too."
     }
    ],
+   "dialog_ja": [
+    "陽翔、犬を飼っているよね？どんな見た目なの？",
+    "白くて、今はとても大きいよ。飼い始めたときは小さかったんだ。",
+    "ぼくの犬は小さくて黒いよ。いつか陽翔の犬を見てみたいな。",
+    "今週の日曜日に家においでよ。きみの犬も連れてきていいよ。"
+   ],
    "question": "Which dog is Haruto's dog?",
+   "question_ja": "どの犬が陽翔の犬ですか。",
    "choices": {
     "ア": {
      "props": {
@@ -9557,12 +10140,17 @@
     "ウ": "両方違う（サラの犬）"
    },
    "explanation_ja": "春人の犬は白くて、今はとても大きい。小さかったのは飼い始めたころ。小さくて黒いのはサラの犬。",
+   "props": {
+    "A": "色（white／black）",
+    "B": "大きさ（big／small）"
+   },
    "src": "shizuoka-batch3",
    "audio": {
     "main": {
      "file": "audio/sz1-068.m4a",
      "sec": 30.852,
      "bytes": 156154,
+     "sha256": "501fd8db33396d89518ec58825148dea72b5da1771f45c5eb31f0c4e5cbadb23",
      "segments": [
       {
        "who": "B",
@@ -9606,8 +10194,8 @@
   {
    "id": "sz1-069",
    "type": "sz1-pick",
-   "figure_kind": "one-figure",
    "pattern": "場面の中の人",
+   "figure_kind": "one-figure",
    "figure": {
     "kind": "scene",
     "title_ja": "駅前の写真（左から順に並ぶ）",
@@ -9666,7 +10254,14 @@
      "text": "No, that's our neighbor. My grandfather hurt his leg last year, so he walks with a stick."
     }
    ],
+   "dialog_ja": [
+    "恵美、この写真におじいちゃんも写っている？",
+    "うん。外出するときはいつも帽子をかぶっているよ。",
+    "新聞を読んでいる男性かな？",
+    "ううん、それはご近所さん。おじいちゃんは去年足をけがしたから、つえをついて歩いているの。"
+   ],
    "question": "Which person is Emi's grandfather?",
+   "question_ja": "どの人が恵美のおじいさんですか。",
    "choices": {
     "ア": {
      "label_ja": "帽子をかぶりつえをついて歩く男性"
@@ -9694,6 +10289,7 @@
      "file": "audio/sz1-069.m4a",
      "sec": 26.505,
      "bytes": 132082,
+     "sha256": "81e1afe5f4b81afba2bc48c55e85d884ed00f0d718630bf45c9f27620277ce65",
      "segments": [
       {
        "who": "B",
@@ -9737,8 +10333,8 @@
   {
    "id": "sz1-070",
    "type": "sz1-pick",
-   "figure_kind": "one-figure",
    "pattern": "地図の4か所",
+   "figure_kind": "one-figure",
    "figure": {
     "kind": "map",
     "title_ja": "商店街の地図（4つの店に印）",
@@ -9867,7 +10463,14 @@
      "text": "No, that one is a cake shop. My bakery is across from the flower shop. Its bread is really good."
     }
    ],
+   "dialog_ja": [
+    "芽衣、おいしいパンを買いたいんだ。どこかいいパン屋さんを知らない？",
+    "うん。わたしのお気に入りのパン屋さんは郵便局の近くの通りにあるよ。",
+    "郵便局のとなりの店かな？前に見たことがあるよ。",
+    "ううん、そこはケーキ屋さんだよ。わたしのお気に入りのパン屋さんは花屋さんの向かいにあるの。そこのパン本当においしいよ。"
+   ],
    "question": "Where is the bakery Mei likes?",
+   "question_ja": "芽衣が好きなパン屋さんはどこにありますか。",
    "choices": {
     "ア": {
      "label_ja": "花屋の隣の店"
@@ -9895,6 +10498,7 @@
      "file": "audio/sz1-070.m4a",
      "sec": 33.279,
      "bytes": 171312,
+     "sha256": "eedf15883a4921645722618181041a5f9dc9239b3a3bea2e61cb5a274d1e4626",
      "segments": [
       {
        "who": "B",
@@ -9943,11 +10547,14 @@
     "voice": "female"
    },
    "speech": "My grandmother has a tea farm in Shizuoka. Every May, I help her pick tea leaves. Last year, I worked with her for three days. It was hard work under the hot sun. My back hurt every night. But my grandmother never looked tired. She told me that she loves her tea. She wants many people to enjoy it. After that, I made a website for her farm. Now people in other cities buy her tea. Last month, my grandmother hurt her leg. So this year, I will help her for two weeks. Thank you for listening.",
+   "speech_ja": "わたしの祖母は静岡で茶畑を持っています。毎年5月に、わたしは祖母が茶葉を摘むのを手伝います。去年は祖母と3日間働きました。暑い日差しの下での作業は大変でした。毎晩、腰や背中が痛くなりました。でも祖母は疲れた様子をまったく見せませんでした。祖母はお茶が大好きだとわたしに話してくれました。多くの人にお茶を楽しんでほしいと思っています。その後、わたしは祖母の茶畑のためにウェブサイトを作りました。今では他の街の人たちも祖母のお茶を買ってくれます。先月、祖母が脚をけがしました。そのため今年は、2週間祖母を手伝う予定です。聞いてくれてありがとうございました。",
    "questions": [
     {
      "no": 1,
      "q": "How long did Yui work with her grandmother last year?",
+     "q_ja": "去年、ユイは祖母とどのくらいの期間働きましたか。",
      "frame": "She worked with her for ( ① ) days.",
+     "frame_ja": "彼女は祖母と( ① )日間働きました。",
      "blanks": [
       {
        "answer": "three",
@@ -9961,7 +10568,9 @@
     {
      "no": 2,
      "q": "What did Yui do for her grandmother's farm?",
+     "q_ja": "ユイは祖母の茶畑のために何をしましたか。",
      "frame": "She ( ① ) a ( ② ) for it.",
+     "frame_ja": "彼女は茶畑のために( ② )を( ① )。",
      "blanks": [
       {
        "answer": "made",
@@ -9985,7 +10594,9 @@
     {
      "no": 3,
      "q": "Why will Yui help her grandmother longer this year?",
+     "q_ja": "なぜユイは今年、祖母を去年より長く手伝うのですか。",
      "frame": "Because her grandmother ( ① ) last month.",
+     "frame_ja": "先月、彼女の祖母が( ① )からです。",
      "blanks": [
       {
        "answer": "hurt her leg",
@@ -10006,6 +10617,7 @@
      "file": "audio/sz2-001_q.m4a",
      "sec": 24.287,
      "bytes": 100738,
+     "sha256": "a3d7f15d41bc5867598b6d9ee94a5e989e59c88d4384aa42fdb0403f6b675eb3",
      "segments": [
       {
        "who": "N",
@@ -10034,6 +10646,7 @@
      "file": "audio/sz2-001_speech.m4a",
      "sec": 59.288,
      "bytes": 280973,
+     "sha256": "3a39a73b601f1bd1d08e7d33ba7c7d904da2b06c243446f891ee600295fe27b8",
      "segments": [
       {
        "who": "S",
@@ -10054,11 +10667,14 @@
     "voice": "male"
    },
    "speech": "Do you cook at home? I didn't cook at all before. Last spring, my mother got sick and stayed in bed for a week. So I decided to cook dinner for my family. First, I made curry with my father. It was too salty, but everyone ate it. The next day, I tried fried rice. My little sister ate three bowls of it. I was very happy to see that. Now I cook dinner every Saturday. Cooking is a lot of fun. Next, I want to make a cake for my mother's birthday. Thank you for listening.",
+   "speech_ja": "みなさんは家で料理をしますか？わたしは以前はまったく料理をしませんでした。去年の春、母が病気になって1週間寝込みました。そこでわたしは家族のために夕食を作ることに決めました。最初は父と一緒にカレーを作りました。しょっぱすぎましたが、みんな食べてくれました。次の日、わたしはチャーハンに挑戦しました。妹がそれを3杯食べました。それを見て、わたしはとてもうれしくなりました。今では毎週土曜日に夕食を作っています。料理はとても楽しいです。次は母の誕生日にケーキを作りたいと思っています。聞いてくれてありがとうございました。",
    "questions": [
     {
      "no": 1,
      "q": "When does Kenta cook dinner now?",
+     "q_ja": "健太は今、いつ夕食を作りますか。",
      "frame": "He cooks it every ( ① ).",
+     "frame_ja": "彼は( ① )のたびに夕食を作ります。",
      "blanks": [
       {
        "answer": "Saturday",
@@ -10071,7 +10687,9 @@
     {
      "no": 2,
      "q": "What did Kenta do first?",
+     "q_ja": "健太は最初に何をしましたか。",
      "frame": "He made ( ① ) with his ( ② ).",
+     "frame_ja": "彼は( ② )と一緒に( ① )を作りました。",
      "blanks": [
       {
        "answer": "curry",
@@ -10091,7 +10709,9 @@
     {
      "no": 3,
      "q": "Why was Kenta very happy?",
+     "q_ja": "なぜ健太はとてもうれしかったのですか。",
      "frame": "Because his little sister ( ① ).",
+     "frame_ja": "彼の妹が( ① )からです。",
      "blanks": [
       {
        "answer": "ate three bowls of it",
@@ -10117,6 +10737,7 @@
      "file": "audio/sz2-002_q.m4a",
      "sec": 19.52,
      "bytes": 71054,
+     "sha256": "5374f4e496143db82ca76608acd7340c481c74a69b74f452d36bed5c0d90ded6",
      "segments": [
       {
        "who": "N",
@@ -10145,6 +10766,7 @@
      "file": "audio/sz2-002_speech.m4a",
      "sec": 57.511,
      "bytes": 263373,
+     "sha256": "0ccb9b61a0783bfb9f7e827d6bcb0ad26939aa7b88cc4790a27fdc63d91d7653",
      "segments": [
       {
        "who": "S",
@@ -10165,11 +10787,14 @@
     "voice": "female"
    },
    "speech": "I like reading books very much. Last summer, I joined a volunteer group at our city library. We read picture books to small children. At first, I read too fast, so the children looked bored. A librarian gave me some advice. She told me to watch their faces. The next time, I read slowly. I also changed my voice for each animal. The children laughed a lot this time. One girl asked me to come back soon. I'm going to visit the library again next month. Thank you for listening.",
+   "speech_ja": "わたしは本を読むことが大好きです。去年の夏、市の図書館のボランティアグループに参加しました。わたしたちは小さな子どもたちに絵本を読みました。最初は読むのが速すぎたので、子どもたちは退屈そうに見えました。司書さんがわたしにアドバイスをくれました。子どもたちの顔を見るようにとわたしに言いました。次の回では、わたしはゆっくり読みました。それぞれの動物に合わせて声も変えました。今度は子どもたちはたくさん笑いました。ある女の子は、またすぐ来てねとわたしに頼みました。来月また図書館を訪れるつもりです。聞いてくれてありがとうございました。",
    "questions": [
     {
      "no": 1,
      "q": "When did Hana join a volunteer group?",
+     "q_ja": "花はいつボランティアグループに参加しましたか。",
      "frame": "She joined it last ( ① ).",
+     "frame_ja": "彼女はこの前の( ① )に参加しました。",
      "blanks": [
       {
        "answer": "summer",
@@ -10182,7 +10807,9 @@
     {
      "no": 2,
      "q": "What did the librarian tell Hana to do?",
+     "q_ja": "司書さんは花に何をするよう言いましたか。",
      "frame": "She told Hana to ( ① ) the children's ( ② ).",
+     "frame_ja": "彼女は花に子どもたちの( ② )を( ① )ように言いました。",
      "blanks": [
       {
        "answer": "watch",
@@ -10205,7 +10832,9 @@
     {
      "no": 3,
      "q": "Why did the children look bored at first?",
+     "q_ja": "なぜ子どもたちは最初、退屈そうに見えたのですか。",
      "frame": "Because ( ① ) at first.",
+     "frame_ja": "最初、( ① )からです。",
      "blanks": [
       {
        "answer": "Hana read too fast",
@@ -10231,6 +10860,7 @@
      "file": "audio/sz2-003_q.m4a",
      "sec": 21.523,
      "bytes": 83291,
+     "sha256": "e8fc9d50327e2c9d1f5a4bdd25da5be597bf7f6c7aaacb309e111842f816a9a8",
      "segments": [
       {
        "who": "N",
@@ -10259,6 +10889,7 @@
      "file": "audio/sz2-003_speech.m4a",
      "sec": 56.252,
      "bytes": 269660,
+     "sha256": "581fb36e68d04672632ae65677a93a4f5792fba3b37eaebc916759c7b2539008",
      "segments": [
       {
        "who": "S",
@@ -10279,11 +10910,14 @@
     "voice": "male"
    },
    "speech": "We have an English teacher from Australia. His name is Mr. Brown, and he came to our school last April. At first, I couldn't talk to him. He always looked very busy. One day, he talked to me about soccer. He likes soccer, and so do I. We talked about our favorite players. He also told me about his hometown. I used easy words, but he understood me. Now I talk with him every day. My English is getting better. Someday, I want to watch a soccer game in Australia. Thank you for listening.",
+   "speech_ja": "わたしたちの学校にはオーストラリア出身の英語の先生がいます。先生の名前はブラウン先生で、去年の4月にわたしたちの学校へ来ました。最初は、わたしは先生と話せませんでした。先生はいつもとても忙しそうに見えました。ある日、先生はわたしにサッカーについて話しかけてくれました。先生はサッカーが好きで、わたしもそうです。わたしたちは好きな選手について話しました。先生は自分の出身地についても話してくれました。わたしは簡単な単語を使いましたが、先生はわたしの言うことを理解してくれました。今では毎日先生と話しています。わたしの英語は上達してきています。いつかオーストラリアでサッカーの試合を見てみたいです。聞いてくれてありがとうございました。",
    "questions": [
     {
      "no": 1,
      "q": "When did Mr. Brown come to Riku's school?",
+     "q_ja": "ブラウン先生はいつ陸の学校に来ましたか。",
      "frame": "He came there last ( ① ).",
+     "frame_ja": "先生はこの前の( ① )に来ました。",
      "blanks": [
       {
        "answer": "April",
@@ -10296,7 +10930,9 @@
     {
      "no": 2,
      "q": "What did Mr. Brown talk to Riku about one day?",
+     "q_ja": "ある日、ブラウン先生は陸に何について話しましたか。",
      "frame": "He talked about ( ① ), and Riku ( ② ) it, too.",
+     "frame_ja": "先生は( ① )について話しました。陸も( ② )。",
      "blanks": [
       {
        "answer": "soccer",
@@ -10319,7 +10955,9 @@
     {
      "no": 3,
      "q": "Why couldn't Riku talk to Mr. Brown at first?",
+     "q_ja": "なぜ陸は最初、ブラウン先生と話せなかったのですか。",
      "frame": "Because Mr. Brown always ( ① ).",
+     "frame_ja": "ブラウン先生がいつも( ① )からです。",
      "blanks": [
       {
        "answer": "looked very busy",
@@ -10343,6 +10981,7 @@
      "file": "audio/sz2-004_q.m4a",
      "sec": 23.344,
      "bytes": 95858,
+     "sha256": "858cf47681e6f60e55feee91b839d908fe9075e53a15ac21d8b0dfb0f6b5330e",
      "segments": [
       {
        "who": "N",
@@ -10371,6 +11010,7 @@
      "file": "audio/sz2-004_speech.m4a",
      "sec": 59.839,
      "bytes": 275322,
+     "sha256": "c4e303f096a7f8b210e2ca82d11acd2441cdda2903080ebe74d303ec7a8594f3",
      "segments": [
       {
        "who": "S",
@@ -10391,11 +11031,14 @@
     "voice": "female"
    },
    "speech": "Every May, my town has a big kite festival. Many people fly huge kites at the beach. My father is a member of a kite team. This year, I joined his team for the first time. We practiced every weekend in April. We had to, because flying a big kite is difficult. On the day of the festival, the wind was strong. Our kite went up high into the sky. Everyone on the team shouted with joy. I felt that working together is important. Next year, I will invite my friends to the team. Thank you for listening.",
+   "speech_ja": "毎年5月に、わたしの町では大きな凧揚げ祭りがあります。多くの人が浜辺で巨大な凧を揚げます。わたしの父は凧チームのメンバーです。今年、わたしは初めて父のチームに入りました。わたしたちは4月の毎週末に練習しました。大きな凧を揚げるのは難しいので、練習する必要がありました。祭りの当日、風は強かったです。わたしたちの凧は空高く舞い上がりました。チームの全員が喜んで歓声を上げました。わたしは協力し合うことが大切だと感じました。来年は、友だちもチームに誘うつもりです。聞いてくれてありがとうございました。",
    "questions": [
     {
      "no": 1,
      "q": "Where do people fly kites at the festival?",
+     "q_ja": "人々は祭りでどこで凧を揚げますか。",
      "frame": "They fly them at the ( ① ).",
+     "frame_ja": "人々は( ① )で凧を揚げます。",
      "blanks": [
       {
        "answer": "beach",
@@ -10408,7 +11051,9 @@
     {
      "no": 2,
      "q": "What did Mei do this year?",
+     "q_ja": "芽衣は今年何をしましたか。",
      "frame": "She ( ① ) her father's ( ② ) for the first time.",
+     "frame_ja": "彼女は初めて父の( ② )に( ① )。",
      "blanks": [
       {
        "answer": "joined",
@@ -10427,7 +11072,9 @@
     {
      "no": 3,
      "q": "Why did Mei practice every weekend in April?",
+     "q_ja": "なぜ芽衣は4月の毎週末に練習したのですか。",
      "frame": "Because ( ① ) difficult.",
+     "frame_ja": "( ① )が難しいからです。",
      "blanks": [
       {
        "answer": "flying a big kite is",
@@ -10453,6 +11100,7 @@
      "file": "audio/sz2-005_q.m4a",
      "sec": 21.879,
      "bytes": 85694,
+     "sha256": "f4e8df7a3b52ae4019a4ffd625f2b3f8126ccca8ea29c25184553470f2955798",
      "segments": [
       {
        "who": "N",
@@ -10481,6 +11129,7 @@
      "file": "audio/sz2-005_speech.m4a",
      "sec": 58.526,
      "bytes": 283535,
+     "sha256": "1f3002183206cf0dac2a57843b7f98018b91adac24bf83b750194bd57cc92211",
      "segments": [
       {
        "who": "S",
@@ -10501,11 +11150,14 @@
     "voice": "male"
    },
    "speech": "Do you like taking pictures? My grandfather gave me his old camera when I was twelve. It was the camera he used when he was young. At first, I didn't know how to use it, because it was very old. My grandfather taught me every weekend. I took pictures of flowers, trains, and my friends. Some of them were too dark. But I enjoyed it very much. Last month, one of my pictures won a prize. It was a picture of a cat sleeping in the sun. My grandfather was very happy when he heard the news. I want to take more pictures of my family. Thank you for listening.",
+   "speech_ja": "みなさんは写真を撮るのが好きですか？わたしが12歳のとき、祖父が古いカメラをくれました。それは祖父が若いころに使っていたカメラでした。とても古かったので、最初は使い方が分かりませんでした。祖父が毎週末わたしに教えてくれました。わたしは花や電車や友だちの写真を撮りました。そのうちのいくつかは暗すぎました。でもわたしはとても楽しみました。先月、わたしの写真の1枚が賞を取りました。それは日なたで眠っている猫の写真でした。その知らせを聞いたとき、祖父はとても喜んでくれました。これからは家族の写真ももっと撮りたいです。聞いてくれてありがとうございました。",
    "questions": [
     {
      "no": 1,
      "q": "How old was Haruto when he got the camera?",
+     "q_ja": "陽翔がカメラをもらったとき何歳でしたか。",
      "frame": "He was ( ① ) years old.",
+     "frame_ja": "彼は( ① )歳でした。",
      "blanks": [
       {
        "answer": "twelve",
@@ -10519,7 +11171,9 @@
     {
      "no": 2,
      "q": "What did Haruto take pictures of?",
+     "q_ja": "陽翔は何の写真を撮りましたか。",
      "frame": "He took pictures of flowers, ( ① ), and his ( ② ).",
+     "frame_ja": "彼は花と( ① )と自分の( ② )の写真を撮りました。",
      "blanks": [
       {
        "answer": "trains",
@@ -10540,7 +11194,9 @@
     {
      "no": 3,
      "q": "Why didn't Haruto know how to use the camera at first?",
+     "q_ja": "なぜ陽翔は最初、カメラの使い方が分からなかったのですか。",
      "frame": "Because ( ① ).",
+     "frame_ja": "( ① )からです。",
      "blanks": [
       {
        "answer": "it was very old",
@@ -10564,6 +11220,7 @@
      "file": "audio/sz2-006_q.m4a",
      "sec": 23.365,
      "bytes": 95238,
+     "sha256": "f1669e693935aaacfb01b58c7d44a2231e36506039f6f0b5d92b8ac4ff2ad9ae",
      "segments": [
       {
        "who": "N",
@@ -10592,6 +11249,7 @@
      "file": "audio/sz2-006_speech.m4a",
      "sec": 64.702,
      "bytes": 307541,
+     "sha256": "870eba2a49a81e77e2801c15f13d1a88d9c586ce69b76021892c9df586af312d",
      "segments": [
       {
        "who": "S",
@@ -10612,11 +11270,14 @@
     "voice": "female"
    },
    "speech": "My best friend, Saki, moved to Canada two years ago. I was very sad when she left. We decided to write letters to each other. Her letters always have pictures of Canada. Last winter, she sent me a picture of a big lake. The lake was frozen, and people were skating on it. I never saw anything like that before. In my letters, I write about my school life. Saki says that my letters make her smile. Next winter, I'm going to visit her, because I want to skate on the lake with her. Thank you for listening.",
+   "speech_ja": "わたしの親友の沙紀は、2年前にカナダへ引っ越しました。彼女が行ってしまったとき、わたしはとても悲しかったです。わたしたちはお互いに手紙を書き合うことに決めました。彼女の手紙にはいつもカナダの写真が入っています。去年の冬、彼女は大きな湖の写真をわたしに送ってくれました。その湖は凍っていて、人々がその上でスケートをしていました。わたしはそのような光景をそれまで一度も見たことがありませんでした。手紙の中で、わたしは学校生活について書いています。沙紀は、わたしの手紙を読むと笑顔になると言ってくれます。次の冬、わたしは沙紀を訪ねるつもりです。なぜなら彼女と一緒にその湖でスケートをしたいからです。聞いてくれてありがとうございました。",
    "questions": [
     {
      "no": 1,
      "q": "When did Saki move to Canada?",
+     "q_ja": "沙紀はいつカナダへ引っ越しましたか。",
      "frame": "She moved there ( ① ) years ago.",
+     "frame_ja": "彼女は( ① )年前にそこへ引っ越しました。",
      "blanks": [
       {
        "answer": "two",
@@ -10630,7 +11291,9 @@
     {
      "no": 2,
      "q": "What did Saki send Emi last winter?",
+     "q_ja": "去年の冬、沙紀は恵美に何を送りましたか。",
      "frame": "She sent Emi a ( ① ) of a big ( ② ).",
+     "frame_ja": "彼女は恵美に大きな( ② )の( ① )を送りました。",
      "blanks": [
       {
        "answer": "picture",
@@ -10651,7 +11314,9 @@
     {
      "no": 3,
      "q": "Why is Emi going to visit Saki next winter?",
+     "q_ja": "なぜ恵美は次の冬に沙紀を訪ねるつもりなのですか。",
      "frame": "Because she wants to ( ① ) with Saki.",
+     "frame_ja": "彼女が沙紀と一緒に( ① )したいからです。",
      "blanks": [
       {
        "answer": "skate on the lake",
@@ -10665,13 +11330,14 @@
      ]
     }
    ],
-   "explanation_ja": "沙紀は2年前にカナダへ引っ越した。去年の冬、大きな湖の写真を送ってきた（凍った湖でスケートをする人たち）。次の冬に沙紀に会いに行くのは、湖で一緒にスケートをしたいから。",
+   "explanation_ja": "沙紀は2年前にカナダへ引っ越した。去年の冬、恵美に大きな湖の写真を送った。湖は凍っていて、人々がスケートをしていた。恵美が次の冬に沙紀に会いに行くのは、湖で一緒にスケートをしたいから。",
    "src": "shizuoka-trial",
    "audio": {
     "q": {
      "file": "audio/sz2-007_q.m4a",
      "sec": 21.766,
      "bytes": 85256,
+     "sha256": "2a721ba0d1cbabca285df35b305f56fdc2687eec5e6a6325359fed8282ab0035",
      "segments": [
       {
        "who": "N",
@@ -10700,6 +11366,7 @@
      "file": "audio/sz2-007_speech.m4a",
      "sec": 56.976,
      "bytes": 282291,
+     "sha256": "6374e1191077a9e49248c70e395f64767895097b507bce7a59ffdf8291dfa2c0",
      "segments": [
       {
        "who": "S",
@@ -10720,11 +11387,14 @@
     "voice": "male"
    },
    "speech": "Last fall, I did work experience at a bakery. I worked there for three days. I had to get up at five every morning. It was very hard for me. At the bakery, I made bread with the baker. He made more than five hundred pieces of bread every day. I also worked at the counter and talked with customers. One old woman thanked me with a big smile. Then I understood why the baker works so hard. He wants to make people happy with his bread. In the future, I want to work with food, too. Thank you for listening.",
+   "speech_ja": "去年の秋、わたしはパン屋さんで職場体験をしました。そこで3日間働きました。毎朝5時に起きなければなりませんでした。わたしにとってそれはとても大変でした。パン屋さんで、わたしはパン職人さんと一緒にパンを作りました。職人さんは毎日500個を超えるパンを作っていました。わたしはレジでも働き、お客さんと話しました。あるおばあさんが大きな笑顔でわたしにお礼を言ってくれました。そのときわたしは、なぜパン職人さんがあんなに一生けんめい働くのかが分かりました。自分のパンで人々を幸せにしたいのです。将来、わたしも食べ物に関わる仕事をしたいです。聞いてくれてありがとうございました。",
    "questions": [
     {
      "no": 1,
      "q": "How long did Sota do work experience?",
+     "q_ja": "蒼太はどのくらいの期間、職場体験をしましたか。",
      "frame": "He did it for ( ① ) days.",
+     "frame_ja": "彼は( ① )日間行いました。",
      "blanks": [
       {
        "answer": "three",
@@ -10738,7 +11408,9 @@
     {
      "no": 2,
      "q": "Where did Sota work, and what did he make there?",
+     "q_ja": "蒼太はどこで働き、そこで何を作りましたか。",
      "frame": "He worked at a ( ① ) and made ( ② ) there.",
+     "frame_ja": "彼は( ① )で働き、そこで( ② )を作りました。",
      "blanks": [
       {
        "answer": "bakery",
@@ -10759,7 +11431,9 @@
     {
      "no": 3,
      "q": "Why was the work experience hard for Sota?",
+     "q_ja": "なぜ職場体験は蒼太にとって大変でしたか。",
      "frame": "Because he had to get up at ( ① ).",
+     "frame_ja": "彼が( ① )に起きなければならなかったからです。",
      "blanks": [
       {
        "answer": "five every morning",
@@ -10786,6 +11460,7 @@
      "file": "audio/sz2-008_q.m4a",
      "sec": 22.876,
      "bytes": 91951,
+     "sha256": "4fc6ccdfde4a4f45a7c0d491b4add3bf98e4f2e61b76fcd16c2b858ec945161a",
      "segments": [
       {
        "who": "N",
@@ -10814,6 +11489,7 @@
      "file": "audio/sz2-008_speech.m4a",
      "sec": 58.557,
      "bytes": 276413,
+     "sha256": "572eec8feff8ede3641ebe59741aab225f7c376431391ba671c31eb4a9bb42a2",
      "segments": [
       {
        "who": "S",
@@ -10834,11 +11510,14 @@
     "voice": "female"
    },
    "speech": "I have played the piano for eight years. I practice for two hours every day. Last month, I played at a hospital near my house. Many people were waiting in the hall. Before I started, my hands were shaking. I made a mistake in the first song. But the people listened quietly and clapped. After the concert, an old man came to me. He said my music made him feel better. I was very glad to hear his words. Now I want to be a music teacher. Thank you for listening.",
+   "speech_ja": "わたしは8年間ピアノを弾いています。毎日2時間練習します。先月、わたしは家の近くの病院で演奏しました。多くの人がホールで待っていました。始める前、わたしの手は震えていました。最初の曲でわたしは1つ間違えてしまいました。それでも人々は静かに聴いて、拍手してくれました。コンサートのあと、1人のおじいさんがわたしのところへ来ました。おじいさんは、わたしの音楽のおかげで気分がよくなったと言ってくれました。わたしはその言葉を聞いてとてもうれしかったです。今は音楽の先生になりたいと思っています。聞いてくれてありがとうございました。",
    "questions": [
     {
      "no": 1,
      "q": "How long does Rina practice the piano every day?",
+     "q_ja": "里奈は毎日どのくらいの時間ピアノを練習しますか。",
      "frame": "She practices for ( ① ) hours every day.",
+     "frame_ja": "彼女は毎日( ① )時間練習します。",
      "blanks": [
       {
        "answer": "two",
@@ -10852,7 +11531,9 @@
     {
      "no": 2,
      "q": "How long has Rina played, and what place did she play at?",
+     "q_ja": "里奈はどのくらいピアノを弾いていて、どんな場所で演奏しましたか。",
      "frame": "She has played the piano for ( ① ) years, and she played at a ( ② ) near her house.",
+     "frame_ja": "彼女は( ① )年間ピアノを弾いており、家の近くの( ② )で演奏しました。",
      "blanks": [
       {
        "answer": "eight",
@@ -10872,7 +11553,9 @@
     {
      "no": 3,
      "q": "Why was Rina very glad?",
+     "q_ja": "なぜ里奈はとてもうれしかったのですか。",
      "frame": "Because an old man said her music ( ① ).",
+     "frame_ja": "彼女の音楽が( ① )と、おじいさんが言ったからです。",
      "blanks": [
       {
        "answer": "made him feel better",
@@ -10894,6 +11577,7 @@
      "file": "audio/sz2-009_q.m4a",
      "sec": 23.559,
      "bytes": 97804,
+     "sha256": "8259a0ae886e43699266fa2df23574b957f1045ca55eb215771ce7db168c7132",
      "segments": [
       {
        "who": "N",
@@ -10922,6 +11606,7 @@
      "file": "audio/sz2-009_speech.m4a",
      "sec": 54.818,
      "bytes": 262764,
+     "sha256": "2203d36644e1dfa2f81ae9b8ce155279b2feaae0a91b48cf33ccdb2b02d1ba73",
      "segments": [
       {
        "who": "S",
@@ -10942,11 +11627,14 @@
     "voice": "male"
    },
    "speech": "Last August, I climbed Mt. Fuji with my father. We started at night to see the sunrise. Near the top, my legs hurt a lot, and I wanted to go back. My father told me to walk slowly with him. We took a short rest every thirty minutes. At last, we got to the top before five. The sunrise was more beautiful than I expected. I will never forget that moment. I learned that I can do difficult things. Next year, I want to climb it with my friends. Thank you for listening.",
+   "speech_ja": "去年の8月、わたしは父と一緒に富士山に登りました。わたしたちはご来光を見るために夜に出発しました。頂上の近くで、わたしの脚はとても痛くなり、わたしは帰りたくなりました。父は一緒にゆっくり歩こうとわたしに言いました。わたしたちは30分ごとに短い休憩を取りました。ついに、わたしたちは5時前に頂上に着きました。日の出はわたしが思っていたよりもっと美しかったです。わたしはその瞬間を決して忘れません。難しいことでも自分はやれるのだと学びました。来年は友だちと一緒に登りたいです。聞いてくれてありがとうございました。",
    "questions": [
     {
      "no": 1,
      "q": "In which month did Kaito climb Mt. Fuji?",
+     "q_ja": "海斗は何月に富士山に登りましたか。",
      "frame": "He climbed it in ( ① ).",
+     "frame_ja": "彼は( ① )月に登りました。",
      "blanks": [
       {
        "answer": "August",
@@ -10959,7 +11647,9 @@
     {
      "no": 2,
      "q": "What did Kaito's father tell him to do?",
+     "q_ja": "海斗の父は彼に何をするよう言いましたか。",
      "frame": "He told Kaito to ( ① ) ( ② ) with him.",
+     "frame_ja": "父は海斗に一緒に( ② )( ① )ように言いました。",
      "blanks": [
       {
        "answer": "walk",
@@ -10980,7 +11670,9 @@
     {
      "no": 3,
      "q": "Why did Kaito want to go back?",
+     "q_ja": "なぜ海斗は帰りたくなったのですか。",
      "frame": "Because ( ① ) near the top.",
+     "frame_ja": "頂上の近くで( ① )からです。",
      "blanks": [
       {
        "answer": "his legs hurt a lot",
@@ -11005,6 +11697,7 @@
      "file": "audio/sz2-010_q.m4a",
      "sec": 21.065,
      "bytes": 81332,
+     "sha256": "7e7201e1be1348be5868d69d62b4cc39da38c452818ceae5dcf506bc1193ddf0",
      "segments": [
       {
        "who": "N",
@@ -11033,6 +11726,7 @@
      "file": "audio/sz2-010_speech.m4a",
      "sec": 54.739,
      "bytes": 260757,
+     "sha256": "85670b7c4a29beb19060cbcc6c19e772d3c79815dc18adb65b2164bef83f1239",
      "segments": [
       {
        "who": "S",
@@ -11053,11 +11747,14 @@
     "voice": "female"
    },
    "speech": "Last October, we went to Tokyo on our school trip. On the second day, I visited a museum with my group. After that, we were talking too much. So we got on the wrong train. We didn't know what to do. Then a woman spoke to us in English. She thought that we were foreign students! We laughed and asked her the way in Japanese. She walked with us to the right station. It took about twenty minutes. I learned that a kind action can save people. Now I want to help people in my town, too. Thank you for listening.",
+   "speech_ja": "去年の10月、わたしたちは修学旅行で東京へ行きました。2日目に、わたしは自分の班と一緒に博物館を訪れました。そのあと、わたしたちは話しすぎていました。そのため間違った電車に乗ってしまいました。わたしたちはどうしたらよいか分かりませんでした。すると1人の女性が英語でわたしたちに話しかけてきました。彼女はわたしたちが外国から来た生徒だと思ったのです！わたしたちは笑って、日本語で彼女に道を尋ねました。彼女は正しい駅までわたしたちと一緒に歩いてくれました。約20分かかりました。わたしは親切な行動が人を救うことができると学びました。今では自分の町でも人を助けたいと思っています。聞いてくれてありがとうございました。",
    "questions": [
     {
      "no": 1,
      "q": "When did Sakura go to Tokyo on her school trip?",
+     "q_ja": "さくらはいつ修学旅行で東京へ行きましたか。",
      "frame": "She went there last ( ① ).",
+     "frame_ja": "彼女はこの前の( ① )に行きました。",
      "blanks": [
       {
        "answer": "October",
@@ -11070,7 +11767,9 @@
     {
      "no": 2,
      "q": "Where did Sakura go on the second day, and with whom?",
+     "q_ja": "さくらは2日目にどこへ、だれと一緒に行きましたか。",
      "frame": "She visited a ( ① ) with her ( ② ).",
+     "frame_ja": "彼女は自分の( ② )と一緒に( ① )を訪れました。",
      "blanks": [
       {
        "answer": "museum",
@@ -11091,7 +11790,9 @@
     {
      "no": 3,
      "q": "Why did Sakura and the others get on the wrong train?",
+     "q_ja": "なぜさくらたちは間違った電車に乗ってしまったのですか。",
      "frame": "Because they ( ① ).",
+     "frame_ja": "彼女たちが( ① )からです。",
      "blanks": [
       {
        "answer": "were talking too much",
@@ -11114,6 +11815,7 @@
      "file": "audio/sz2-011_q.m4a",
      "sec": 25.246,
      "bytes": 105925,
+     "sha256": "87c57100a814f3f751ace038f37cbb97a5af3a7e999f829cde77fa7ed84517d7",
      "segments": [
       {
        "who": "N",
@@ -11142,6 +11844,7 @@
      "file": "audio/sz2-011_speech.m4a",
      "sec": 58.862,
      "bytes": 276377,
+     "sha256": "4c1d736147d586769e8c00e97cb9558531f277fb1a62e12bcbbeb4ac89f12b94",
      "segments": [
       {
        "who": "S",
@@ -11162,11 +11865,14 @@
     "voice": "male"
    },
    "speech": "Do you know about plastic in the sea? Last summer, I joined a beach cleaning event. About fifty people came early in the morning. We worked there for two hours. I found many bottles and bags on the sand. The work was harder than I thought. I was surprised, because the beach looked clean from far away. After the event, I started to carry my own bottle. I also stopped using plastic bags at stores. My family does the same thing now. Small actions can change the sea. Thank you for listening.",
+   "speech_ja": "みなさんは海のプラスチックについて知っていますか？去年の夏、わたしは海岸清掃のイベントに参加しました。朝早くに約50人が集まりました。わたしたちはそこで2時間働きました。わたしは砂の上でたくさんのボトルや袋を見つけました。作業はわたしが思っていたよりも大変でした。わたしは驚きました、なぜなら遠くから見ると浜はきれいに見えたからです。イベントのあと、わたしはマイボトルを持ち歩くようになりました。お店でレジ袋を使うのもやめました。今では家族も同じことをしています。小さな行動が海を変えることができます。聞いてくれてありがとうございました。",
    "questions": [
     {
      "no": 1,
      "q": "How many people came to the event?",
+     "q_ja": "どのくらいの人がイベントに来ましたか。",
      "frame": "About ( ① ) people came.",
+     "frame_ja": "約( ① )人が来ました。",
      "blanks": [
       {
        "answer": "fifty",
@@ -11180,7 +11886,9 @@
     {
      "no": 2,
      "q": "What did Ken find on the sand?",
+     "q_ja": "健は砂の上で何を見つけましたか。",
      "frame": "He found many ( ① ) and ( ② ).",
+     "frame_ja": "彼はたくさんの( ① )と( ② )を見つけました。",
      "blanks": [
       {
        "answer": "bottles",
@@ -11207,7 +11915,9 @@
     {
      "no": 3,
      "q": "Why was Ken surprised at the event?",
+     "q_ja": "なぜ健はイベントで驚いたのですか。",
      "frame": "Because the beach ( ① ).",
+     "frame_ja": "浜が( ① )からです。",
      "blanks": [
       {
        "answer": "looked clean from far away",
@@ -11232,6 +11942,7 @@
      "file": "audio/sz2-012_q.m4a",
      "sec": 20.34,
      "bytes": 76700,
+     "sha256": "b10293de3e1babb8776998257c25a4939700f5e7df93c0d0bc092a3b3d4c7446",
      "segments": [
       {
        "who": "N",
@@ -11260,6 +11971,7 @@
      "file": "audio/sz2-012_speech.m4a",
      "sec": 57.348,
      "bytes": 270899,
+     "sha256": "45341b0db1234ed849bc69a9d9cea6d7d845cd420b3ad2d2b242b5873b7581a7",
      "segments": [
       {
        "who": "S",
@@ -11280,11 +11992,14 @@
     "voice": "female"
    },
    "speech": "I want to be a nurse in the future. Two years ago, my grandmother was in the hospital. I visited her every Sunday with my mother. One nurse was always kind to her. She listened to my grandmother's stories with a smile. My grandmother said that the nurse was like her friend. After a month, she was able to go home. Then I decided to be a nurse like her. Now I study science hard every night. I also read books about the human body. I will do my best. Thank you for listening.",
+   "speech_ja": "わたしは将来看護師になりたいです。2年前、わたしの祖母が入院しました。わたしは母と一緒に毎週日曜日にお見舞いに行きました。ある看護師さんがいつも祖母に優しかったです。彼女は笑顔で祖母の話を聞いてくれました。祖母は、その看護師さんは友だちのようだと言っていました。1か月後、祖母は家へ帰ることができました。そのときわたしは彼女のような看護師になろうと決めました。今では毎晩一生けんめい理科を勉強しています。人の体についての本も読んでいます。精いっぱい頑張ります。聞いてくれてありがとうございました。",
    "questions": [
     {
      "no": 1,
      "q": "When did Mei visit her grandmother in the hospital?",
+     "q_ja": "芽衣は入院中の祖母をいつお見舞いに行きましたか。",
      "frame": "She visited her every ( ① ).",
+     "frame_ja": "彼女は( ① )のたびにお見舞いに行きました。",
      "blanks": [
       {
        "answer": "Sunday",
@@ -11297,7 +12012,9 @@
     {
      "no": 2,
      "q": "What does Mei do now for her dream?",
+     "q_ja": "芽衣は今、夢のために何をしていますか。",
      "frame": "She studies ( ① ) hard every ( ② ).",
+     "frame_ja": "彼女は毎( ② )一生けんめい( ① )を勉強しています。",
      "blanks": [
       {
        "answer": "science",
@@ -11317,7 +12034,9 @@
     {
      "no": 3,
      "q": "Why did Mei decide to be a nurse?",
+     "q_ja": "なぜ芽衣は看護師になろうと決めたのですか。",
      "frame": "Because a nurse ( ① ) to her grandmother.",
+     "frame_ja": "ある看護師が祖母に( ① )からです。",
      "blanks": [
       {
        "answer": "was always kind",
@@ -11340,6 +12059,7 @@
      "file": "audio/sz2-013_q.m4a",
      "sec": 21.313,
      "bytes": 81900,
+     "sha256": "8bf23a30a1a7861b77cf357192b83f8cae7abe499c78a4b65db8a9452724e7b9",
      "segments": [
       {
        "who": "N",
@@ -11368,6 +12088,7 @@
      "file": "audio/sz2-013_speech.m4a",
      "sec": 55.613,
      "bytes": 266751,
+     "sha256": "15bb1414ede70924eda467a7bcd4a0ebe6d7714c63a122854e94915308c3eceb",
      "segments": [
       {
        "who": "S",
@@ -11388,11 +12109,14 @@
     "voice": "male"
    },
    "speech": "Last winter, I ran in a city marathon for the first time. I am not good at sports. But my uncle told me to try it with him. We started practicing three months before the race. We ran together every Saturday morning. At first, I could only run for ten minutes. Little by little, I could run longer. On the day of the race, it was very cold. I wanted to stop many times. But a little girl on the street told me not to give up. Finally, I finished the race with my uncle. Thank you for listening.",
+   "speech_ja": "去年の冬、わたしは初めて市のマラソン大会で走りました。わたしはスポーツが得意ではありません。でもおじが一緒に挑戦してみないかとわたしに言いました。わたしたちはレースの3か月前から練習を始めました。毎週土曜日の朝に一緒に走りました。最初は10分間しか走れませんでした。少しずつ、より長く走れるようになりました。レースの当日はとても寒かったです。わたしは何度もやめたいと思いました。でも沿道にいた小さな女の子が、あきらめないでとわたしに言ってくれました。ついに、わたしはおじと一緒にレースを走りきりました。聞いてくれてありがとうございました。",
    "questions": [
     {
      "no": 1,
      "q": "Who did Haruto run the marathon with?",
+     "q_ja": "陽翔はだれと一緒にマラソンを走りましたか。",
      "frame": "He ran it with his ( ① ).",
+     "frame_ja": "彼は自分の( ① )と一緒に走りました。",
      "blanks": [
       {
        "answer": "uncle",
@@ -11405,7 +12129,9 @@
     {
      "no": 2,
      "q": "When did they practice before the race?",
+     "q_ja": "彼らはレースの前にいつ練習しましたか。",
      "frame": "They ran together every ( ① ) ( ② ).",
+     "frame_ja": "彼らは( ① )の( ② )のたびに一緒に走りました。",
      "blanks": [
       {
        "answer": "Saturday",
@@ -11424,7 +12150,9 @@
     {
      "no": 3,
      "q": "Why didn't Haruto stop during the race?",
+     "q_ja": "なぜ陽翔はレースの途中でやめなかったのですか。",
      "frame": "Because ( ① ) told him not to give up.",
+     "frame_ja": "( ① )があきらめないでと彼に言ったからです。",
      "blanks": [
       {
        "answer": "a little girl",
@@ -11451,6 +12179,7 @@
      "file": "audio/sz2-014_q.m4a",
      "sec": 21.52,
      "bytes": 85108,
+     "sha256": "55357eba6bfd3b3ba2341cc97bb5056455cbb55d0324dbb88da771db4b20f5f3",
      "segments": [
       {
        "who": "N",
@@ -11479,6 +12208,7 @@
      "file": "audio/sz2-014_speech.m4a",
      "sec": 58.455,
      "bytes": 275179,
+     "sha256": "784255d26a5e543460e770b9889159cefe7fcf1ef48bd9d4b9f47476f8f93fea",
      "segments": [
       {
        "who": "S",
@@ -11499,11 +12229,14 @@
     "voice": "female"
    },
    "speech": "Last summer, a girl from Australia stayed at my house. Her name was Kate, and she was fifteen. She stayed with us for ten days. At first, I was very nervous. I couldn't speak English well. But Kate tried to speak Japanese to me. So I tried to speak English to her. We went to a summer festival together. She enjoyed the fireworks very much. On the last day, we both cried at the airport. Now we send messages every week. Someday I want to visit her in Australia. Thank you for listening.",
+   "speech_ja": "去年の夏、オーストラリアから来た女の子がわたしの家に泊まりました。彼女の名前はケイトで、15歳でした。彼女は10日間わたしたちと過ごしました。最初はわたしはとても緊張していました。英語を上手に話せませんでした。でもケイトがわたしに日本語で話そうとしてくれました。それでわたしも彼女に英語で話そうとしました。わたしたちは一緒に夏祭りへ行きました。彼女は花火をとても楽しみました。最後の日、わたしたちは2人とも空港で泣きました。今では毎週メッセージを送っています。いつかオーストラリアの彼女を訪ねたいです。聞いてくれてありがとうございました。",
    "questions": [
     {
      "no": 1,
      "q": "How long did Kate stay at Yui's house?",
+     "q_ja": "ケイトはどのくらいの期間、結衣の家に泊まりましたか。",
      "frame": "She stayed there for ( ① ) days.",
+     "frame_ja": "彼女はそこに( ① )日間泊まりました。",
      "blanks": [
       {
        "answer": "ten",
@@ -11517,7 +12250,9 @@
     {
      "no": 2,
      "q": "How old was Kate, and where was she from?",
+     "q_ja": "ケイトは何歳で、どこから来ましたか。",
      "frame": "She was ( ① ) years old and came from ( ② ).",
+     "frame_ja": "彼女は( ① )歳で、( ② )から来ました。",
      "blanks": [
       {
        "answer": "fifteen",
@@ -11537,7 +12272,9 @@
     {
      "no": 3,
      "q": "Why did Yui try to speak English?",
+     "q_ja": "なぜ結衣は英語で話そうとしたのですか。",
      "frame": "Because Kate ( ① ) to her.",
+     "frame_ja": "ケイトが彼女に( ① )からでした。",
      "blanks": [
       {
        "answer": "tried to speak Japanese",
@@ -11562,6 +12299,7 @@
      "file": "audio/sz2-015_q.m4a",
      "sec": 21.492,
      "bytes": 83110,
+     "sha256": "a61993f5a0b936b4880843b4855bb77a2e06b4859cc23986ba315c42f6722ace",
      "segments": [
       {
        "who": "N",
@@ -11590,6 +12328,7 @@
      "file": "audio/sz2-015_speech.m4a",
      "sec": 58.367,
      "bytes": 275607,
+     "sha256": "0f64b7e24f43ab2600d56bc0f77989507565f5328a110b0c4c1192654d83e50e",
      "segments": [
       {
        "who": "S",
@@ -11610,11 +12349,14 @@
     "voice": "male"
    },
    "speech": "I couldn't swim until I was thirteen. In swimming class, I always felt sad. Last year, my brother took me to a pool near our house. He taught me every Saturday for three months. At first, I was afraid of the water. He told me not to hurry. That helped me a lot. I wanted to swim in the sea with my friends. So I practiced very hard. In August, I swam twenty-five meters for the first time. My brother was happier than me. Now swimming is my favorite sport. Thank you for listening.",
+   "speech_ja": "わたしは13歳になるまで泳ぐことができませんでした。水泳の授業では、いつも悲しい気持ちになりました。去年、兄か弟がわたしを家の近くのプールへ連れて行ってくれました。彼は3か月間、毎週土曜日にわたしに教えてくれました。最初は水がこわかったです。彼は急がなくていいよとわたしに言ってくれました。それがとても助けになりました。わたしは友だちと一緒に海で泳ぎたかったです。だからとても一生けんめい練習しました。8月に、わたしは初めて25メートル泳ぎました。兄か弟はわたし以上に喜んでくれました。今では水泳はわたしの一番好きなスポーツです。聞いてくれてありがとうございました。",
    "questions": [
     {
      "no": 1,
      "q": "How long did Kaito's brother teach him?",
+     "q_ja": "海斗の兄か弟はどのくらいの期間、彼に教えましたか。",
      "frame": "He taught him for ( ① ) months.",
+     "frame_ja": "彼は( ① )か月間教えました。",
      "blanks": [
       {
        "answer": "three",
@@ -11628,7 +12370,9 @@
     {
      "no": 2,
      "q": "What did Kaito do for the first time, and when?",
+     "q_ja": "海斗は初めて何を、いつ達成しましたか。",
      "frame": "In ( ① ), he swam ( ② ) meters.",
+     "frame_ja": "( ① )に、彼は( ② )メートル泳ぎました。",
      "blanks": [
       {
        "answer": "August",
@@ -11649,7 +12393,9 @@
     {
      "no": 3,
      "q": "Why did Kaito practice very hard?",
+     "q_ja": "なぜ海斗はとても一生けんめい練習したのですか。",
      "frame": "Because he wanted to ( ① ) with his friends.",
+     "frame_ja": "彼が友だちと一緒に( ① )したかったからです。",
      "blanks": [
       {
        "answer": "swim in the sea",
@@ -11665,13 +12411,14 @@
      ]
     }
    ],
-   "explanation_ja": "兄は3か月、毎週土曜に教えてくれた。8月に初めて25メートル泳げた。一生けんめい練習したのは、友だちと海で泳ぎたかったから。",
+   "explanation_ja": "兄か弟は3か月、毎週土曜に教えてくれた。8月に初めて25メートル泳げた。一生けんめい練習したのは、友だちと海で泳ぎたかったから。",
    "src": "shizuoka-batch1",
    "audio": {
     "q": {
      "file": "audio/sz2-016_q.m4a",
      "sec": 21.978,
      "bytes": 85670,
+     "sha256": "f57778277ff5141bdac0cbfa73dc77fa749823adbf994e05a4e31f6eff6e3593",
      "segments": [
       {
        "who": "N",
@@ -11700,6 +12447,7 @@
      "file": "audio/sz2-016_speech.m4a",
      "sec": 58.717,
      "bytes": 271303,
+     "sha256": "1a14a0e0c85d23e3fea09f7f9a018f3b0cee0100992dc6aa16a2b806f6960cee",
      "segments": [
       {
        "who": "S",
@@ -11720,11 +12468,14 @@
     "voice": "female"
    },
    "speech": "This spring, my father gave me some small tomato plants. He said that tomatoes from your own garden taste different. So I decided to grow them at home. Every morning, I gave them water before school. In June, a big storm came to our town. Two of the plants fell down. But the other plants grew well. In July, I finally got my first red tomato. I was a little afraid to eat it, because I didn't like tomatoes. But I ate it. It was very sweet! Now tomatoes are my favorite vegetable, and I want to grow them every year. Thank you for listening.",
+   "speech_ja": "今年の春、父がわたしに小さなトマトの苗をいくつかくれました。父は自分の庭で育てたトマトは味が違うと言いました。それでわたしは家で育てることにしました。毎朝、学校へ行く前に水をあげました。6月に大きな嵐がわたしたちの町に来ました。苗のうち2本が倒れてしまいました。しかし残りの苗は元気に育ちました。7月に、わたしはついに最初の赤いトマトを収穫しました。トマトが好きではなかったので、食べるのが少しこわかったです。でも食べてみました。とても甘かったです！今ではトマトはわたしの一番好きな野菜になり、毎年育てたいと思っています。聞いてくれてありがとうございました。",
    "questions": [
     {
      "no": 1,
      "q": "When did Hana get her first red tomato?",
+     "q_ja": "花はいつ最初の赤いトマトを収穫しましたか。",
      "frame": "She got it in ( ① ).",
+     "frame_ja": "彼女は( ① )に収穫しました。",
      "blanks": [
       {
        "answer": "July",
@@ -11737,7 +12488,9 @@
     {
      "no": 2,
      "q": "How many of Hana's plants fell down, and when?",
+     "q_ja": "花の苗は何本倒れ、それはいつでしたか。",
      "frame": "( ① ) of them fell down in ( ② ).",
+     "frame_ja": "そのうち( ① )本が( ② )に倒れました。",
      "blanks": [
       {
        "answer": "Two",
@@ -11757,7 +12510,9 @@
     {
      "no": 3,
      "q": "Why was Hana a little afraid to eat her first red tomato?",
+     "q_ja": "なぜ花は最初の赤いトマトを食べるのが少しこわかったのですか。",
      "frame": "Because she ( ① ).",
+     "frame_ja": "彼女が( ① )からです。",
      "blanks": [
       {
        "answer": "didn't like tomatoes",
@@ -11787,6 +12542,7 @@
      "file": "audio/sz2-017_q.m4a",
      "sec": 24.614,
      "bytes": 102593,
+     "sha256": "73ec5b6099a89b8b5f54b719c9f6e5ed8ed43958f12c93416be1e7ec75b804df",
      "segments": [
       {
        "who": "N",
@@ -11815,6 +12571,7 @@
      "file": "audio/sz2-017_speech.m4a",
      "sec": 64.157,
      "bytes": 310376,
+     "sha256": "3e7b806226475f70ccfc837f938bfac1f2e41ce337dc397c446cdb9b19f5a84c",
      "segments": [
       {
        "who": "S",
@@ -11835,11 +12592,14 @@
     "voice": "male"
    },
    "speech": "Our school has a sister school in Canada. Last fall, our class made a video for the students there. We wanted to show them our town. Some students wanted to show the station. But I chose the old tea shop near our school. That's because my grandfather opened it fifty years ago. He showed us how to make good tea. I talked about the shop in English. Two months later, we got a video from Canada. The students there were playing in the snow. It looked like a lot of fun. I want to visit Canada in winter someday. Thank you for listening.",
+   "speech_ja": "わたしたちの学校にはカナダに姉妹校があります。去年の秋、わたしたちのクラスはそこの生徒たちのために動画を作りました。わたしたちは自分たちの町を見せたかったのです。駅を見せたいという生徒もいました。でもわたしは学校の近くにある古いお茶の店を選びました。それは50年前にわたしの祖父が開いた店だからです。祖父はおいしいお茶のいれ方をわたしたちに見せてくれました。わたしはその店について英語で話しました。2か月後、カナダから動画が届きました。そこの生徒たちは雪の中で遊んでいました。とても楽しそうでした。いつか冬にカナダを訪れてみたいです。聞いてくれてありがとうございました。",
    "questions": [
     {
      "no": 1,
      "q": "When did Kenta's class make the video?",
+     "q_ja": "健太のクラスはいつ動画を作りましたか。",
      "frame": "They made it last ( ① ).",
+     "frame_ja": "彼らはこの前の( ① )に作りました。",
      "blanks": [
       {
        "answer": "fall",
@@ -11853,7 +12613,9 @@
     {
      "no": 2,
      "q": "What place did Kenta choose for the video?",
+     "q_ja": "健太は動画のためにどの場所を選びましたか。",
      "frame": "He chose the old ( ① ) ( ② ) near their school.",
+     "frame_ja": "彼は学校の近くの古い( ① )の( ② )を選びました。",
      "blanks": [
       {
        "answer": "tea",
@@ -11873,7 +12635,9 @@
     {
      "no": 3,
      "q": "Why did Kenta choose that place?",
+     "q_ja": "なぜ健太はその場所を選んだのですか。",
      "frame": "Because ( ① ) fifty years ago.",
+     "frame_ja": "50年前に( ① )からです。",
      "blanks": [
       {
        "answer": "his grandfather opened it",
@@ -11899,6 +12663,7 @@
      "file": "audio/sz2-018_q.m4a",
      "sec": 21.253,
      "bytes": 82341,
+     "sha256": "5b9245f031c92dfa4b19e8634472b26fd707bb401a8566dde5ad3799bae3bc96",
      "segments": [
       {
        "who": "N",
@@ -11927,6 +12692,7 @@
      "file": "audio/sz2-018_speech.m4a",
      "sec": 61.273,
      "bytes": 285929,
+     "sha256": "9bffdc21ff56ea984e2b39084c33094209a9fe0723f651b8280863a44e61be11",
      "segments": [
       {
        "who": "S",
@@ -11947,11 +12713,14 @@
     "voice": "female"
    },
    "speech": "Last spring vacation, I visited my aunt in Hamamatsu. I went there by train without my family. My mother was worried, because I often get lost. She wrote the names of the stations on a card. On the train, I fell asleep. When I woke up, I was at the wrong station! I was scared. I showed the card to a station worker. He helped me find the right train. I got to Hamamatsu one hour late. My aunt laughed and gave me a big hug. Next time, I won't sleep on the train. Thank you for listening.",
+   "speech_ja": "去年の春休みに、わたしは浜松にいるおばを訪ねました。わたしは家族なしで電車に乗ってそこへ行きました。わたしはよく道に迷うので、母は心配していました。母は駅の名前をカードに書いてくれました。電車の中で、わたしは眠ってしまいました。目が覚めると、間違った駅にいました！わたしはこわくなりました。わたしはそのカードを駅員さんに見せました。駅員さんは正しい電車を見つけるのを手伝ってくれました。わたしは1時間遅れて浜松に着きました。おばは笑ってわたしをぎゅっと抱きしめてくれました。今度からは、電車の中で寝ないようにします。聞いてくれてありがとうございました。",
    "questions": [
     {
      "no": 1,
      "q": "Who did Emi visit last spring vacation?",
+     "q_ja": "去年の春休みに、恵美はだれを訪ねましたか。",
      "frame": "She visited her ( ① ).",
+     "frame_ja": "彼女は自分の( ① )を訪ねました。",
      "blanks": [
       {
        "answer": "aunt",
@@ -11964,7 +12733,9 @@
     {
      "no": 2,
      "q": "What did Emi's mother do before the trip?",
+     "q_ja": "恵美の母は旅行の前に何をしましたか。",
      "frame": "She wrote the ( ① ) of the ( ② ) on a card.",
+     "frame_ja": "彼女は( ② )の( ① )をカードに書きました。",
      "blanks": [
       {
        "answer": "names",
@@ -11985,7 +12756,9 @@
     {
      "no": 3,
      "q": "Why was Emi's mother worried?",
+     "q_ja": "なぜ恵美の母は心配していたのですか。",
      "frame": "Because Emi ( ① ).",
+     "frame_ja": "恵美が( ① )からです。",
      "blanks": [
       {
        "answer": "often gets lost",
@@ -12012,6 +12785,7 @@
      "file": "audio/sz2-019_q.m4a",
      "sec": 21.37,
      "bytes": 81357,
+     "sha256": "d1f2ef93037b909863e5d1855d2a931b94940d42de7ef2a4faf1ae832a37334d",
      "segments": [
       {
        "who": "N",
@@ -12040,6 +12814,7 @@
      "file": "audio/sz2-019_speech.m4a",
      "sec": 59.326,
      "bytes": 279735,
+     "sha256": "6cdc8be5e5169818fd92dc09cf7ac1ba0e347f7fe34185a14b9a9dd82a36dab4",
      "segments": [
       {
        "who": "S",
@@ -12060,11 +12835,14 @@
     "voice": "male"
    },
    "speech": "Last month, my grandmother bought her first smartphone. But she didn't know how to use it. So I visited her house every Sunday to help her. First, I taught her how to take pictures. She took many pictures of her flowers and her cat. Next, I showed her how to send messages. That was difficult for her, and she often pushed the wrong buttons. But she never stopped trying. Last night, she sent me her first message. It said that I was a good teacher. I was very happy to read it. Thank you for listening.",
+   "speech_ja": "先月、わたしの祖母が初めてのスマートフォンを買いました。でも使い方が分かりませんでした。それでわたしは祖母を手伝うため、毎週日曜日に祖母の家を訪ねました。最初に、わたしは写真の撮り方を教えました。祖母は自分の花と猫の写真をたくさん撮りました。次に、わたしはメッセージの送り方を教えました。それは祖母にとって難しく、よく違うボタンを押してしまいました。でも祖母は挑戦するのをやめませんでした。昨夜、祖母は初めてわたしにメッセージを送ってくれました。そこには、わたしはよい先生だと書いてありました。わたしはそれを読んでとてもうれしかったです。聞いてくれてありがとうございました。",
    "questions": [
     {
      "no": 1,
      "q": "When did Riku's grandmother buy her first smartphone?",
+     "q_ja": "陸の祖母はいつ初めてのスマートフォンを買いましたか。",
      "frame": "She bought it last ( ① ).",
+     "frame_ja": "彼女はこの前の( ① )に買いました。",
      "blanks": [
       {
        "answer": "month",
@@ -12077,7 +12855,9 @@
     {
      "no": 2,
      "q": "What day did Riku visit, and what animal did she take pictures of?",
+     "q_ja": "陸はいつ訪ね、祖母は何の動物の写真を撮りましたか。",
      "frame": "He visited her every ( ① ). She took many pictures of her flowers and her ( ② ).",
+     "frame_ja": "彼は( ① )のたびに訪ねました。彼女は花と自分の( ② )の写真をたくさん撮りました。",
      "blanks": [
       {
        "answer": "Sunday",
@@ -12098,7 +12878,9 @@
     {
      "no": 3,
      "q": "Why was Riku very happy?",
+     "q_ja": "なぜ陸はとてもうれしかったのですか。",
      "frame": "Because his grandmother said he was ( ① ).",
+     "frame_ja": "祖母が彼は( ① )だと言ったからです。",
      "blanks": [
       {
        "answer": "a good teacher",
@@ -12123,6 +12905,7 @@
      "file": "audio/sz2-020_q.m4a",
      "sec": 24.91,
      "bytes": 104938,
+     "sha256": "b0c9bf8c02c5b84497d985676f6c38205459712fdd4c644e143513890216e958",
      "segments": [
       {
        "who": "N",
@@ -12151,6 +12934,7 @@
      "file": "audio/sz2-020_speech.m4a",
      "sec": 56.889,
      "bytes": 267091,
+     "sha256": "02f3b0f6dd4e90b160f29e3562d0000a206014c230f359e3dc8947bcd64d5f7a",
      "segments": [
       {
        "who": "S",
@@ -12171,11 +12955,14 @@
     "voice": "female"
    },
    "speech": "In November, our school had a chorus contest. I was the leader of my class. At first, our class didn't practice well, because some boys didn't sing at all. I didn't know what to do. Then my teacher told me to listen to them. I talked with the boys after school. They said the song was too high for them. So we changed the song to an easier one. After that, everyone sang together every morning. We didn't win the contest, but we got a special prize. I learned that listening is important. Thank you.",
+   "speech_ja": "11月に、わたしたちの学校で合唱コンクールがありました。わたしはクラスのリーダーでした。最初、何人かの男子がまったく歌わなかったので、わたしたちのクラスはうまく練習できませんでした。わたしはどうすればいいか分かりませんでした。すると先生が、その男子たちの話を聞くようにとわたしに言いました。わたしは放課後に男子たちと話しました。彼らは、その曲が自分たちには高すぎると言いました。それでわたしたちは、もっと歌いやすい曲に変更しました。そのあと、みんな毎朝一緒に歌いました。コンクールでは優勝できませんでしたが、特別賞をもらいました。わたしは人の話を聞くことが大切だと学びました。ありがとうございました。",
    "questions": [
     {
      "no": 1,
      "q": "When did Saki's school have a chorus contest?",
+     "q_ja": "早紀の学校ではいつ合唱コンクールがありましたか。",
      "frame": "It had the contest in ( ① ).",
+     "frame_ja": "( ① )にコンクールがありました。",
      "blanks": [
       {
        "answer": "November",
@@ -12188,7 +12975,9 @@
     {
      "no": 2,
      "q": "What did Saki do after school?",
+     "q_ja": "早紀は放課後に何をしましたか。",
      "frame": "She ( ① ) with the ( ② ) in her class.",
+     "frame_ja": "彼女はクラスの( ② )と( ① )。",
      "blanks": [
       {
        "answer": "talked",
@@ -12209,7 +12998,9 @@
     {
      "no": 3,
      "q": "Why did Saki's class change the song?",
+     "q_ja": "なぜ早紀のクラスは曲を変えたのですか。",
      "frame": "Because the song was ( ① ).",
+     "frame_ja": "その曲が( ① )からです。",
      "blanks": [
       {
        "answer": "too high for them",
@@ -12232,6 +13023,7 @@
      "file": "audio/sz2-021_q.m4a",
      "sec": 21.829,
      "bytes": 86162,
+     "sha256": "56f39ed4739e990b757f721a5b43fe5fdd9f3ef5a214a84f7afe251c0fea9f72",
      "segments": [
       {
        "who": "N",
@@ -12260,6 +13052,7 @@
      "file": "audio/sz2-021_speech.m4a",
      "sec": 57.363,
      "bytes": 276390,
+     "sha256": "fb7456b84e837e19b2e8ffd6c67d9c53ae90f2ef3e4196bfce3f1fa51beca5b6",
      "segments": [
       {
        "who": "S",
@@ -12280,11 +13073,14 @@
     "voice": "male"
    },
    "speech": "Do you like fish? I didn't like it before. Last summer, my uncle took me to a fishing port in Numazu. We got up at four and saw the fish market. Many people were working hard there. My uncle bought some fresh fish, and he cooked them for lunch at his house. They were really good! He said fresh fish tastes different. Now I eat fish twice a week. My mother is happy about it. Next summer, I want to catch fish with my uncle on his boat. Thank you for listening.",
+   "speech_ja": "みなさんは魚が好きですか？わたしは以前は好きではありませんでした。去年の夏、おじがわたしを沼津の漁港に連れて行ってくれました。わたしたちは4時に起きて魚市場を見学しました。多くの人がそこで一生けんめい働いていました。おじは新鮮な魚を買い、おじの家で昼ご飯に料理してくれました。本当においしかったです！おじは新鮮な魚は味が違うと言いました。今ではわたしは週に2回魚を食べています。母もそのことを喜んでいます。次の夏には、おじの船で一緒に魚を釣ってみたいです。聞いてくれてありがとうございました。",
    "questions": [
     {
      "no": 1,
      "q": "What time did Ken and his uncle get up?",
+     "q_ja": "健とおじは何時に起きましたか。",
      "frame": "They got up at ( ① ).",
+     "frame_ja": "彼らは( ① )時に起きました。",
      "blanks": [
       {
        "answer": "four",
@@ -12298,7 +13094,9 @@
     {
      "no": 2,
      "q": "What did Ken's uncle do after he bought the fish?",
+     "q_ja": "健のおじは魚を買ったあと何をしましたか。",
      "frame": "He ( ① ) them for ( ② ) at his house.",
+     "frame_ja": "彼は自分の家で、( ② )用にその魚を( ① )。",
      "blanks": [
       {
        "answer": "cooked",
@@ -12318,7 +13116,9 @@
     {
      "no": 3,
      "q": "Why is Ken's mother happy?",
+     "q_ja": "なぜ健の母は喜んでいるのですか。",
      "frame": "Because Ken ( ① ) now.",
+     "frame_ja": "今、健が( ① )からです。",
      "blanks": [
       {
        "answer": "eats fish twice a week",
@@ -12344,6 +13144,7 @@
      "file": "audio/sz2-022_q.m4a",
      "sec": 21.726,
      "bytes": 84565,
+     "sha256": "2ec32d2cf6c416dae2a72dad425870aaf63ac27f99f5b54e6a654213b939e0b2",
      "segments": [
       {
        "who": "N",
@@ -12372,6 +13173,7 @@
      "file": "audio/sz2-022_speech.m4a",
      "sec": 55.061,
      "bytes": 256325,
+     "sha256": "1cc48c41e5e4b442688435abf837dc64942225a284bd3ad0e0587e8b19f18c8c",
      "segments": [
       {
        "who": "S",
@@ -12392,11 +13194,14 @@
     "voice": "female"
    },
    "speech": "Last April, my English teacher gave us a notebook. She told us to write three sentences in English every day. At first, it was hard for me, because I didn't know many English words. So I only wrote about the weather. Then I started to write about my favorite things, like music and cats. My teacher read my diary every Friday and wrote comments. Her comments made me happy. Now I can write ten sentences in fifteen minutes. My diary has become my treasure. I want to keep writing it in high school, too. Thank you for listening.",
+   "speech_ja": "去年の4月、わたしの英語の先生がわたしたちにノートをくれました。毎日英語で3文書くように言われました。最初は英語の単語をあまり知らなかったので、わたしにとって大変でした。そのため天気のことだけ書いていました。それからわたしは音楽や猫など、自分の好きなことについて書き始めました。先生は毎週金曜日にわたしの日記を読んでコメントを書いてくれました。先生のコメントを読むとうれしかったです。今では15分で10文書くことができます。わたしの日記はわたしの宝物になりました。高校でも書き続けたいです。聞いてくれてありがとうございました。",
    "questions": [
     {
      "no": 1,
      "q": "How many sentences did the teacher ask students to write each day?",
+     "q_ja": "先生は生徒たちに毎日何文書くように頼みましたか。",
      "frame": "She asked them to write ( ① ) sentences.",
+     "frame_ja": "先生は生徒たちに( ① )文書くよう頼みました。",
      "blanks": [
       {
        "answer": "three",
@@ -12410,7 +13215,9 @@
     {
      "no": 2,
      "q": "When did Rina's teacher read her diary, and what did she write?",
+     "q_ja": "理奈の先生はいつ日記を読み、何を書きましたか。",
      "frame": "She read it every ( ① ) and wrote ( ② ).",
+     "frame_ja": "先生は( ① )のたびに読み、( ② )を書きました。",
      "blanks": [
       {
        "answer": "Friday",
@@ -12431,7 +13238,9 @@
     {
      "no": 3,
      "q": "Why was writing the diary hard for Rina at first?",
+     "q_ja": "なぜ最初は理奈にとって日記を書くのが大変だったのですか。",
      "frame": "Because she ( ① ).",
+     "frame_ja": "彼女が( ① )からです。",
      "blanks": [
       {
        "answer": "didn't know many words",
@@ -12458,6 +13267,7 @@
      "file": "audio/sz2-023_q.m4a",
      "sec": 26.769,
      "bytes": 116737,
+     "sha256": "a91dcccf40fbf0cc3c65643fd2c9f070a6a8981135294f34671a1bd251001e69",
      "segments": [
       {
        "who": "N",
@@ -12486,6 +13296,7 @@
      "file": "audio/sz2-023_speech.m4a",
      "sec": 59.087,
      "bytes": 293502,
+     "sha256": "efe413d4e83ae19cfe766a0bed20cb6f07efe207f5acf8a006a855286523429a",
      "segments": [
       {
        "who": "S",
@@ -12506,11 +13317,14 @@
     "voice": "male"
    },
    "speech": "Last Sunday, I was at the station in Shizuoka. A woman from another country looked worried. She had a big map in her hands. I was nervous, but I spoke to her in English. She wanted to go to the castle park. I couldn't explain the way in English. So I walked there with her. It took about fifteen minutes. On the way, she told me about her country, Australia. When we got to the park, she gave me a small present. It was a key chain from her country. I was very glad that I spoke to her.",
+   "speech_ja": "先週の日曜日、わたしは静岡にある駅にいました。外国から来た1人の女性が心配そうにしていました。彼女の手には大きな地図がありました。わたしは緊張しましたが、英語で話しかけました。彼女は城公園へ行きたがっていました。わたしは英語で道を説明できませんでした。そこで彼女と一緒にそこまで歩きました。約15分かかりました。その途中、彼女は自分の国オーストラリアについて話してくれました。公園に着いたとき、彼女はわたしに小さなプレゼントをくれました。それは彼女の国のキーホルダーでした。わたしは彼女に話しかけて本当によかったと思いました。",
    "questions": [
     {
      "no": 1,
      "q": "How long did it take to walk to the park?",
+     "q_ja": "公園まで歩いてどのくらい時間がかかりましたか。",
      "frame": "It took about ( ① ) minutes.",
+     "frame_ja": "約( ① )分かかりました。",
      "blanks": [
       {
        "answer": "fifteen",
@@ -12524,7 +13338,9 @@
     {
      "no": 2,
      "q": "Which day was Sota in Shizuoka, and how did the woman look?",
+     "q_ja": "蒼太はいつ静岡にいて、その女性はどんな様子でしたか。",
      "frame": "He was there last ( ① ), and the woman looked ( ② ).",
+     "frame_ja": "彼はこの前の( ① )にそこにおり、女性は( ② )そうに見えました。",
      "blanks": [
       {
        "answer": "Sunday",
@@ -12544,7 +13360,9 @@
     {
      "no": 3,
      "q": "Why did Sota walk to the park with the woman?",
+     "q_ja": "なぜ蒼太はその女性と一緒に公園まで歩いたのですか。",
      "frame": "Because he couldn't ( ① ).",
+     "frame_ja": "彼が( ① )できなかったからです。",
      "blanks": [
       {
        "answer": "explain the way in English",
@@ -12569,6 +13387,7 @@
      "file": "audio/sz2-024_q.m4a",
      "sec": 23.746,
      "bytes": 97261,
+     "sha256": "eddeeacf1aaf4ecc3f8881a86d04ed3c91cd325f59527bd284a72342e8d266e9",
      "segments": [
       {
        "who": "N",
@@ -12597,6 +13416,7 @@
      "file": "audio/sz2-024_speech.m4a",
      "sec": 56.153,
      "bytes": 262722,
+     "sha256": "45baad578bb8e4c8d1293cd57bd9f70f12a036c7496256e765859e6e5ab603ae",
      "segments": [
       {
        "who": "S",
@@ -12617,11 +13437,14 @@
     "voice": "female"
    },
    "speech": "Do you eat all of your school lunch? At our school, a lot of food was left every day. So our class started a project in June. Every day, we checked how much food was left. Once a week, we showed the results on a poster. We also asked the cooks about their work. They get up at five every morning. We wrote this on the poster, too. When students read this, many of them stopped leaving food. Two months later, there was very little food left. The cooks were very happy. I think small actions can change things. Thank you for listening.",
+   "speech_ja": "みなさんは学校給食を残さず食べますか？わたしたちの学校では、毎日たくさんの食べ物が残されていました。そこでわたしたちのクラスは6月にプロジェクトを始めました。毎日、どれくらいの食べ物が残ったかを調べました。週に1回、その結果をポスターにまとめて掲示しました。わたしたちは調理員さんにも仕事について尋ねました。調理員さんは毎朝5時に起きているそうです。わたしたちはこのこともポスターに書きました。生徒たちがこれを読むと、多くの人が食べ物を残さなくなりました。2か月後、残る食べ物はごくわずかになりました。調理員さんたちはとても喜びました。小さな行動が物事を変えることができると思います。聞いてくれてありがとうございました。",
    "questions": [
     {
      "no": 1,
      "q": "When did Yui's class start the project?",
+     "q_ja": "ユイのクラスはいつプロジェクトを始めましたか。",
      "frame": "They started it in ( ① ).",
+     "frame_ja": "彼女たちは( ① )に始めました。",
      "blanks": [
       {
        "answer": "June",
@@ -12634,7 +13457,9 @@
     {
      "no": 2,
      "q": "What did the class do daily, and where did they show the results?",
+     "q_ja": "クラスは毎日何をし、結果をどこに示しましたか。",
      "frame": "Every day, they ( ① ) how much food was left. They showed the results on a ( ② ).",
+     "frame_ja": "毎日、食べ物がどれくらい残ったかを( ① )。結果を( ② )に示しました。",
      "blanks": [
       {
        "answer": "checked",
@@ -12654,7 +13479,9 @@
     {
      "no": 3,
      "q": "Why did many students stop leaving food?",
+     "q_ja": "なぜ多くの生徒が食べ物を残すのをやめたのですか。",
      "frame": "Because they learned that the cooks ( ① ).",
+     "frame_ja": "調理員さんが( ① )ことを知ったからです。",
      "blanks": [
       {
        "answer": "get up at five",
@@ -12683,6 +13510,7 @@
      "file": "audio/sz2-025_q.m4a",
      "sec": 23.47,
      "bytes": 95438,
+     "sha256": "5de80762c10bc350a298d261ab6ef709de067f13d27b15541edc640941671ddb",
      "segments": [
       {
        "who": "N",
@@ -12711,6 +13539,7 @@
      "file": "audio/sz2-025_speech.m4a",
      "sec": 61.076,
      "bytes": 291415,
+     "sha256": "fe9a0bd81f18f85e8f1c5e8d8102522508dbbc76074fc3d61f321dfd43279c5b",
      "segments": [
       {
        "who": "S",
@@ -12731,11 +13560,14 @@
     "voice": "male"
    },
    "speech": "Last month, I found a wallet on the way home from school. It was near the park. There was a lot of money in it. I took it to the police box near the station. A week later, an old woman visited my house. The wallet was hers. She was very happy, because a picture of her husband was in it. He died ten years ago. She gave me a box of cookies. My parents said I did a good thing. I will never forget her smile. Thank you for listening.",
+   "speech_ja": "先月、わたしは学校からの帰り道に財布を拾いました。それは公園の近くでした。中にはたくさんのお金が入っていました。わたしは駅の近くの交番に届けました。1週間後、1人のおばあさんがわたしの家を訪ねてきました。その財布はその方のものだったのです。亡くなったご主人の写真が入っていたので、とても喜んでおられました。ご主人は10年前に亡くなったそうです。おばあさんは箱に入ったクッキーをわたしにくれました。両親は、わたしが良いことをしたと言ってくれました。わたしはおばあさんの笑顔を決して忘れません。聞いてくれてありがとうございました。",
    "questions": [
     {
      "no": 1,
      "q": "When did the old woman visit Riku's house?",
+     "q_ja": "そのおばあさんはいつ陸の家を訪ねましたか。",
      "frame": "She visited it a ( ① ) later.",
+     "frame_ja": "彼女は1( ① )後に訪ねました。",
      "blanks": [
       {
        "answer": "week",
@@ -12748,7 +13580,9 @@
     {
      "no": 2,
      "q": "Where did Riku find the wallet, and where did he take it?",
+     "q_ja": "陸はどこで財布を見つけ、どこへ届けましたか。",
      "frame": "He found it near the ( ① ) and took it to the police box near the ( ② ).",
+     "frame_ja": "彼は( ① )の近くで見つけ、( ② )の近くの交番へ届けました。",
      "blanks": [
       {
        "answer": "park",
@@ -12767,7 +13601,9 @@
     {
      "no": 3,
      "q": "Why was the old woman very happy?",
+     "q_ja": "なぜそのおばあさんはとても喜んだのですか。",
      "frame": "Because ( ① ) was in the wallet.",
+     "frame_ja": "財布の中に( ① )が入っていたからです。",
      "blanks": [
       {
        "answer": "a picture of her husband",
@@ -12790,6 +13626,7 @@
      "file": "audio/sz2-026_q.m4a",
      "sec": 23.132,
      "bytes": 93310,
+     "sha256": "870c87e2efa95fefeccec6b74737628d10b2831e5167e3703f9acc7fdf18397f",
      "segments": [
       {
        "who": "N",
@@ -12818,6 +13655,7 @@
      "file": "audio/sz2-026_speech.m4a",
      "sec": 53.455,
      "bytes": 244916,
+     "sha256": "64d9ef64516adfc1830b08e5e443c5fe21100113be5f48400f090800fb68096c",
      "segments": [
       {
        "who": "S",
@@ -12838,11 +13676,14 @@
     "voice": "female"
    },
    "speech": "Last Saturday was my mother's birthday. I wanted to make a cake for her. It was my first time to make a cake. My father bought eggs, milk, and strawberries for me. I made it at my grandmother's house, because our oven was broken. But I put in too much sugar by mistake, so the cake was very sweet. I was sad, and I almost cried. But my mother ate it and smiled. She even ate two pieces. She said it was the best present. Next year, I will make a better cake. Thank you for listening.",
+   "speech_ja": "先週の土曜日は母の誕生日でした。わたしは母のためにケーキを作りたいと思いました。ケーキを作るのは初めてでした。父がわたしのために卵と牛乳といちごを買ってきてくれました。家のオーブンが壊れていたので、わたしは祖母の家でケーキを作りました。でも間違えて砂糖を入れすぎてしまい、ケーキはとても甘くなりました。わたしは悲しくなり、泣きそうになりました。でも母はそれを食べて微笑みました。2切れも食べてくれたのです。母はそれが最高のプレゼントだと言いました。来年はもっとおいしいケーキを作ります。聞いてくれてありがとうございました。",
    "questions": [
     {
      "no": 1,
      "q": "When was Nana's mother's birthday?",
+     "q_ja": "奈々の母の誕生日はいつでしたか。",
      "frame": "It was last ( ① ).",
+     "frame_ja": "それはこの前の( ① )でした。",
      "blanks": [
       {
        "answer": "Saturday",
@@ -12855,7 +13696,9 @@
     {
      "no": 2,
      "q": "How many pieces did her mother eat, and what did she say?",
+     "q_ja": "母は何切れ食べ、何と言いましたか。",
      "frame": "She ate ( ① ) pieces and said it was the best ( ② ).",
+     "frame_ja": "彼女は( ① )切れ食べ、それが最高の( ② )だと言いました。",
      "blanks": [
       {
        "answer": "two",
@@ -12876,7 +13719,9 @@
     {
      "no": 3,
      "q": "Why did Nana make the cake at her grandmother's house?",
+     "q_ja": "なぜ奈々は祖母の家でケーキを作ったのですか。",
      "frame": "Because ( ① ).",
+     "frame_ja": "( ① )からです。",
      "blanks": [
       {
        "answer": "their oven was broken",
@@ -12906,6 +13751,7 @@
      "file": "audio/sz2-027_q.m4a",
      "sec": 23.579,
      "bytes": 96965,
+     "sha256": "2530bc2b9ef0e02f073e12bed1e734e95857750de7981e0aef84137d41e1e6d5",
      "segments": [
       {
        "who": "N",
@@ -12934,6 +13780,7 @@
      "file": "audio/sz2-027_speech.m4a",
      "sec": 56.63,
      "bytes": 271963,
+     "sha256": "2f4f16953a816c21507097031d4872436131c170d916aff31e8cb9764cc6278e",
      "segments": [
       {
        "who": "S",
@@ -12954,11 +13801,14 @@
     "voice": "male"
    },
    "speech": "Last October, I was chosen for the class relay team. I was worried, because I'm not a fast runner. Every morning, I practiced with my teammates. Our captain, Sota, taught me how to pass the baton. It was not easy at first. On sports day, our team was in third place when I got the baton. I ran as fast as I could and passed one runner. In the end, our team finished second. Everyone in my class cheered for me. It was the best day of my school life. Thank you for listening.",
+   "speech_ja": "去年の10月、わたしはクラスのリレー選手に選ばれました。足が速くないので、わたしは心配でした。毎朝、チームの仲間と練習しました。キャプテンの蒼太がバトンの渡し方を教えてくれました。最初は簡単ではありませんでした。運動会当日、わたしがバトンを受け取ったとき、わたしたちのチームは3位でした。わたしはできる限り速く走り、1人の走者を抜きました。最後に、わたしたちのチームは2位でゴールしました。クラスのみんながわたしを応援してくれました。学校生活で最高の日でした。聞いてくれてありがとうございました。",
    "questions": [
     {
      "no": 1,
      "q": "When was Kenta chosen for the relay team?",
+     "q_ja": "健太はいつリレーチームに選ばれましたか。",
      "frame": "He was chosen last ( ① ).",
+     "frame_ja": "彼はこの前の( ① )に選ばれました。",
      "blanks": [
       {
        "answer": "October",
@@ -12971,7 +13821,9 @@
     {
      "no": 2,
      "q": "When did Kenta practice, and which group did he practice with?",
+     "q_ja": "健太はいつ、どの人たちと練習しましたか。",
      "frame": "He practiced in the ( ① ) with his ( ② ).",
+     "frame_ja": "彼は( ① )に、自分の( ② )と一緒に練習しました。",
      "blanks": [
       {
        "answer": "morning",
@@ -12995,7 +13847,9 @@
     {
      "no": 3,
      "q": "Why was Kenta worried about the relay?",
+     "q_ja": "なぜ健太はリレーのことを心配していたのですか。",
      "frame": "Because he ( ① ).",
+     "frame_ja": "彼が( ① )からです。",
      "blanks": [
       {
        "answer": "is not a fast runner",
@@ -13017,13 +13871,14 @@
      ]
     }
    ],
-   "explanation_ja": "10月にリレーの選手に選ばれた。毎朝、チームの仲間と練習した。心配したのは、走るのが速くないから。",
+   "explanation_ja": "健太は去年の10月にリレーの選手に選ばれた。毎朝、チームの仲間と練習した。心配したのは、走るのが速くないから。",
    "src": "shizuoka-batch2",
    "audio": {
     "q": {
      "file": "audio/sz2-028_q.m4a",
      "sec": 23.933,
      "bytes": 99461,
+     "sha256": "cd844f1defae14113e90b5207779320cc105538925ac89afbb0bf01185e27958",
      "segments": [
       {
        "who": "N",
@@ -13052,6 +13907,7 @@
      "file": "audio/sz2-028_speech.m4a",
      "sec": 55.952,
      "bytes": 269988,
+     "sha256": "05a623c27a9485168f0b0522a36f962f794c82ab74a81f63b6ed2d1945f7e2f6",
      "segments": [
       {
        "who": "S",
@@ -13072,11 +13928,14 @@
     "voice": "female"
    },
    "speech": "Last September, our town had a disaster drill. Many people came. I joined it with my family for the first time. We walked to the junior high school. It is a safe place, because it is on a hill. It took twenty minutes. Some old people walked slowly, so I helped them. At the school, we learned how to cook rice in plastic bags. It was easy and fun. After the drill, my family decided to keep water and food at home. Now we check them every month. I hope we never need them. Thank you for listening.",
+   "speech_ja": "去年の9月、わたしの町で防災訓練がありました。多くの人が参加しました。わたしは初めて家族と一緒に参加しました。わたしたちは中学校まで歩きました。中学校は丘の上にあるので安全な場所です。20分かかりました。お年寄りの中にはゆっくり歩く人もいたので、わたしはお手伝いをしました。学校では、ポリ袋を使ったお米の炊き方を学びました。簡単で楽しかったです。訓練のあと、わたしの家族は家に水と食べ物を備えておくことに決めました。今では毎月それらを確かめています。それらを使う日が来ないことを願っています。聞いてくれてありがとうございました。",
    "questions": [
     {
      "no": 1,
      "q": "How often does Mei's family check the water and food?",
+     "q_ja": "芽衣の家族はどのくらいの頻度で水と食べ物を確かめていますか。",
      "frame": "They check them every ( ① ).",
+     "frame_ja": "彼らは毎( ① )確かめています。",
      "blanks": [
       {
        "answer": "month",
@@ -13089,7 +13948,9 @@
     {
      "no": 2,
      "q": "When was the event, and how long did they walk?",
+     "q_ja": "その行事はいつで、彼らはどのくらいの時間歩きましたか。",
      "frame": "It was last ( ① ), and they walked for ( ② ) minutes.",
+     "frame_ja": "それはこの前の( ① )で、彼らは( ② )分間歩きました。",
      "blanks": [
       {
        "answer": "September",
@@ -13109,7 +13970,9 @@
     {
      "no": 3,
      "q": "Why is the junior high school a safe place?",
+     "q_ja": "なぜその中学校は安全な場所なのですか。",
      "frame": "Because it ( ① ).",
+     "frame_ja": "そこが( ① )からです。",
      "blanks": [
       {
        "answer": "is on a hill",
@@ -13134,6 +13997,7 @@
      "file": "audio/sz2-029_q.m4a",
      "sec": 24.17,
      "bytes": 99484,
+     "sha256": "15a55842efc4a3eea6660f6a9402045ba2814beb61dbb38e2bbeeb1e2e34c991",
      "segments": [
       {
        "who": "N",
@@ -13162,6 +14026,7 @@
      "file": "audio/sz2-029_speech.m4a",
      "sec": 60.287,
      "bytes": 287913,
+     "sha256": "901e399ea05a64eb095b6ac994868d868801d4fc2c779c42a79a8fb6f371995e",
      "segments": [
       {
        "who": "S",
@@ -13182,11 +14047,14 @@
     "voice": "male"
    },
    "speech": "Last spring, my family moved from Tokyo to Fuji. On my first day at the new school, I was very nervous. On the third day, a boy named Ken spoke to me. He was very kind and funny. He asked me to join the basketball club. I played basketball in Tokyo, so I said yes. Now Ken and I practice together after school every day. Our team has a game next month. From my room, I can see Mt. Fuji every morning. It is very beautiful. I love my new town. Thank you for listening.",
+   "speech_ja": "去年の春、わたしの家族は東京から富士へ引っ越しました。新しい学校での初日、わたしはとても緊張していました。3日目に、健という名前の男の子がわたしに話しかけてくれました。彼はとても親切で面白かったです。彼はわたしにバスケットボール部に入らないかと誘ってくれました。わたしは東京でバスケットボールをしていたので、はいと答えました。今では健とわたしは毎日放課後に一緒に練習しています。わたしたちのチームは来月試合があります。わたしの部屋からは、毎朝富士山が見えます。とても美しいです。わたしはこの新しい町が大好きです。聞いてくれてありがとうございました。",
    "questions": [
     {
      "no": 1,
      "q": "When did Yuki's family move to Fuji?",
+     "q_ja": "勇樹の家族はいつ富士へ引っ越しましたか。",
      "frame": "They moved there last ( ① ).",
+     "frame_ja": "彼らはこの前の( ① )に引っ越しました。",
      "blanks": [
       {
        "answer": "spring",
@@ -13199,7 +14067,9 @@
     {
      "no": 2,
      "q": "Where did Yuki move from, and when did a boy speak to him?",
+     "q_ja": "勇樹はどこから引っ越し、何日目に男の子が話しかけてきましたか。",
      "frame": "He moved from ( ① ), and a boy spoke to him on the ( ② ) day.",
+     "frame_ja": "彼は( ① )から引っ越し、( ② )日目に男の子が話しかけてきました。",
      "blanks": [
       {
        "answer": "Tokyo",
@@ -13219,7 +14089,9 @@
     {
      "no": 3,
      "q": "Why did Yuki say yes to the boy?",
+     "q_ja": "なぜ勇樹はその男の子に「はい」と答えたのですか。",
      "frame": "Because Yuki ( ① ).",
+     "frame_ja": "勇樹が( ① )からです。",
      "blanks": [
       {
        "answer": "played basketball in Tokyo",
@@ -13244,6 +14116,7 @@
      "file": "audio/sz2-030_q.m4a",
      "sec": 22.776,
      "bytes": 92135,
+     "sha256": "fd0623172a406ab5911488151026837bb6f84008b14d006100d2d80d8bbdca8f",
      "segments": [
       {
        "who": "N",
@@ -13272,6 +14145,7 @@
      "file": "audio/sz2-030_speech.m4a",
      "sec": 59.141,
      "bytes": 281245,
+     "sha256": "1df0a859278e765d81321c3b1926b87f912d03eb1543b340abf7da44de70790d",
      "segments": [
       {
        "who": "S",
@@ -13292,11 +14166,14 @@
     "voice": "female"
    },
    "speech": "Last summer, I joined a volunteer group in my town. We made a town map for people from other countries. I wrote the names of shops in English. My friend Rina drew pictures of them. It took three weeks to finish the map. Then we gave the maps to a hotel near the station. One day, a woman from Australia came to my mother's shop. She had our map, but she looked sad. She said that it didn't show any places to eat. I felt sorry about that. So next year, we will add restaurants to the map. Thank you.",
+   "speech_ja": "去年の夏、わたしは自分の町のボランティアグループに参加しました。わたしたちは外国から来た人のための町の地図を作りました。わたしは英語でお店の名前を書きました。友だちの里奈がその絵を描きました。地図を完成させるのに3週間かかりました。それからわたしたちは駅の近くのホテルに地図を渡しました。ある日、オーストラリアから来た女性が母のお店にやって来ました。彼女はわたしたちの地図を持っていましたが、悲しそうに見えました。彼女は食べる場所が1つも載っていないと言いました。わたしはそのことを申し訳なく思いました。だから来年は地図にレストランを追加する予定です。ありがとうございました。",
    "questions": [
     {
      "no": 1,
      "q": "How long did it take to finish the map?",
+     "q_ja": "地図を完成させるのにどのくらいかかりましたか。",
      "frame": "It took ( ① ) weeks.",
+     "frame_ja": "( ① )週間かかりました。",
      "blanks": [
       {
        "answer": "three",
@@ -13310,7 +14187,9 @@
     {
      "no": 2,
      "q": "Who drew the pictures, and where did they give the maps?",
+     "q_ja": "だれが絵を描き、地図をどこへ渡しましたか。",
      "frame": "Her friend ( ① ) drew them. They gave the maps to a ( ② ) near the station.",
+     "frame_ja": "友だちの( ① )が描きました。地図は駅の近くの( ② )に渡しました。",
      "blanks": [
       {
        "answer": "Rina",
@@ -13329,7 +14208,9 @@
     {
      "no": 3,
      "q": "Why did the woman from Australia look sad?",
+     "q_ja": "なぜオーストラリアから来た女性は悲しそうに見えたのですか。",
      "frame": "Because the map ( ① ).",
+     "frame_ja": "その地図に( ① )からです。",
      "blanks": [
       {
        "answer": "didn't show places to eat",
@@ -13364,6 +14245,7 @@
      "file": "audio/sz2-031_q.m4a",
      "sec": 22.796,
      "bytes": 91829,
+     "sha256": "bed7856800222f0751d863609a6e9f1c286f3e06a410d5411ec29df2be1cbf2c",
      "segments": [
       {
        "who": "N",
@@ -13392,6 +14274,7 @@
      "file": "audio/sz2-031_speech.m4a",
      "sec": 57.2,
      "bytes": 275420,
+     "sha256": "cc58cf2bf44425eeecc6a1bcef66ce35e487b9c1eea7fa07512ec6b6dfd7467e",
      "segments": [
       {
        "who": "S",
@@ -13412,11 +14295,14 @@
     "voice": "male"
    },
    "speech": "Last summer, I went to see my grandmother alone. She lives in Numazu. It was my first trip without my parents. I planned to take the nine o'clock train. On the way to the station, an old man asked me for help. His bags were very heavy. I carried them to the bus stop for him. So I missed my train. I called my grandmother and said sorry. I took the next train, one hour later. When I arrived, my grandmother was waiting at the station. She said that she was proud of me. We ate watermelon together that evening. It was a wonderful summer. Thank you.",
+   "speech_ja": "去年の夏、わたしは1人で祖母に会いに行きました。祖母は沼津に住んでいます。両親なしでの初めての旅行でした。わたしは9時の電車に乗る予定でした。駅へ向かう途中、1人のおじいさんがわたしに助けを求めました。おじいさんの荷物はとても重かったのです。わたしはおじいさんのためにバス停までそれを運びました。そのためわたしは電車に乗り遅れてしまいました。わたしは祖母に電話して謝りました。1時間後の次の電車に乗りました。到着したとき、祖母は駅で待っていました。祖母はわたしのことを誇りに思うと言ってくれました。その日の夕方、わたしたちは一緒にスイカを食べました。すばらしい夏でした。ありがとうございました。",
    "questions": [
     {
      "no": 1,
      "q": "Where does Kaito's grandmother live?",
+     "q_ja": "海斗の祖母はどこに住んでいますか。",
      "frame": "She lives in ( ① ).",
+     "frame_ja": "彼女は( ① )に住んでいます。",
      "blanks": [
       {
        "answer": "Numazu",
@@ -13429,7 +14315,9 @@
     {
      "no": 2,
      "q": "Which train did Kaito plan to take, and what did they eat?",
+     "q_ja": "海斗はどの電車に乗る予定で、2人は何を食べましたか。",
      "frame": "He planned to take the ( ① ) o'clock train. They ate ( ② ) that evening.",
+     "frame_ja": "彼は( ① )時の電車に乗る予定でした。その日の夕方、彼らは( ② )を食べました。",
      "blanks": [
       {
        "answer": "nine",
@@ -13450,7 +14338,9 @@
     {
      "no": 3,
      "q": "Why did Kaito miss his train?",
+     "q_ja": "なぜ海斗は電車に乗り遅れたのですか。",
      "frame": "Because he ( ① ).",
+     "frame_ja": "彼が( ① )からです。",
      "blanks": [
       {
        "answer": "helped an old man",
@@ -13484,6 +14374,7 @@
      "file": "audio/sz2-032_q.m4a",
      "sec": 22.365,
      "bytes": 89639,
+     "sha256": "2be06c43ab6bfb19eeb6cbb0327d3ddce3ebf2eda92b7a04a121e55a85841973",
      "segments": [
       {
        "who": "N",
@@ -13512,6 +14403,7 @@
      "file": "audio/sz2-032_speech.m4a",
      "sec": 68.084,
      "bytes": 314353,
+     "sha256": "5f9ad2995edf6358f0dcef8a598bae75e3431f2d697eaa5b1fb660476bfb405f",
      "segments": [
       {
        "who": "S",
@@ -13532,11 +14424,14 @@
     "voice": "female"
    },
    "speech": "Every year, my town has a dance festival. This year, I danced in it for the first time. My aunt taught me the dance. She has danced at the festival for twenty years. I practiced with her every evening in July. We practiced in the park, because my little brother was studying at home. On the day of the festival, I was very nervous. But when the music started, I enjoyed dancing. Many people clapped for us. After the festival, we ate curry at my aunt's house. I want to dance again next year. Thank you.",
+   "speech_ja": "毎年、わたしの町ではダンス祭りがあります。今年、わたしは初めてその中で踊りました。おばがわたしに踊りを教えてくれました。おばはその祭りで20年間踊っています。わたしは7月の毎晩、おばと一緒に練習しました。弟が家で勉強していたので、わたしたちは公園で練習しました。祭りの当日、わたしはとても緊張していました。でも音楽が始まると、わたしは踊ることを楽しみました。多くの人がわたしたちに拍手をしてくれました。祭りのあと、わたしたちはおばの家でカレーを食べました。来年もまた踊りたいです。ありがとうございました。",
    "questions": [
     {
      "no": 1,
      "q": "For how many years has Emi's aunt danced at the festival?",
+     "q_ja": "恵美のおばは何年間その祭りで踊っていますか。",
      "frame": "She has danced there for ( ① ) years.",
+     "frame_ja": "彼女はそこで( ① )年間踊っています。",
      "blanks": [
       {
        "answer": "twenty",
@@ -13550,7 +14445,9 @@
     {
      "no": 2,
      "q": "In which month did they practice, and what did they eat?",
+     "q_ja": "彼女たちは何月に練習し、何を食べましたか。",
      "frame": "They practiced in ( ① ). After the festival, they ate ( ② ).",
+     "frame_ja": "彼女たちは( ① )月に練習しました。祭りのあと、( ② )を食べました。",
      "blanks": [
       {
        "answer": "July",
@@ -13570,7 +14467,9 @@
     {
      "no": 3,
      "q": "Why did Emi and her aunt practice in the park?",
+     "q_ja": "なぜ恵美とおばは公園で練習したのですか。",
      "frame": "Because Emi's little brother ( ① ).",
+     "frame_ja": "恵美の弟が( ① )からです。",
      "blanks": [
       {
        "answer": "was studying at home",
@@ -13594,6 +14493,7 @@
      "file": "audio/sz2-033_q.m4a",
      "sec": 25.087,
      "bytes": 105974,
+     "sha256": "76fbb3f2b8528052bfd94ee3c81356a024e86ee2c34096e339d430baed37aaac",
      "segments": [
       {
        "who": "N",
@@ -13622,6 +14522,7 @@
      "file": "audio/sz2-033_speech.m4a",
      "sec": 58.251,
      "bytes": 280088,
+     "sha256": "e9e1e489a3e958b9a796452da6e21986befd52e64e2c8af5ea00b3ba65b8027f",
      "segments": [
       {
        "who": "S",
@@ -13642,11 +14543,14 @@
     "voice": "male"
    },
    "speech": "My hobby is magic. I started it three years ago. At that time, my little sister was in the hospital. She looked sad every day. I wanted to make her smile, so I learned a coin trick from a video. I practiced it every night in my room. One Sunday, I showed the trick to her. She laughed and asked me to do it again. Other children in the hospital came to watch, too. Now my sister is well, and she is learning magic with me. Someday, we will do a magic show together. Thank you.",
+   "speech_ja": "わたしの趣味は手品です。3年前に始めました。そのころ、わたしの妹が入院していました。妹は毎日悲しそうに見えました。わたしは妹を笑顔にしたくて、動画からコインの手品を覚えました。毎晩、自分の部屋で練習しました。ある日曜日、わたしは妹にその手品を見せました。妹は笑って、もう1回やってと頼みました。病院のほかの子どもたちも見に来ました。今では妹は元気になり、わたしと一緒に手品を習っています。いつか2人で手品ショーをやるつもりです。ありがとうございました。",
    "questions": [
     {
      "no": 1,
      "q": "When did Haruto start his hobby?",
+     "q_ja": "陽翔はいつ自分の趣味を始めましたか。",
      "frame": "He started it ( ① ) years ago.",
+     "frame_ja": "彼は( ① )年前に始めました。",
      "blanks": [
       {
        "answer": "three",
@@ -13660,7 +14564,9 @@
     {
      "no": 2,
      "q": "How did Haruto learn the coin trick, and when did he show it?",
+     "q_ja": "陽翔はどのようにしてコインの手品を覚え、いつそれを見せましたか。",
      "frame": "He learned it from a ( ① ). He showed the trick on ( ② ).",
+     "frame_ja": "彼は( ① )からそれを覚えました。彼は( ② )にその手品を見せました。",
      "blanks": [
       {
        "answer": "video",
@@ -13680,7 +14586,9 @@
     {
      "no": 3,
      "q": "Why did Haruto learn a coin trick?",
+     "q_ja": "なぜ陽翔はコインの手品を覚えたのですか。",
      "frame": "Because he wanted to ( ① ).",
+     "frame_ja": "彼が( ① )したかったからです。",
      "blanks": [
       {
        "answer": "make his sister smile",
@@ -13711,6 +14619,7 @@
      "file": "audio/sz2-034_q.m4a",
      "sec": 22.475,
      "bytes": 89675,
+     "sha256": "eb8376c3037c3d616c7d773ef49fa9bf4e5d96e3095c921d7c51465350a8cfbd",
      "segments": [
       {
        "who": "N",
@@ -13739,6 +14648,7 @@
      "file": "audio/sz2-034_speech.m4a",
      "sec": 57.734,
      "bytes": 271976,
+     "sha256": "89c9fbb50f2e5aa752805d8f256a23c041bbee2b97253710afbeebfb67b20727",
      "segments": [
       {
        "who": "S",
@@ -13759,11 +14669,14 @@
     "voice": "female"
    },
    "speech": "Last August, I stayed with a host family in Canada. I was there for two weeks. My host mother was a music teacher. On the first day, I was surprised. The family ate dinner at five in the evening. In Japan, my family eats at about seven. After dinner, we often walked by a lake. One day, I made rice balls for them. They liked them very much. My host mother wanted to learn how to make them. We still write to each other. I want to visit them again someday. Thank you.",
+   "speech_ja": "去年の8月、わたしはカナダのホストファミリーの家に滞在しました。そこに2週間いました。ホストマザーは音楽の先生でした。初日、わたしは驚きました。その家族は夕方5時に夕食を食べたのです。日本のわたしの家族は7時ごろに食べます。夕食のあと、わたしたちはよく湖のそばを歩きました。ある日、わたしはホストファミリーのためにおにぎりを作りました。とても気に入ってくれました。ホストマザーは作り方を知りたがりました。わたしたちは今でも文通しています。いつかまた訪ねたいです。ありがとうございました。",
    "questions": [
     {
      "no": 1,
      "q": "How long did Sakura stay in Canada?",
+     "q_ja": "さくらはどのくらいの期間カナダに滞在しましたか。",
      "frame": "She stayed there for ( ① ) weeks.",
+     "frame_ja": "彼女はそこに( ① )週間滞在しました。",
      "blanks": [
       {
        "answer": "two",
@@ -13777,7 +14690,9 @@
     {
      "no": 2,
      "q": "What was her host mother's job, and where did they walk?",
+     "q_ja": "ホストマザーの仕事は何で、どこを歩きましたか。",
      "frame": "She was a ( ① ) teacher. They walked by a ( ② ).",
+     "frame_ja": "彼女は( ① )の先生でした。彼らは( ② )のそばを歩きました。",
      "blanks": [
       {
        "answer": "music",
@@ -13796,7 +14711,9 @@
     {
      "no": 3,
      "q": "Why was Sakura surprised on the first day?",
+     "q_ja": "なぜさくらは初日に驚いたのですか。",
      "frame": "Because the family ( ① ).",
+     "frame_ja": "その家族が( ① )からです。",
      "blanks": [
       {
        "answer": "ate dinner at five",
@@ -13827,6 +14744,7 @@
      "file": "audio/sz2-035_q.m4a",
      "sec": 22.993,
      "bytes": 92297,
+     "sha256": "eb1034215a1b555eb497743a69a8c1954a0d2d627f0290a1cffcd80585233bba",
      "segments": [
       {
        "who": "N",
@@ -13855,6 +14773,7 @@
      "file": "audio/sz2-035_speech.m4a",
      "sec": 57.627,
      "bytes": 270871,
+     "sha256": "1fb5806b22032d17d0bf59603746cb09a25063ead6634b0fa13edbaa67210f89",
      "segments": [
       {
        "who": "S",
@@ -13875,11 +14794,14 @@
     "voice": "male"
    },
    "speech": "Last spring, I made a birdhouse with my father. We put it on a tree in our garden. For two weeks, no birds came. Then my father found the reason. A cat often came to that tree. So he moved the birdhouse to the tree in front of my window. Three days later, two small birds came. They made a nest and had four babies. Every morning, I watched them from my window. I wrote about them in my diary. In June, the babies flew away. I hope they will come back next year. Thank you.",
+   "speech_ja": "去年の春、わたしは父と一緒に巣箱を作りました。わたしたちは庭の木にそれを置きました。2週間、鳥は1羽も来ませんでした。そのあと父が理由を見つけました。その木に猫がよく来ていたのです。そこで父はわたしの窓の前の木に巣箱を移しました。3日後、2羽の小さな鳥がやって来ました。巣を作って4羽のひなが生まれました。毎朝、わたしは窓から鳥たちを見守りました。日記に鳥たちのことを書きました。6月にひなたちは飛び立っていきました。来年また戻ってきてくれることを願っています。ありがとうございました。",
    "questions": [
     {
      "no": 1,
      "q": "How many babies did the birds have?",
+     "q_ja": "その鳥たちには何羽のひなが生まれましたか。",
      "frame": "They had ( ① ) babies.",
+     "frame_ja": "ひなは( ① )羽いました。",
      "blanks": [
       {
        "answer": "four",
@@ -13893,7 +14815,9 @@
     {
      "no": 2,
      "q": "When did Kenta make the birdhouse, and when did the babies fly away?",
+     "q_ja": "健太はいつ巣箱を作り、ひなはいつ飛び立ちましたか。",
      "frame": "He made it last ( ① ). The babies flew away in ( ② ).",
+     "frame_ja": "彼はこの前の( ① )に作りました。ひなたちは( ② )に飛び立ちました。",
      "blanks": [
       {
        "answer": "spring",
@@ -13912,7 +14836,9 @@
     {
      "no": 3,
      "q": "Why didn't birds come to the birdhouse at first?",
+     "q_ja": "なぜ最初は巣箱に鳥が来なかったのですか。",
      "frame": "Because ( ① ).",
+     "frame_ja": "( ① )からです。",
      "blanks": [
       {
        "answer": "a cat often came",
@@ -13943,6 +14869,7 @@
      "file": "audio/sz2-036_q.m4a",
      "sec": 24.29,
      "bytes": 100769,
+     "sha256": "10f0695a247829d8a3422af95bf142e58096a3aaa6ec2608c7ed9d5845c3e7bf",
      "segments": [
       {
        "who": "N",
@@ -13971,6 +14898,7 @@
      "file": "audio/sz2-036_speech.m4a",
      "sec": 57.857,
      "bytes": 265516,
+     "sha256": "367507f7bf0bd3fdccb6bc31d880b8d3e8b9d6ac7a1aa7a9eec1bc3a4b025d2c",
      "segments": [
       {
        "who": "S",
@@ -13991,11 +14919,14 @@
     "voice": "female"
    },
    "speech": "My grandmother has a tea farm in Shizuoka. Every May, I help her pick the new tea leaves. This year, my friend Lucy from Australia came with me. It was her first time on a tea farm. We picked leaves for three hours. We wore big hats, because it was very sunny. After that, my grandmother made green tea for us. Lucy said it was sweet. I was surprised to hear that. Before she went home, she bought some tea for her family. Now I want to tell more people about Shizuoka tea. Thank you.",
+   "speech_ja": "わたしの祖母は静岡で茶畑を持っています。毎年5月、わたしは祖母が新茶の茶葉を摘むのを手伝います。今年、オーストラリアからの友だちのルーシーがわたしと一緒に行きました。彼女にとって茶畑は初めてでした。わたしたちは3時間茶葉を摘みました。とても日差しが強かったので、大きな帽子をかぶりました。そのあと、祖母がわたしたちに緑茶を入れてくれました。ルーシーはそれが甘いと言いました。それを聞いてわたしは驚きました。家に帰る前、彼女は自分の家族のためにお茶を買いました。今では、わたしは静岡茶についてもっと多くの人に伝えたいと思っています。ありがとうございました。",
    "questions": [
     {
      "no": 1,
      "q": "In which month does Rina help her grandmother?",
+     "q_ja": "里奈は何月に祖母を手伝いますか。",
      "frame": "She helps her every ( ① ).",
+     "frame_ja": "彼女は毎年( ① )月に祖母を手伝います。",
      "blanks": [
       {
        "answer": "May",
@@ -14008,7 +14939,9 @@
     {
      "no": 2,
      "q": "Where was Lucy from, and how many hours did they pick leaves?",
+     "q_ja": "ルーシーはどこ出身で、何時間茶葉を摘みましたか。",
      "frame": "She was from ( ① ). They picked leaves for ( ② ) hours.",
+     "frame_ja": "彼女は( ① )出身でした。彼女たちは( ② )時間茶葉を摘みました。",
      "blanks": [
       {
        "answer": "Australia",
@@ -14028,7 +14961,9 @@
     {
      "no": 3,
      "q": "Why was Rina surprised that day?",
+     "q_ja": "なぜその日、里奈は驚いたのですか。",
      "frame": "Because Lucy ( ① ).",
+     "frame_ja": "ルーシーが( ① )からです。",
      "blanks": [
       {
        "answer": "said it was sweet",
@@ -14060,6 +14995,7 @@
      "file": "audio/sz2-037_q.m4a",
      "sec": 24.201,
      "bytes": 100479,
+     "sha256": "de4eb319900f2be2ccfbba742239a53b66362301f1c9b0551e6f1907423f3417",
      "segments": [
       {
        "who": "N",
@@ -14088,6 +15024,7 @@
      "file": "audio/sz2-037_speech.m4a",
      "sec": 57.311,
      "bytes": 276386,
+     "sha256": "652d5093c67b8bd440d260ac031caa0f56598d90ef7a37f410d9dcd857a8fad4",
      "segments": [
       {
        "who": "S",
@@ -14108,11 +15045,14 @@
     "voice": "male"
    },
    "speech": "In October, our class did an English drama at the school festival. The story was about a brave boy and a big bear. I didn't want to be on the stage. But my teacher chose me for the main role, because I had a loud voice. We practiced after school for a month. I often forgot the words. My friend Ken helped me every day. On the day of the festival, the gym was full of people. I was nervous, but I said all my words. Everyone clapped for a long time. Now I like speaking in front of people. Thank you.",
+   "speech_ja": "10月に、わたしたちのクラスは文化祭で英語劇をしました。物語は勇敢な男の子と大きなクマについてでした。わたしはステージに立ちたくありませんでした。でもわたしの声が大きかったので、先生はわたしを主役に選びました。わたしたちは1か月間放課後に練習しました。わたしはよくせりふを忘れてしまいました。友だちの健が毎日わたしを助けてくれました。文化祭の当日、体育館は人でいっぱいでした。わたしは緊張しましたが、自分のせりふをすべて言えました。みんな長い間拍手してくれました。今では人前で話すことが好きになりました。ありがとうございました。",
    "questions": [
     {
      "no": 1,
      "q": "When did Sota's class do the drama?",
+     "q_ja": "蒼太のクラスはいつ英語劇をしましたか。",
      "frame": "They did it in ( ① ).",
+     "frame_ja": "彼らは( ① )にやりました。",
      "blanks": [
       {
        "answer": "October",
@@ -14125,7 +15065,9 @@
     {
      "no": 2,
      "q": "Who helped Sota, and what was the story about?",
+     "q_ja": "だれが蒼太を助け、物語は何についてでしたか。",
      "frame": "His friend ( ① ) helped him. The story was about a boy and a big ( ② ).",
+     "frame_ja": "彼の友だちの( ① )が彼を助けました。物語は男の子と大きな( ② )についてでした。",
      "blanks": [
       {
        "answer": "Ken",
@@ -14144,7 +15086,9 @@
     {
      "no": 3,
      "q": "Why did Sota's teacher choose him?",
+     "q_ja": "なぜ蒼太の先生は彼を選んだのですか。",
      "frame": "Because he ( ① ).",
+     "frame_ja": "彼が( ① )からです。",
      "blanks": [
       {
        "answer": "had a loud voice",
@@ -14172,6 +15116,7 @@
      "file": "audio/sz2-038_q.m4a",
      "sec": 21.707,
      "bytes": 84883,
+     "sha256": "291cc4729c3f78745360568cf37f474781cefe81a99716e616b703b7d509a129",
      "segments": [
       {
        "who": "N",
@@ -14200,6 +15145,7 @@
      "file": "audio/sz2-038_speech.m4a",
      "sec": 59.291,
      "bytes": 282000,
+     "sha256": "a99b589b962a7685ea83e0e2de4ac8f06658acd0f57da511d996873f49656cf7",
      "segments": [
       {
        "who": "S",
@@ -14220,11 +15166,14 @@
     "voice": "female"
    },
    "speech": "Last November, my family started a new rule. We don't use our phones at dinner. It started because of my little brother. One night, his phone fell into his soup. Everyone laughed, but my mother was not happy. My father said that we should put our phones in a box at dinner. At first, I didn't like the idea. But now we always put our phones in the box, and we talk a lot more. My grandmother tells us stories about her trip to Canada. My brother talks about his soccer team. I think dinner is more fun now. Thank you for listening.",
+   "speech_ja": "去年の11月、わたしの家族は新しい決まりを始めました。夕食のときにはスマートフォンを使わないというものです。わたしの弟がきっかけで始まりました。ある夜、弟のスマートフォンがスープの中に落ちてしまったのです。みんな笑いましたが、母は喜びませんでした。父は、夕食のときはスマートフォンを箱に入れるべきだと言いました。最初は、わたしはその考えが好きではありませんでした。でも今ではいつもスマートフォンを箱に入れていて、以前よりずっとたくさん話します。祖母はカナダ旅行の話をしてくれます。弟は自分のサッカーチームについて話します。今では夕食がもっと楽しくなったと思います。聞いてくれてありがとうございました。",
    "questions": [
     {
      "no": 1,
      "q": "When did Saki's family start the new rule?",
+     "q_ja": "早紀の家族はいつ新しい決まりを始めましたか。",
      "frame": "They started it last ( ① ).",
+     "frame_ja": "彼らはこの前の( ① )に始めました。",
      "blanks": [
       {
        "answer": "November",
@@ -14237,7 +15186,9 @@
     {
      "no": 2,
      "q": "Where do they put their phones, and what does her grandmother talk about?",
+     "q_ja": "家族はどこにスマートフォンを入れ、祖母は何について話しますか。",
      "frame": "They put them in a ( ① ). Her grandmother tells stories about her trip to ( ② ).",
+     "frame_ja": "彼らはそれを( ① )の中に入れます。祖母は( ② )への旅行についての話をします。",
      "blanks": [
       {
        "answer": "box",
@@ -14256,7 +15207,9 @@
     {
      "no": 3,
      "q": "Why did Saki's family start the rule?",
+     "q_ja": "なぜ早紀の家族はその決まりを始めたのですか。",
      "frame": "Because her brother's phone ( ① ).",
+     "frame_ja": "兄か弟のスマートフォンが( ① )からです。",
      "blanks": [
       {
        "answer": "fell into his soup",
@@ -14281,6 +15234,7 @@
      "file": "audio/sz2-039_q.m4a",
      "sec": 23.939,
      "bytes": 98852,
+     "sha256": "d80a81a07f7e65e504f071c939d8e813271635eec87aef9fdc907bf5e9eacc60",
      "segments": [
       {
        "who": "N",
@@ -14309,6 +15263,7 @@
      "file": "audio/sz2-039_speech.m4a",
      "sec": 60.073,
      "bytes": 291662,
+     "sha256": "25714816909f72a38469dcad39b7a2cdce30860aec4aa519fc139e453d111e6a",
      "segments": [
       {
        "who": "S",
@@ -14329,11 +15284,14 @@
     "voice": "male"
    },
    "speech": "I have a pen friend in Australia. His name is Tom, and he is fourteen. We write letters to each other every month. In January, I sent him a Japanese fan. Tom liked it very much. He used it every day, because it was summer there. In his next letter, he had big news. Next summer, he is going to come to Japan with his family. They are coming, because his father has some work in Tokyo. Tom will stay in Japan for two weeks. I want to take him to Mt. Fuji. Thank you.",
+   "speech_ja": "わたしにはオーストラリアに文通相手の友だちがいます。彼の名前はトムで、14歳です。わたしたちは毎月お互いに手紙を書きます。1月に、わたしは彼に日本の扇子を送りました。トムはそれをとても気に入りました。向こうは夏だったので、毎日使っていました。次の手紙に、大きなニュースが書いてありました。次の夏、彼は家族と一緒に日本に来る予定です。お父さんに東京で仕事があるからです。トムは日本に2週間滞在する予定です。わたしは彼を富士山に連れて行きたいです。ありがとうございました。",
    "questions": [
     {
      "no": 1,
      "q": "How old is Riku's pen friend?",
+     "q_ja": "陸の文通相手の友だちは何歳ですか。",
      "frame": "He is ( ① ) years old.",
+     "frame_ja": "彼は( ① )歳です。",
      "blanks": [
       {
        "answer": "fourteen",
@@ -14347,7 +15305,9 @@
     {
      "no": 2,
      "q": "How often do they write letters, and what did Riku send in January?",
+     "q_ja": "どのくらいの頻度で手紙を書き、陸は1月に何を送りましたか。",
      "frame": "They write every ( ① ). He sent Tom a Japanese ( ② ).",
+     "frame_ja": "彼らは毎( ① )書いています。彼はトムに日本の( ② )を送りました。",
      "blanks": [
       {
        "answer": "month",
@@ -14366,7 +15326,9 @@
     {
      "no": 3,
      "q": "Why is Tom coming to Japan next summer?",
+     "q_ja": "なぜトムは次の夏に日本へ来るのですか。",
      "frame": "Because Tom's father ( ① ).",
+     "frame_ja": "トムのお父さんが( ① )からです。",
      "blanks": [
       {
        "answer": "has some work in Tokyo",
@@ -14395,6 +15357,7 @@
      "file": "audio/sz2-040_q.m4a",
      "sec": 24.453,
      "bytes": 101825,
+     "sha256": "f8af86e9217657a6fb690278d9df1a8796a32adcfecfd3a298faac208ad229eb",
      "segments": [
       {
        "who": "N",
@@ -14423,6 +15386,7 @@
      "file": "audio/sz2-040_speech.m4a",
      "sec": 57.271,
      "bytes": 269287,
+     "sha256": "36f44058df15776df90f6b9a8802610126e7ee663414db4150263b548b1bbcb5",
      "segments": [
       {
        "who": "S",

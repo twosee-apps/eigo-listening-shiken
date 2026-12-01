@@ -17,7 +17,7 @@ button:disabled{opacity:.45;cursor:default}
 
 #app{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;
   padding:calc(12px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(var(--tab) + 24px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-/* 下の余白＝プレイヤーの実際の高さ（app.js が --plh に入れる・safe-area を含む）＋16px。決め打ちの 132px だと練習のプレイヤー（約180〜190px）に下が隠れた */
+/* 下の余白＝プレイヤーの実際の高さ（app.js が --plh に入れる・safe-area を含む）＋16px */
 #app.noTab{padding-bottom:max(calc(var(--plh, 132px) + 16px), calc(16px + env(safe-area-inset-bottom)))}
 .lab{font:600 11px/1 var(--m);letter-spacing:.12em;color:var(--sub);text-transform:uppercase}
 h1{font-size:28px;line-height:1.25;margin:4px 0 0;font-weight:800}
@@ -166,7 +166,22 @@ h2{font-size:17px;margin:0;font-weight:700}
 .ln.now .w{color:var(--ac)}
 .ln.q{color:var(--sub)}
 .ln.past{color:var(--sub);opacity:.6}
-.lyrics .ln{font-size:18px}
+.lyrics .ln{font-size:18px;border-left:4px solid transparent;transition:background .2s,color .2s}
+/* ②〜④＝いま（これから）読む文は、背景と左の帯と文字の色で目立たせる */
+.lyrics .ln.now{background:color-mix(in srgb,var(--ac) 16%,var(--s2));border-left-color:var(--ac)}
+.lyrics .ln.now .en{color:var(--ac);font-weight:700}
+.lyrics .ln .en{display:block}
+.lyrics .ln .jl{display:block;font-size:14px;line-height:1.6;color:var(--sub);margin-top:2px}
+.lyrics .ln.now .jl{color:var(--t)}
+.segs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg{border:1px solid var(--line);background:var(--s);border-radius:12px;padding:8px 4px;font-size:12px;line-height:1.4;min-height:52px}
+.seg.on{background:var(--ac);color:var(--ac-ink);border-color:var(--ac);font-weight:700}
+.togs{display:flex;flex-wrap:wrap;gap:8px}
+.tog{height:38px;border-radius:19px;border:1px solid var(--line);background:var(--s2);font-size:13px;padding:0 14px}
+.tog.on{border-color:var(--ac);color:var(--ac);font-weight:700}
+.steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.steps li{display:flex;flex-direction:column;gap:2px;background:var(--s);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.steps .sub{font-size:13px;line-height:1.6}
 .textlist .rbtn{width:100%;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;min-height:44px}
 .ja{font-size:15px;line-height:1.75}
 .small{font-size:12.5px;color:var(--sub);line-height:1.6}
@@ -178,7 +193,7 @@ h2{font-size:17px;margin:0;font-weight:700}
 .colors button{width:48px;height:48px;border-radius:50%;border:3px solid transparent}
 .colors button[aria-pressed="true"]{border-color:var(--t)}
 textarea{width:100%;min-height:120px;background:var(--bg);color:var(--t);border:1px solid var(--line);border-radius:12px;padding:10px;font:16px/1.5 var(--m)}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--tab) + 20px + env(safe-area-inset-bottom));background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:10px 16px;font-size:14px;z-index:30;max-width:90vw}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--tab) + 20px + env(safe-area-inset-bottom));background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:10px 16px;font-size:14px;z-index:30;max-width:90vw;pointer-events:none}
 
 /* ご意見・不具合の報告（種類のチップは折り返す・押したチップはアクセントの縁） */
 .fbk{display:flex;flex-wrap:wrap;gap:8px}
@@ -191,3 +206,17 @@ textarea{width:100%;min-height:120px;background:var(--bg);color:var(--t);border:
 .fbi .btn{flex:none}
 /* 問題の画面（タブが無く下にプレイヤー）では、知らせをプレイヤーの上に出す（送った結果がプレイヤーに重ならないように） */
 body:has(#app.noTab) .toast{bottom:calc(var(--plh,132px) + 12px)}
+
+/* 単一操作権ロック（閲覧モードバナー） */
+.robar{background:var(--s2);border:1px solid var(--ng);border-radius:14px;padding:12px 14px;margin-bottom:12px;display:flex;flex-direction:column;gap:8px}
+.robar.err{border-color:var(--ng)}
+.robar b{color:var(--ng);font-size:14px}
+
+/* 和訳表示（練習のみ・Q2） */
+.jaBar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.jaBox{background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.jaSub{font-size:13.5px;line-height:1.6;color:#C6CCD6;margin-top:2px}
+.jaLine{font-size:14.5px;line-height:1.65;padding:4px 0;border-bottom:1px solid var(--line)}
+.jaLine:last-child{border-bottom:0}
+.jaLine .w{display:inline-block;min-width:64px;font:600 12px var(--m);color:var(--sub);margin-right:6px}
+.self .btn[aria-pressed="true"]{background:var(--ac);color:var(--ac-ink);border-color:var(--ac);font-weight:700}
