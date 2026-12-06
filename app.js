@@ -1,7 +1,7 @@
 // 英語リスニング 第1弾の本体（全体設計 v3 §2・§5・§6・型の仕様 §4-2・§5）。
 // 素の JS（ビルドなし）。audio 要素1つを使い回し、検証済みの音声を Blob で流す。
 "use strict";
-const APP_VER = "5963077ec9";
+const APP_VER = "6df93d4052";
 const KEY = "eigo-listening-v1";
 const DB_NAME = "eigo-listening-db";
 const DB_VER = 1;
@@ -301,7 +301,8 @@ function sanitizeState(rawObj, rawText) {
     return blank();
   }
 }
-function sanitizeForWrite(rawObj, rawText) {
+// bakFromObj＝所有を確かめた書き込みの経路だけ true（見るだけのタブの表示用では元のオブジェクトから控えを書かない＝Sol 12-05 高1・L4）
+function sanitizeForWrite(rawObj, rawText, bakFromObj = false) {
   const b = blank();
   {
     // 形の違う記録（根が非オブジェクト・v≠1）から空を作らない＝書き込みの経路は例外で止める。空から作るのは legacyInitState の「旧キーが無い」ときだけ
@@ -310,7 +311,11 @@ function sanitizeForWrite(rawObj, rawText) {
     let cut = 0;
     for (const k of ["settings", "rec", "listen", "exams"]) if (!isObj(s[k])) { s[k] = b[k]; cut++; }
     for (const k of ["flow", "reports", "ansDone"]) if (!Array.isArray(s[k])) { s[k] = b[k]; cut++; }
-    for (const [id, r] of Object.entries(s.rec)) { if (!isNonEmptyStr(id) || badRec(r)) { delete s.rec[id]; cut++; } }
+    for (const [id, r] of Object.entries(s.rec)) {
+      // 苦手の箱（box）だけが壊れた1問は、箱から出すだけで履歴は残す（Sol 12-02 S1＝ふつうの保存で履歴ごと消えていた）
+      if (isNonEmptyStr(id) && isObj(r) && badRec(r) === "box") { delete r.box; cut++; }
+      if (!isNonEmptyStr(id) || badRec(r)) { delete s.rec[id]; cut++; }
+    }
     for (const [k, v] of Object.entries(s.listen)) { if (!isYmd(k) || !isNum(v) || v < 0) { delete s.listen[k]; cut++; } }
     s.flow = s.flow.filter(x => isNonEmptyStr(x));
     s.ansDone = s.ansDone.filter(x => isNonEmptyStr(x)).slice(-40);
@@ -331,7 +336,8 @@ function sanitizeForWrite(rawObj, rawText) {
     s.reports = fbFixAll(s.reports);
     if (!isObj(s.pack) || typeof s.pack.cache !== "string") s.pack = null;
     if (!isNum(s.rev) || s.rev < 1) s.rev = 1;
-    if (cut && rawText) try { if (!localStorage.getItem(KEY + "-bak")) localStorage.setItem(KEY + "-bak", rawText); } catch (_) {}
+    // 何かを外したときは元の記録の控えを1つ残す。IndexedDB の書き込みの経路（rawText が無い）では元のオブジェクトから作る（Sol 12-02 S1）
+    if (cut && (rawText || bakFromObj)) try { if (!localStorage.getItem(KEY + "-bak")) localStorage.setItem(KEY + "-bak", rawText || JSON.stringify(rawObj)); } catch (_) {}
     return s;
   }
 }
@@ -430,7 +436,7 @@ async function claimDeadOwner(otherId) {
       return await queuedTx("readwrite", async store => {
         const latest = await idbGet(store, MAIN_KEY);
         if (!latest || latest.owner) return latest;
-        const next = sanitizeForWrite(latest);
+        const next = sanitizeForWrite(latest, null, true);
         next.owner = TAB_ID; next.ownerAt = Date.now(); next.rev = (latest.rev || 0) + 1;
         await idbPut(store, next, MAIN_KEY);
         return next;
@@ -443,7 +449,7 @@ async function claimDeadOwner(otherId) {
       return queuedTx("readwrite", async store => {
         const latest = await idbGet(store, MAIN_KEY);
         if (!latest || latest.owner !== otherId) return latest;
-        const next = sanitizeForWrite(latest);
+        const next = sanitizeForWrite(latest, null, true);
         next.owner = TAB_ID;
         next.ownerAt = Date.now();
         next.rev = (latest.rev || 0) + 1;
@@ -592,7 +598,7 @@ async function commitStateInner(mutator, opts) {
         outcome = { ok: false, reason: "lost_owner", cur };
         return null;
       }
-      const next = sanitizeForWrite(cur);
+      const next = sanitizeForWrite(cur, null, true);
       next.owner = TAB_ID;
       next.ownerAt = cur.ownerAt || Date.now();
       next.migratedFromV1 = true;
@@ -738,7 +744,7 @@ function syncSaveOnLeave(extraMutator, onCommitted) {
     r.onsuccess = () => {
       const cur = r.result;
       if (!cur || cur.owner !== TAB_ID) return;
-      const next = sanitizeForWrite(cur);
+      const next = sanitizeForWrite(cur, null, true);
       for (const [k, d] of Object.entries(secPatch)) if (isYmd(k) && isNum(d) && d > 0) next.listen[k] = (next.listen[k] || 0) + d;
       if (ratePatch && isNum(ratePatch.rate) && ratePatch.rate > 0) { next.settings.rate = clampRate(ratePatch.rate); next.settings.rateMine = true; }
       if (extraMutator && extraMutator(next) === false && !Object.keys(secPatch).length && !ratePatch) return;

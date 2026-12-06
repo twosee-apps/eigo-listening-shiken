@@ -1,8 +1,8 @@
 {
  "pack": "shizuoka",
  "name": "静岡県 公立高校入試 大問1（放送）",
- "version": "p-cbf85fb6eddc",
- "built": "2026-12-02 02:13",
+ "version": "p-7c795af640f0",
+ "built": "2026-12-06 23:54",
  "note": "台本・設問・図・音声はすべてオリジナル（過去問の文・音声は使わない）。放送の順と秒数は令和8年度の実測（型の仕様 §4-2）。",
  "sources": [
   {
@@ -434,57 +434,57 @@
    "audio": {
     "main": {
      "file": "audio/sz1-002.m4a",
-     "sec": 40.046,
-     "bytes": 207082,
-     "sha256": "f7314b1c61224a24c03f8a378827bff73631ccb95c229f6861a8344032be3388",
+     "sec": 39.819,
+     "bytes": 204929,
+     "sha256": "3ee3c333129b9540afe4d6a647318f9eeff94b798caa1e059dde501bab236fca",
      "segments": [
       {
        "who": "B",
        "kind": "dialog",
        "text": "Yui, what are you looking for?",
        "start": 0.2,
-       "sec": 2.272
+       "sec": 2.274
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "A present for my mother. Her birthday is this Saturday.",
-       "start": 3.122,
-       "sec": 4.654
+       "start": 3.124,
+       "sec": 4.655
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "How about some flowers? There's a flower shop near the station.",
-       "start": 8.427,
-       "sec": 5.457
+       "start": 8.428,
+       "sec": 5.461
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "My father always gives her flowers. I wanted to buy a cake, but my sister is going to make one.",
-       "start": 14.534,
-       "sec": 7.489
+       "start": 14.54,
+       "sec": 7.486
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "Then, how about a cup? She can use it every day.",
-       "start": 22.672,
-       "sec": 4.817
+       "start": 22.676,
+       "sec": 4.82
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "That's a good idea. She drinks tea every morning. I'll buy one.",
-       "start": 28.139,
-       "sec": 5.975
+       "start": 28.146,
+       "sec": 5.742
       },
       {
        "who": "N",
        "kind": "question",
        "text": "What will Yui buy for her mother?",
-       "start": 37.914,
+       "start": 37.688,
        "sec": 1.932
       }
      ]
@@ -586,50 +586,50 @@
    "audio": {
     "main": {
      "file": "audio/sz1-003.m4a",
-     "sec": 33.031,
-     "bytes": 167570,
-     "sha256": "335790490ef19a2216c504ce77291dac8304090a00ff9f7a5e89c0eabdf033ba",
+     "sec": 32.033,
+     "bytes": 162234,
+     "sha256": "e39505c1036e092746ce01c811d7a39809995046762e98f7a4bc35409c188436",
      "segments": [
       {
        "who": "B",
        "kind": "dialog",
        "text": "Riku, which T-shirt do you like? These two have a dog on them.",
        "start": 0.2,
-       "sec": 4.955
+       "sec": 4.954
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "I like dogs, but I want one with a guitar. I started playing it last month.",
-       "start": 5.805,
-       "sec": 6.863
+       "start": 5.804,
+       "sec": 6.862
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "OK. The guitar T-shirts come in black and white.",
-       "start": 13.318,
-       "sec": 4.437
+       "start": 13.317,
+       "sec": 3.65
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "I have many black clothes, so I'll take the white one.",
-       "start": 18.405,
-       "sec": 4.498
+       "start": 17.617,
+       "sec": 4.522
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "Good choice. It'll look nice on you.",
-       "start": 23.553,
-       "sec": 3.425
+       "start": 22.788,
+       "sec": 3.191
       },
       {
        "who": "N",
        "kind": "question",
        "text": "Which T-shirt will Riku buy?",
-       "start": 30.777,
+       "start": 29.779,
        "sec": 2.054
       }
      ]
@@ -726,44 +726,44 @@
    "audio": {
     "main": {
      "file": "audio/sz1-004.m4a",
-     "sec": 30.134,
-     "bytes": 149709,
-     "sha256": "e0aeff1efebf0399fa9c41fa8f9fa54a9a4fcfc3545a3706e356014b4ad46f1c",
+     "sec": 29.832,
+     "bytes": 148573,
+     "sha256": "d92dcaeaf6c5d5d36d5e50b8066c17e49189e90e3ec4fea070a7268dda3a4e99",
      "segments": [
       {
        "who": "B",
        "kind": "dialog",
        "text": "Sakura, let's buy lunch here. I'll get a sandwich. How about you?",
        "start": 0.2,
-       "sec": 6.675
+       "sec": 6.672
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "I want a rice ball. They're my favorite.",
-       "start": 7.525,
-       "sec": 3.566
+       "start": 7.522,
+       "sec": 3.563
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "OK. Do you want milk, too? It's cheap today.",
-       "start": 11.74,
-       "sec": 5.457
+       "start": 11.735,
+       "sec": 5.163
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "I usually drink milk, but today I'll have orange juice. It's very hot.",
-       "start": 17.848,
-       "sec": 6.187
+       "start": 17.549,
+       "sec": 6.186
       },
       {
        "who": "N",
        "kind": "question",
        "text": "What will Sakura have for lunch?",
-       "start": 27.835,
-       "sec": 2.099
+       "start": 27.534,
+       "sec": 2.098
       }
      ]
     }
@@ -869,16 +869,16 @@
    "audio": {
     "main": {
      "file": "audio/sz1-005.m4a",
-     "sec": 35.768,
-     "bytes": 182344,
-     "sha256": "515c3812ee7f3f47ba9587ef1a329e20233b64a36d5722b250a3a79c27878313",
+     "sec": 35.274,
+     "bytes": 179142,
+     "sha256": "574d2277d4a3601cbc82f4a0d9880293826fe629d55b467967f954f0ba7885d6",
      "segments": [
       {
        "who": "B",
        "kind": "dialog",
        "text": "Hana, are these the posters for the school festival?",
        "start": 0.2,
-       "sec": 4.267
+       "sec": 4.266
       },
       {
        "who": "A",
@@ -891,35 +891,35 @@
        "who": "B",
        "kind": "dialog",
        "text": "Is yours the one with Mt. Fuji?",
-       "start": 10.65,
-       "sec": 2.813
+       "start": 10.649,
+       "sec": 2.814
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "No, mine has the sea. I drew it at Numazu.",
        "start": 14.113,
-       "sec": 4.004
+       "sec": 3.584
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "Nice. Did you write the words in Japanese?",
-       "start": 18.767,
-       "sec": 4.344
+       "start": 18.346,
+       "sec": 4.27
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "No, I wrote them in English, because many visitors come from other countries.",
-       "start": 23.76,
+       "start": 23.266,
        "sec": 5.981
       },
       {
        "who": "N",
        "kind": "question",
        "text": "Which poster did Hana make?",
-       "start": 33.541,
+       "start": 33.047,
        "sec": 2.027
       }
      ]
@@ -1239,43 +1239,43 @@
    "audio": {
     "main": {
      "file": "audio/sz1-007.m4a",
-     "sec": 29.11,
-     "bytes": 147422,
-     "sha256": "84e8202ea8ed7bb88ea7e92a6b2566a8b928c13cd173bd29d1da0459a6b621a2",
+     "sec": 28.966,
+     "bytes": 146681,
+     "sha256": "ebfbecfbc02463fd57d196a5673a09a1a66f1ad6903e874a9e86efa6782fbf61",
      "segments": [
       {
        "who": "A",
        "kind": "dialog",
        "text": "Lisa, let's meet in front of the station at nine tomorrow.",
        "start": 0.2,
-       "sec": 4.792
+       "sec": 4.793
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "The station is always crowded on Sunday. How about the library?",
-       "start": 5.642,
-       "sec": 5.421
+       "start": 5.643,
+       "sec": 5.413
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "It's closed on Sundays. Then, let's meet at the park across from the library.",
-       "start": 11.713,
-       "sec": 6.939
+       "start": 11.706,
+       "sec": 6.919
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "OK. See you there at nine.",
-       "start": 19.302,
-       "sec": 2.895
+       "start": 19.275,
+       "sec": 2.778
       },
       {
        "who": "N",
        "kind": "question",
        "text": "Where will Sota and Lisa meet tomorrow?",
-       "start": 25.997,
+       "start": 25.853,
        "sec": 2.913
       }
      ]
@@ -1493,44 +1493,44 @@
    "audio": {
     "main": {
      "file": "audio/sz1-009.m4a",
-     "sec": 31.149,
-     "bytes": 158416,
-     "sha256": "c26a9a5a5377272a0bb9c5607d60a7eeab5dceb58d73b6053054d26a2eea9a78",
+     "sec": 31.117,
+     "bytes": 159111,
+     "sha256": "a86050e5d821e5993f77c107b6ecdcf4de4550bb95bdd41813be57f63d4cc6e7",
      "segments": [
       {
        "who": "B",
        "kind": "dialog",
        "text": "Ken, did you watch the soccer game on TV last Sunday?",
        "start": 0.2,
-       "sec": 4.266
+       "sec": 4.289
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "No. I wanted to, but my mother asked me to clean my room.",
-       "start": 5.116,
-       "sec": 5.914
+       "start": 5.139,
+       "sec": 5.854
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "Oh, really? All day?",
-       "start": 11.68,
-       "sec": 2.643
+       "start": 11.643,
+       "sec": 2.649
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "It took me all morning. In the afternoon, I studied for the test. I didn't have time to play video games.",
-       "start": 14.972,
-       "sec": 9.304
+       "start": 14.942,
+       "sec": 9.303
       },
       {
        "who": "N",
        "kind": "question",
        "text": "What did Ken do on Sunday afternoon?",
-       "start": 28.076,
-       "sec": 2.873
+       "start": 28.045,
+       "sec": 2.871
       }
      ]
     }
@@ -1620,9 +1620,9 @@
    "audio": {
     "main": {
      "file": "audio/sz1-010.m4a",
-     "sec": 31.751,
-     "bytes": 157878,
-     "sha256": "73adada95e374f80aea72d02115dade051bee3148283c81ee7f589641ca567d9",
+     "sec": 31.142,
+     "bytes": 154308,
+     "sha256": "448ba3cb8010008ad4b9a767887e7113bf2de1fcb28af32d75c934160fd18568",
      "segments": [
       {
        "who": "A",
@@ -1636,41 +1636,41 @@
        "kind": "dialog",
        "text": "Sounds good. Shall we go by bike?",
        "start": 4.357,
-       "sec": 3.571
+       "sec": 3.286
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "It's too far. We can take a bus, but the train is faster.",
-       "start": 8.578,
+       "start": 8.292,
        "sec": 5.106
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "The train costs more, right?",
-       "start": 14.334,
+       "start": 14.048,
        "sec": 2.223
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "Yes, but only fifty yen more. Let's take it.",
-       "start": 17.207,
-       "sec": 4.27
+       "start": 16.921,
+       "sec": 4.267
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "OK. I'll meet you at the station.",
-       "start": 22.127,
-       "sec": 3.696
+       "start": 21.838,
+       "sec": 3.376
       },
       {
        "who": "N",
        "kind": "question",
        "text": "How will they go to the museum?",
-       "start": 29.623,
+       "start": 29.014,
        "sec": 1.928
       }
      ]
@@ -1756,50 +1756,50 @@
    "audio": {
     "main": {
      "file": "audio/sz1-011.m4a",
-     "sec": 32.81,
-     "bytes": 166523,
-     "sha256": "78370b52e0753a2072a0dedbc2d796a0020e85588e094f4a2c773a05ae5c0fc8",
+     "sec": 32.662,
+     "bytes": 166262,
+     "sha256": "f310f7562c9445830010a62cfe73dca25bd9ac2fe82a766c91ff3cbeb711cd32",
      "segments": [
       {
        "who": "A",
        "kind": "dialog",
        "text": "Mike, we're having a class party on Friday. What will you bring?",
        "start": 0.2,
-       "sec": 5.051
+       "sec": 5.047
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "I was going to bring some cookies, but Emma is going to bake some.",
-       "start": 5.901,
+       "start": 5.897,
        "sec": 5.395
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "Then how about drinks? We need a lot of them.",
-       "start": 11.945,
-       "sec": 3.874
+       "start": 11.942,
+       "sec": 3.886
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "Kenta will bring drinks. I'll bring a big pizza from the shop near my house.",
-       "start": 16.47,
+       "start": 16.478,
        "sec": 6.454
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "Great. Everyone loves pizza.",
-       "start": 23.573,
-       "sec": 3.242
+       "start": 23.582,
+       "sec": 3.085
       },
       {
        "who": "N",
        "kind": "question",
        "text": "What will Mike bring to the party?",
-       "start": 30.615,
+       "start": 30.467,
        "sec": 1.994
       }
      ]
@@ -1901,9 +1901,9 @@
    "audio": {
     "main": {
      "file": "audio/sz1-012.m4a",
-     "sec": 34.031,
-     "bytes": 174369,
-     "sha256": "f849322151cfe5d305729118fce130fe9587553b9661bc7dd8f6f54c573e0713",
+     "sec": 33.735,
+     "bytes": 173573,
+     "sha256": "09467b1c9674a774185028529992bbb0397716614c8d160b0b2c0ae16434d60e",
      "segments": [
       {
        "who": "B",
@@ -1917,34 +1917,34 @@
        "kind": "dialog",
        "text": "Sure. How about this big black one? You can put many books in it.",
        "start": 6.385,
-       "sec": 7.066
+       "sec": 6.774
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "It's nice, but it's too heavy for me. I want a small one.",
-       "start": 14.101,
-       "sec": 5.167
+       "start": 13.809,
+       "sec": 5.163
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "Then which color do you like, black or brown?",
-       "start": 19.918,
+       "start": 19.622,
        "sec": 3.846
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "My shoes are brown, so I'll take the brown one.",
-       "start": 24.414,
+       "start": 24.118,
        "sec": 3.659
       },
       {
        "who": "N",
        "kind": "question",
        "text": "Which bag will Sarah buy?",
-       "start": 31.873,
+       "start": 31.577,
        "sec": 1.958
       }
      ]
@@ -2057,57 +2057,57 @@
    "audio": {
     "main": {
      "file": "audio/sz1-013.m4a",
-     "sec": 32.258,
-     "bytes": 162662,
-     "sha256": "8e427617c1be5817e41c00878e29339505b993d085c40b5a3b51f6751654c805",
+     "sec": 31.167,
+     "bytes": 156775,
+     "sha256": "1e3f1f400259c9a3b1bd9ee4ebdb2f3b49be4b9d6bb48ee266d99edf4ad61a37",
      "segments": [
       {
        "who": "B",
        "kind": "dialog",
        "text": "Emi, is this a picture of your school festival?",
        "start": 0.2,
-       "sec": 3.952
+       "sec": 3.129
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "Yes. My sister's band played music on the stage.",
-       "start": 4.802,
+       "start": 3.979,
        "sec": 4.652
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "Is she the girl with glasses who is singing?",
-       "start": 10.105,
+       "start": 9.28,
        "sec": 3.389
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "No, that's her friend. My sister is playing an instrument.",
-       "start": 14.143,
-       "sec": 4.907
+       "start": 13.319,
+       "sec": 4.911
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "The piano?",
-       "start": 19.701,
+       "start": 18.88,
        "sec": 1.44
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "No, the guitar. She practices it every night.",
-       "start": 21.791,
-       "sec": 4.262
+       "start": 20.97,
+       "sec": 3.991
       },
       {
        "who": "N",
        "kind": "question",
        "text": "Which person is Emi's sister?",
-       "start": 29.853,
+       "start": 28.761,
        "sec": 2.205
       }
      ]
@@ -2318,43 +2318,43 @@
    "audio": {
     "main": {
      "file": "audio/sz1-014.m4a",
-     "sec": 35.251,
-     "bytes": 179341,
-     "sha256": "f88a07c8cd855d71f59e0754c13db839bfe1f00310434afe257a890439dab2db",
+     "sec": 34.531,
+     "bytes": 176424,
+     "sha256": "8546acdf0f02213566972a17d4e058178e1621d0d4510220db4f8dd5fd1333b3",
      "segments": [
       {
        "who": "B",
        "kind": "dialog",
        "text": "Sota, I want to buy flowers for my host mother. Is there a flower shop near here?",
        "start": 0.2,
-       "sec": 6.478
+       "sec": 6.476
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "Yes. Go straight and turn left at the hospital. It's next to the bank.",
-       "start": 7.328,
-       "sec": 7.042
+       "start": 7.326,
+       "sec": 6.861
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "Next to the bank? I see. Is it open today?",
-       "start": 15.021,
-       "sec": 4.859
+       "start": 14.838,
+       "sec": 4.561
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "Oh, today is Wednesday, so it's closed. There's another one in front of the station. Go there.",
-       "start": 20.53,
-       "sec": 8.594
+       "start": 20.048,
+       "sec": 8.355
       },
       {
        "who": "N",
        "kind": "question",
        "text": "Where will Lucy buy the flowers?",
-       "start": 32.924,
+       "start": 32.203,
        "sec": 2.127
       }
      ]
@@ -2448,9 +2448,9 @@
    "audio": {
     "main": {
      "file": "audio/sz1-015.m4a",
-     "sec": 34.532,
-     "bytes": 177342,
-     "sha256": "5665f6129557e047eb535e5faf23cdd8a9e75f68544c2e655fe91d384042e251",
+     "sec": 34.253,
+     "bytes": 174145,
+     "sha256": "35a11c693c24cae863c5e1d51785f7d9dad9b7964d2e34d5b113e29d60077e91",
      "segments": [
       {
        "who": "B",
@@ -2464,35 +2464,35 @@
        "kind": "dialog",
        "text": "Sounds fun. How about Saturday, the fourteenth?",
        "start": 4.823,
-       "sec": 4.046
+       "sec": 3.771
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "Sorry, I have a soccer game that day. How about the next Saturday?",
-       "start": 9.518,
-       "sec": 5.727
+       "start": 9.244,
+       "sec": 5.722
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "That's the twenty-first. I'm going to visit my grandmother then. Is the day after your game OK?",
-       "start": 15.895,
+       "start": 15.615,
        "sec": 8.0
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "Yes, I'm free on Sunday. Let's go then.",
-       "start": 24.545,
+       "start": 24.265,
        "sec": 4.308
       },
       {
        "who": "N",
        "kind": "question",
        "text": "When will they go to the zoo?",
-       "start": 32.653,
-       "sec": 1.679
+       "start": 32.372,
+       "sec": 1.68
       }
      ]
     }
@@ -2694,51 +2694,51 @@
    "audio": {
     "main": {
      "file": "audio/sz1-017.m4a",
-     "sec": 30.448,
-     "bytes": 153011,
-     "sha256": "2be341b0ed96aef5721e7baa926851ed008af929411f02de71475a3115a125e1",
+     "sec": 29.875,
+     "bytes": 146576,
+     "sha256": "a7c03f7c345048c4dedaaa84d34a3cf7e78f9bd38ee42759307449c181b77367",
      "segments": [
       {
        "who": "B",
        "kind": "dialog",
        "text": "Riku, what's wrong? You look sad.",
        "start": 0.2,
-       "sec": 3.384
+       "sec": 2.99
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "I can't find my watch. My grandfather gave it to me.",
-       "start": 4.234,
+       "start": 3.84,
        "sec": 5.111
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "Did you check your bag?",
-       "start": 9.995,
+       "start": 9.6,
        "sec": 1.631
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "Yes. My pencil case and my cap were in it, but my watch wasn't.",
-       "start": 12.276,
-       "sec": 6.464
+       "start": 11.881,
+       "sec": 6.283
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "Maybe it's in the gym. You took it off before basketball practice.",
-       "start": 19.39,
+       "start": 18.814,
        "sec": 5.229
       },
       {
        "who": "N",
        "kind": "question",
        "text": "What is Riku looking for?",
-       "start": 28.418,
-       "sec": 1.83
+       "start": 27.844,
+       "sec": 1.831
       }
      ]
     }
@@ -2834,44 +2834,44 @@
    "audio": {
     "main": {
      "file": "audio/sz1-018.m4a",
-     "sec": 27.25,
-     "bytes": 136095,
-     "sha256": "b588fc2bb0d5c09218bf1c1da18c6e653ca11978920de0d860987d7026dd3c5f",
+     "sec": 26.964,
+     "bytes": 133847,
+     "sha256": "0c34d7ff3d0488202b356f1b4778425782d5f98585c0d6ca2b150012e5ab5aba",
      "segments": [
       {
        "who": "B",
        "kind": "dialog",
        "text": "Saki, which ice cream do you want? I'll get chocolate in a cup.",
        "start": 0.2,
-       "sec": 5.316
+       "sec": 5.314
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "Chocolate sounds good, but I had chocolate cake yesterday. I'll have vanilla.",
-       "start": 6.166,
-       "sec": 6.42
+       "start": 6.165,
+       "sec": 6.418
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "OK. In a cup, too?",
-       "start": 13.236,
-       "sec": 3.065
+       "start": 13.233,
+       "sec": 2.773
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "No, in a cone, please. It's more fun to eat.",
-       "start": 16.951,
+       "start": 16.656,
        "sec": 4.171
       },
       {
        "who": "N",
        "kind": "question",
        "text": "What ice cream will Saki have?",
-       "start": 24.922,
-       "sec": 2.128
+       "start": 24.626,
+       "sec": 2.138
       }
      ]
     }
@@ -3224,44 +3224,44 @@
    "audio": {
     "main": {
      "file": "audio/sz1-020.m4a",
-     "sec": 32.065,
-     "bytes": 161705,
-     "sha256": "912d226e63644b4d6379f26be29d00e58e23e1616eb0944f8f0163f6de61ee77",
+     "sec": 31.205,
+     "bytes": 157488,
+     "sha256": "191ec875ba2b80d9192dc7e7b8b5d6e066422081c6cc4342ded389b3c4a3486c",
      "segments": [
       {
        "who": "A",
        "kind": "dialog",
        "text": "David, it's almost noon. Shall we eat at the cafe in the library?",
        "start": 0.2,
-       "sec": 5.306
+       "sec": 4.738
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "It's Monday, so it's closed today. How about the hamburger shop across from the station?",
-       "start": 6.156,
+       "start": 5.588,
        "sec": 7.574
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "I ate there yesterday. I want to try the new noodle shop next to the park.",
-       "start": 14.38,
-       "sec": 5.676
+       "start": 13.812,
+       "sec": 5.686
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "Noodles? Sounds good. Let's go there.",
-       "start": 20.706,
-       "sec": 4.806
+       "start": 20.148,
+       "sec": 4.523
       },
       {
        "who": "N",
        "kind": "question",
        "text": "Where will Hana and David eat lunch?",
-       "start": 29.312,
-       "sec": 2.553
+       "start": 28.471,
+       "sec": 2.535
       }
      ]
     }
@@ -3354,9 +3354,9 @@
    "audio": {
     "main": {
      "file": "audio/sz1-021.m4a",
-     "sec": 29.179,
-     "bytes": 146395,
-     "sha256": "c35195e663863334c596db4f31bb45fabb6f9b3efde3c38ca31ebc02b5fe6c1b",
+     "sec": 28.659,
+     "bytes": 144300,
+     "sha256": "df42f108322a697931b7fb5d53c6d44c897f89fe773e2ee6239e88675e972ac6",
      "segments": [
       {
        "who": "B",
@@ -3370,34 +3370,34 @@
        "kind": "dialog",
        "text": "It was, but the hall isn't free that day. So the day changed.",
        "start": 4.97,
-       "sec": 5.679
+       "sec": 5.276
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "To one week later?",
-       "start": 11.299,
+       "start": 10.896,
        "sec": 1.637
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "No, two weeks later. Our teacher told us this morning.",
-       "start": 13.585,
+       "start": 13.183,
        "sec": 5.03
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "OK. I'll come and listen to your speech.",
-       "start": 19.265,
-       "sec": 3.623
+       "start": 18.862,
+       "sec": 3.505
       },
       {
        "who": "N",
        "kind": "question",
        "text": "When is the speech contest now?",
-       "start": 26.688,
+       "start": 26.168,
        "sec": 2.291
       }
      ]
@@ -3740,44 +3740,44 @@
    "audio": {
     "main": {
      "file": "audio/sz1-024.m4a",
-     "sec": 28.576,
-     "bytes": 142262,
-     "sha256": "86ab7f11c7acbac25db09c47d648a47a93964b1739f0325c767082ca0c5a8648",
+     "sec": 28.088,
+     "bytes": 138837,
+     "sha256": "4c5f6194063eed3302d24e68dbaf0eaa7fd8349f97310674d1e77fe4e0cf07b1",
      "segments": [
       {
        "who": "B",
        "kind": "dialog",
        "text": "Ken, which picture is yours? I like the one with a dog playing with a ball.",
        "start": 0.2,
-       "sec": 5.638
+       "sec": 5.211
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "Thanks, but that's Rina's picture. I drew my cat.",
-       "start": 6.489,
-       "sec": 4.61
+       "start": 6.061,
+       "sec": 4.607
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "There are two cat pictures. Is yours the cat playing with a ball?",
-       "start": 11.748,
-       "sec": 4.959
+       "start": 11.318,
+       "sec": 4.958
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "No. Mine is sleeping. She sleeps all day.",
-       "start": 17.357,
-       "sec": 5.164
+       "start": 16.927,
+       "sec": 5.107
       },
       {
        "who": "N",
        "kind": "question",
        "text": "Which picture did Ken draw?",
-       "start": 26.322,
-       "sec": 2.054
+       "start": 25.834,
+       "sec": 2.055
       }
      ]
     }
@@ -4101,44 +4101,44 @@
    "audio": {
     "main": {
      "file": "audio/sz1-026.m4a",
-     "sec": 28.825,
-     "bytes": 144914,
-     "sha256": "97d0121f7472d912fb39ed264efc477da32ce12dc3f1495785d6e0e26191a3e3",
+     "sec": 28.043,
+     "bytes": 141056,
+     "sha256": "796009df782f0882184a4e143237103b28acc1bc3c8649cc8a440b35f50309ab",
      "segments": [
       {
        "who": "B",
        "kind": "dialog",
        "text": "Sakura, where do you live? I want to visit you on Sunday.",
        "start": 0.2,
-       "sec": 5.965
+       "sec": 5.171
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "Do you know the big park? My house is near it.",
-       "start": 6.815,
-       "sec": 4.312
+       "start": 6.021,
+       "sec": 4.322
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "Is it the house across from the park?",
-       "start": 11.777,
+       "start": 10.993,
        "sec": 3.212
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "No, that's my friend's house. Mine is next to the post office, on the corner.",
-       "start": 15.639,
-       "sec": 7.07
+       "start": 14.854,
+       "sec": 7.071
       },
       {
        "who": "N",
        "kind": "question",
        "text": "Which house is Sakura's house?",
-       "start": 26.509,
-       "sec": 2.116
+       "start": 25.725,
+       "sec": 2.118
       }
      ]
     }
@@ -4226,9 +4226,9 @@
    "audio": {
     "main": {
      "file": "audio/sz1-027.m4a",
-     "sec": 29.039,
-     "bytes": 144283,
-     "sha256": "efa59a20c81b1abcd1a818c6de32fd7a9afdefd8f450620743b96cff8fd007e5",
+     "sec": 28.984,
+     "bytes": 144651,
+     "sha256": "bd1805bb543f83e9fecdeb5e64a57a6dbb078bd01e06a9792aa1c27866a783ee",
      "segments": [
       {
        "who": "B",
@@ -4242,27 +4242,27 @@
        "kind": "dialog",
        "text": "No. It's one week before that. It's the first Sunday of the month.",
        "start": 5.982,
-       "sec": 6.696
+       "sec": 6.637
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "Oh, that is soon. I'll come with my host family.",
-       "start": 13.327,
-       "sec": 4.112
+       "start": 13.269,
+       "sec": 4.115
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "Thank you. It starts at two in the afternoon.",
-       "start": 18.09,
-       "sec": 4.559
+       "start": 18.034,
+       "sec": 4.56
       },
       {
        "who": "N",
        "kind": "question",
        "text": "When is Riku's piano concert?",
-       "start": 26.449,
+       "start": 26.394,
        "sec": 2.39
       }
      ]
@@ -4727,9 +4727,9 @@
    "audio": {
     "main": {
      "file": "audio/sz1-031.m4a",
-     "sec": 40.527,
-     "bytes": 210330,
-     "sha256": "8b3d1296a365d1611c38b898b8e72b75e4aa07289fec6afb0bbe6d16dab5c121",
+     "sec": 40.347,
+     "bytes": 210687,
+     "sha256": "39763e3987c8733f7933ca0f6ccdf9f93073439f77de08383ba21f28fb4521e4",
      "segments": [
       {
        "who": "B",
@@ -4743,34 +4743,34 @@
        "kind": "dialog",
        "text": "Yes. Yesterday was my birthday, and my parents gave me a present.",
        "start": 6.386,
-       "sec": 6.784
+       "sec": 6.603
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "Did they give you the new shoes you wanted?",
-       "start": 13.82,
+       "start": 13.639,
        "sec": 2.667
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "No. I got those from my grandmother last month. This time, I got a bike. Now I can ride it to the library.",
-       "start": 17.137,
-       "sec": 11.06
+       "start": 16.956,
+       "sec": 11.061
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "That's great. My birthday is next month, and I want a new book.",
-       "start": 28.847,
+       "start": 28.667,
        "sec": 5.41
       },
       {
        "who": "N",
        "kind": "question",
        "text": "What did Kaito get from his parents?",
-       "start": 38.057,
+       "start": 37.877,
        "sec": 2.27
       }
      ]
@@ -5251,50 +5251,50 @@
    "audio": {
     "main": {
      "file": "audio/sz1-034.m4a",
-     "sec": 42.648,
-     "bytes": 224244,
-     "sha256": "bf7261706453fbbf8f8e9e739b0e24c2f8301688ef6334daded41d97bc4e7d3d",
+     "sec": 42.167,
+     "bytes": 223802,
+     "sha256": "f11d85b8784738599a60d314be966f8ca4ff64e84224a308cf4dde9cd69f4d18",
      "segments": [
       {
        "who": "B",
        "kind": "dialog",
        "text": "Yui, I have to go to the post office and the supermarket. Can you tell me the way?",
        "start": 0.2,
-       "sec": 7.414
+       "sec": 7.404
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "Sure. The supermarket is across from the station. The post office is next to the library.",
-       "start": 8.264,
-       "sec": 7.984
+       "start": 8.254,
+       "sec": 7.832
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "OK. I want to buy some milk, so I'll go to the supermarket first.",
-       "start": 16.898,
-       "sec": 6.748
+       "start": 16.737,
+       "sec": 6.451
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "Then buy the milk last. The post office closes at five, and it's already after four.",
-       "start": 24.296,
+       "start": 23.838,
        "sec": 7.068
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "You're right. I'll go to the post office first, then.",
-       "start": 32.013,
-       "sec": 4.929
+       "start": 31.556,
+       "sec": 4.906
       },
       {
        "who": "N",
        "kind": "question",
        "text": "Where will Tom go first?",
-       "start": 40.743,
+       "start": 40.261,
        "sec": 1.705
       }
      ]
@@ -5388,51 +5388,51 @@
    "audio": {
     "main": {
      "file": "audio/sz1-035.m4a",
-     "sec": 37.201,
-     "bytes": 188867,
-     "sha256": "0305bfcf1362cd6c9a9ad40069b0ba1ae0be01a17ffb73e37d61cf6e23e72223",
+     "sec": 36.696,
+     "bytes": 185713,
+     "sha256": "c76bd603161e42678fc9d00fbfd73b0562e54b89fff616bbf9e8a50825ddedb6",
      "segments": [
       {
        "who": "B",
        "kind": "dialog",
        "text": "Haruto, I'm going to have a birthday party. Can you come?",
        "start": 0.2,
-       "sec": 4.908
+       "sec": 4.905
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "Of course. When is it? Your birthday is September tenth, right?",
-       "start": 5.758,
-       "sec": 6.688
+       "start": 5.755,
+       "sec": 6.686
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "Yes, but that's a Wednesday. So the party will be on the Saturday before my birthday.",
-       "start": 13.096,
-       "sec": 6.655
+       "start": 13.091,
+       "sec": 6.654
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "The sixth? I have a tennis game that day.",
-       "start": 20.402,
-       "sec": 4.092
+       "start": 20.395,
+       "sec": 3.862
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "Don't worry. It's in the evening. Your game will be over by then.",
-       "start": 25.144,
-       "sec": 5.71
+       "start": 24.907,
+       "sec": 5.439
       },
       {
        "who": "N",
        "kind": "question",
        "text": "When is Lisa's birthday party?",
-       "start": 34.654,
-       "sec": 2.347
+       "start": 34.146,
+       "sec": 2.35
       }
      ]
     }
@@ -5512,9 +5512,9 @@
    "audio": {
     "main": {
      "file": "audio/sz1-036.m4a",
-     "sec": 29.8,
-     "bytes": 149526,
-     "sha256": "ad50876693278a2521309619e6bbec36d5ca053c13738277fe19490e0bf60893",
+     "sec": 29.617,
+     "bytes": 147450,
+     "sha256": "35413dd8bdf04e985aa3e6629f9da670fa673a940be0d8980ecc766edcfae7e3",
      "segments": [
       {
        "who": "A",
@@ -5528,27 +5528,27 @@
        "kind": "dialog",
        "text": "Sorry. I was washing the dishes then. My host mother was sick, so I helped her.",
        "start": 4.417,
-       "sec": 7.983
+       "sec": 7.806
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "That's kind of you. I wanted to ask about our math homework.",
-       "start": 13.051,
+       "start": 12.873,
        "sec": 4.583
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "I did it before dinner. I can show it to you after school.",
-       "start": 18.283,
-       "sec": 5.114
+       "start": 18.106,
+       "sec": 5.109
       },
       {
        "who": "N",
        "kind": "question",
        "text": "What was Ben doing when Mei called him?",
-       "start": 27.197,
+       "start": 27.014,
        "sec": 2.403
       }
      ]
@@ -5634,50 +5634,50 @@
    "audio": {
     "main": {
      "file": "audio/sz1-037.m4a",
-     "sec": 34.825,
-     "bytes": 177972,
-     "sha256": "1cc28e6722b0f313108e227642c5059ee806b2dbe539127738b4e274d73dd0f4",
+     "sec": 34.822,
+     "bytes": 179677,
+     "sha256": "414ecfcbed4b55d78cc5faf8ec8cb8d13b1924a6cca485e9ed559f278df05cef",
      "segments": [
       {
        "who": "A",
        "kind": "dialog",
        "text": "Sarah, I hear you want to get a pet. A dog?",
        "start": 0.2,
-       "sec": 4.166
+       "sec": 3.921
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "I like dogs, but my house is too small for one.",
-       "start": 5.016,
-       "sec": 3.827
+       "start": 4.771,
+       "sec": 3.877
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "How about a cat? My cat is easy to take care of.",
-       "start": 9.493,
+       "start": 9.297,
        "sec": 4.944
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "My father doesn't like cats, so I want a rabbit. It's small and quiet.",
-       "start": 15.087,
-       "sec": 5.665
+       "start": 14.891,
+       "sec": 5.736
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "Good idea. My cousin has two rabbits, and you can visit her house to see them.",
-       "start": 21.401,
-       "sec": 7.284
+       "start": 21.277,
+       "sec": 7.406
       },
       {
        "who": "N",
        "kind": "question",
        "text": "What pet does Sarah want to get?",
-       "start": 32.486,
+       "start": 32.483,
        "sec": 2.139
       }
      ]
@@ -5785,8 +5785,8 @@
     "main": {
      "file": "audio/sz1-038.m4a",
      "sec": 40.572,
-     "bytes": 214683,
-     "sha256": "a9c611392f0e76a57314ceb00c491cf04bdb37543a7e383192534eb8e4bb7f33",
+     "bytes": 213896,
+     "sha256": "4343f55d8f311a7ebcc9802843e83fbf4729c8677729de04c8dde8f0595536a9",
      "segments": [
       {
        "who": "B",
@@ -5800,20 +5800,20 @@
        "kind": "dialog",
        "text": "I'm writing a report about stars, so I need a book about space.",
        "start": 3.941,
-       "sec": 4.948
+       "sec": 4.947
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "Here's one in English with beautiful pictures.",
-       "start": 9.539,
+       "start": 9.538,
        "sec": 3.847
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "Thanks, but I have to finish it by Monday. A Japanese book will be faster for me.",
-       "start": 14.037,
+       "start": 14.036,
        "sec": 6.433
       },
       {
@@ -5827,8 +5827,8 @@
        "who": "A",
        "kind": "dialog",
        "text": "Perfect. I'll take it.",
-       "start": 32.043,
-       "sec": 2.606
+       "start": 32.042,
+       "sec": 2.607
       },
       {
        "who": "N",
@@ -6177,9 +6177,9 @@
    "audio": {
     "main": {
      "file": "audio/sz1-040.m4a",
-     "sec": 34.809,
-     "bytes": 180132,
-     "sha256": "b679b660153b705b81a41ee4cc37b0d47653bab4cabdc2a704dd8f82009f3aff",
+     "sec": 34.525,
+     "bytes": 179421,
+     "sha256": "13bf7c274ab14036e3171f29e1572eeb9022c4d906581fdbb5c23f50e6fc1818",
      "segments": [
       {
        "who": "B",
@@ -6207,20 +6207,20 @@
        "kind": "dialog",
        "text": "I'm not hungry yet. How about the elephants? They're near the penguins, so we can walk there before the show.",
        "start": 16.118,
-       "sec": 8.881
+       "sec": 8.88
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "OK. Let's go.",
        "start": 25.648,
-       "sec": 2.729
+       "sec": 2.446
       },
       {
        "who": "N",
        "kind": "question",
        "text": "Where will Rina and David go next?",
-       "start": 32.178,
+       "start": 31.894,
        "sec": 2.431
       }
      ]
@@ -7335,9 +7335,9 @@
    "audio": {
     "main": {
      "file": "audio/sz1-048.m4a",
-     "sec": 29.516,
-     "bytes": 151103,
-     "sha256": "a9fea2ac9d8ba7e27b28e0745a9619318d0871713492458f9becfff0f4fa9078",
+     "sec": 28.626,
+     "bytes": 146668,
+     "sha256": "54144f99076db858ca4dc1a6eeb2331d6500c4ae0dbaae91788bc2c585c6825f",
      "segments": [
       {
        "who": "A",
@@ -7357,22 +7357,22 @@
        "who": "A",
        "kind": "dialog",
        "text": "Do you have volleyball practice tomorrow, too?",
-       "start": 13.709,
+       "start": 13.71,
        "sec": 3.618
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "No. Our coach is away this week, so there's no practice.",
-       "start": 17.977,
-       "sec": 4.954
+       "start": 17.978,
+       "sec": 4.069
       },
       {
        "who": "N",
        "kind": "question",
        "text": "What will Lucy do after school today?",
-       "start": 26.731,
-       "sec": 2.585
+       "start": 25.846,
+       "sec": 2.58
       }
      ]
     }
@@ -7602,9 +7602,9 @@
    "audio": {
     "main": {
      "file": "audio/sz1-050.m4a",
-     "sec": 33.232,
-     "bytes": 167100,
-     "sha256": "2a50cfd39e0aebb72df9251dfed64d834ffe732541c56ee60883ea7e5bac2093",
+     "sec": 32.937,
+     "bytes": 166031,
+     "sha256": "03f510ffdb131afe268fb537b83f5cc9c500306c50713d2a5b7f3ecbd2c7efe1",
      "segments": [
       {
        "who": "B",
@@ -7618,34 +7618,34 @@
        "kind": "dialog",
        "text": "Good idea. How about this small strawberry cake?",
        "start": 7.372,
-       "sec": 4.643
+       "sec": 4.645
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "He told me he likes chocolate the best. Let's get a chocolate cake.",
-       "start": 12.665,
-       "sec": 5.222
+       "start": 12.667,
+       "sec": 5.223
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "OK. A small one isn't enough for our class. Let's get a big one.",
-       "start": 18.537,
-       "sec": 6.978
+       "start": 18.54,
+       "sec": 6.68
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "Then let's buy it.",
-       "start": 26.164,
-       "sec": 1.44
+       "start": 25.87,
+       "sec": 1.439
       },
       {
        "who": "N",
        "kind": "question",
        "text": "Which cake will they buy?",
-       "start": 31.404,
+       "start": 31.109,
        "sec": 1.628
       }
      ]
@@ -7995,9 +7995,9 @@
    "audio": {
     "main": {
      "file": "audio/sz1-052.m4a",
-     "sec": 34.812,
-     "bytes": 177723,
-     "sha256": "8fa62e6495b578eff1ca6fae377241e3281b5697083bdef720ef3edaf9d7b88f",
+     "sec": 34.212,
+     "bytes": 172834,
+     "sha256": "45ed6724f73b02f040c00e183c7dcf422799fc97c94d3dc98c4570b17e3ee17e",
      "segments": [
       {
        "who": "B",
@@ -8011,27 +8011,27 @@
        "kind": "dialog",
        "text": "Yes. Go out of the station and walk to the bank. It's across from the bank.",
        "start": 5.955,
-       "sec": 7.196
+       "sec": 7.032
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "Across from the bank? I think there's a coffee shop there. I had lunch there yesterday.",
-       "start": 13.801,
-       "sec": 6.815
+       "start": 13.637,
+       "sec": 6.582
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "Oh, you're right. Sorry. The bookstore is next to the bank, not across from it.",
-       "start": 21.266,
-       "sec": 7.786
+       "start": 20.869,
+       "sec": 7.582
       },
       {
        "who": "N",
        "kind": "question",
        "text": "Where is the new bookstore?",
-       "start": 32.852,
+       "start": 32.251,
        "sec": 1.76
       }
      ]
@@ -8120,9 +8120,9 @@
    "audio": {
     "main": {
      "file": "audio/sz1-053.m4a",
-     "sec": 34.246,
-     "bytes": 177492,
-     "sha256": "394d110ddf6b7ed2c4fd3f01eb00b880b7678ee0a410dd7169dd8c6534b7bef8",
+     "sec": 33.944,
+     "bytes": 175189,
+     "sha256": "3a62574c17afb507478246759f834cee41567b740e1b63ba5041b2c25b97e505",
      "segments": [
       {
        "who": "B",
@@ -8136,28 +8136,28 @@
        "kind": "dialog",
        "text": "That was the plan, but it's going to rain that day. So we'll do it on another day.",
        "start": 5.447,
-       "sec": 7.632
+       "sec": 7.633
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "You mean the next day? The fourth?",
-       "start": 13.728,
-       "sec": 3.359
+       "start": 13.729,
+       "sec": 3.049
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "No, the fourth is a Sunday. We'll do it on Saturday, one week after the third. I hope it will be sunny.",
-       "start": 17.737,
-       "sec": 10.338
+       "start": 17.429,
+       "sec": 10.346
       },
       {
        "who": "N",
        "kind": "question",
        "text": "When will the class clean the beach?",
-       "start": 31.875,
-       "sec": 2.171
+       "start": 31.575,
+       "sec": 2.169
       }
      ]
     }
@@ -8509,58 +8509,58 @@
    "audio": {
     "main": {
      "file": "audio/sz1-056.m4a",
-     "sec": 38.373,
-     "bytes": 199897,
-     "sha256": "7761d554810dc8f6ebd98d3823762c498bc81afc5a3433d46f8acfc473ef6f8b",
+     "sec": 37.256,
+     "bytes": 193467,
+     "sha256": "6b96716f75f6175723b16970b3f9ab8d23c7660294404e78343717e0531356d1",
      "segments": [
       {
        "who": "B",
        "kind": "dialog",
        "text": "Mei, which lunch box are you going to buy?",
        "start": 0.2,
-       "sec": 3.792
+       "sec": 3.784
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "I want a big one. I play tennis after school, so I get very hungry.",
-       "start": 4.642,
-       "sec": 6.704
+       "start": 4.634,
+       "sec": 6.199
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "How about this pink one? It's big and cute.",
-       "start": 11.996,
+       "start": 11.483,
        "sec": 4.756
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "It is cute, but my sister has the same one. I'll buy a green one.",
-       "start": 17.402,
-       "sec": 6.034
+       "start": 16.889,
+       "sec": 6.029
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "There are two green ones, a big one and a small one.",
-       "start": 24.086,
-       "sec": 5.024
+       "start": 23.568,
+       "sec": 5.021
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "I'll take the big one, of course.",
-       "start": 29.759,
+       "start": 29.239,
        "sec": 2.447
       },
       {
        "who": "N",
        "kind": "question",
        "text": "Which lunch box will Mei buy?",
-       "start": 36.006,
-       "sec": 2.166
+       "start": 35.486,
+       "sec": 1.57
       }
      ]
     }
@@ -9010,43 +9010,43 @@
    "audio": {
     "main": {
      "file": "audio/sz1-059.m4a",
-     "sec": 31.079,
-     "bytes": 157685,
-     "sha256": "e3808bf55031ca8889b2ff03e01a8e6c17745092baa4a186341bbb18eb4f6288",
+     "sec": 31.087,
+     "bytes": 158630,
+     "sha256": "c9cd703500ee5136048a6e209d93239bc3af30d82c56f3a2f7be9b573cffb59d",
      "segments": [
       {
        "who": "A",
        "kind": "dialog",
        "text": "Lucy, your parents are coming to Japan this summer, right?",
        "start": 0.2,
-       "sec": 4.797
+       "sec": 4.803
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "Yes. They wanted to come before my birthday, August twelfth, but they couldn't get plane tickets.",
-       "start": 5.647,
-       "sec": 7.901
+       "start": 5.653,
+       "sec": 7.902
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "That's too bad. So when will they come?",
-       "start": 14.198,
+       "start": 14.205,
        "sec": 3.793
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "Three days after my birthday. We'll have a late birthday party together.",
-       "start": 18.641,
+       "start": 18.648,
        "sec": 5.754
       },
       {
        "who": "N",
        "kind": "question",
        "text": "When will Lucy's parents come to Japan?",
-       "start": 28.195,
+       "start": 28.203,
        "sec": 2.684
       }
      ]
@@ -9244,9 +9244,9 @@
    "audio": {
     "main": {
      "file": "audio/sz1-061.m4a",
-     "sec": 28.761,
-     "bytes": 144205,
-     "sha256": "a3ec0ff546363953a067ad4029f9f53f8579b96b874f4faf58db7d9e6ab1c97d",
+     "sec": 28.431,
+     "bytes": 142503,
+     "sha256": "b3c0cc35e568a5fafe01592e4bc3038b5ffb148ecc8206766950c5d4c7dc6c09",
      "segments": [
       {
        "who": "B",
@@ -9260,27 +9260,27 @@
        "kind": "dialog",
        "text": "Great. Then I'll bring some cookies.",
        "start": 6.763,
-       "sec": 3.692
+       "sec": 3.544
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "Thank you, but Emma said she would bake cookies. Can you buy something to drink?",
-       "start": 11.106,
-       "sec": 5.869
+       "start": 10.957,
+       "sec": 5.87
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "Sure. I'll buy some juice and tea at the store tonight.",
-       "start": 17.624,
-       "sec": 4.933
+       "start": 17.477,
+       "sec": 4.75
       },
       {
        "who": "N",
        "kind": "question",
        "text": "What will Kaito buy for the picnic?",
-       "start": 26.357,
+       "start": 26.027,
        "sec": 2.204
       }
      ]
@@ -9377,9 +9377,9 @@
    "audio": {
     "main": {
      "file": "audio/sz1-062.m4a",
-     "sec": 32.329,
-     "bytes": 168454,
-     "sha256": "548709dd7e4dd180d654673aed25e628a49bee5c5a132c322f4e0407a4e07a91",
+     "sec": 32.206,
+     "bytes": 165772,
+     "sha256": "aa61e2bc5498872b9bd4bfae4a90975853e130a94ea82c85beeea88055d27d64",
      "segments": [
       {
        "who": "A",
@@ -9400,21 +9400,21 @@
        "kind": "dialog",
        "text": "OK. The dolphin show is at ten in the morning and at two in the afternoon.",
        "start": 12.47,
-       "sec": 6.433
+       "sec": 6.302
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "I want to sleep a little on Sunday morning. Let's go to the afternoon show.",
-       "start": 19.552,
-       "sec": 6.542
+       "start": 19.422,
+       "sec": 6.548
       },
       {
        "who": "N",
        "kind": "question",
        "text": "Which show will Nana and Ben see?",
-       "start": 29.895,
-       "sec": 2.235
+       "start": 29.769,
+       "sec": 2.237
       }
      ]
     }
@@ -9781,43 +9781,43 @@
    "audio": {
     "main": {
      "file": "audio/sz1-065.m4a",
-     "sec": 30.667,
-     "bytes": 157610,
-     "sha256": "c82978bb6aa71bc931b256d25cd151f73f94775a09f97a2a7611814a527779c6",
+     "sec": 30.116,
+     "bytes": 154883,
+     "sha256": "8140ff955ec3158d71213027ba68828768801975af3e2e1264f46ffd6331130d",
      "segments": [
       {
        "who": "B",
        "kind": "dialog",
        "text": "Sota, are you going to visit your grandfather in Numazu this month?",
        "start": 0.2,
-       "sec": 4.872
+       "sec": 3.813
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "Yes. His birthday is December twentieth, but he's going on a trip with his friends that day.",
-       "start": 5.722,
-       "sec": 8.679
+       "start": 4.663,
+       "sec": 8.939
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "So will you visit him after his trip?",
-       "start": 15.052,
-       "sec": 2.398
+       "start": 14.252,
+       "sec": 2.469
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "No, I'll go the day before his birthday. I'll take him a cake.",
-       "start": 18.1,
-       "sec": 5.749
+       "start": 17.371,
+       "sec": 5.926
       },
       {
        "who": "N",
        "kind": "question",
        "text": "When will Sota visit his grandfather?",
-       "start": 27.649,
+       "start": 27.097,
        "sec": 2.818
       }
      ]
@@ -9898,44 +9898,44 @@
    "audio": {
     "main": {
      "file": "audio/sz1-066.m4a",
-     "sec": 30.501,
-     "bytes": 159176,
-     "sha256": "3a5ad24b5b755157779751715da0878b7f130da2855484d3aa7bb7974ba8e9ef",
+     "sec": 30.359,
+     "bytes": 157391,
+     "sha256": "d563cdcd8b505130a72ae9fdde43860a9ecabf172ea3cd9b206514186b133c05",
      "segments": [
       {
        "who": "A",
        "kind": "dialog",
        "text": "Emma, do you want to join our study group on Wednesday evenings?",
        "start": 0.2,
-       "sec": 4.838
+       "sec": 4.845
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "I'd like to, but I teach English to small children at the community center then.",
-       "start": 5.688,
+       "start": 5.695,
        "sec": 6.323
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "Wow. Do you do that every week?",
-       "start": 12.661,
-       "sec": 3.589
+       "start": 12.667,
+       "sec": 3.44
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "Yes. I used to take swimming lessons on Wednesdays, but I stopped them last month.",
-       "start": 16.9,
+       "start": 16.757,
        "sec": 6.915
       },
       {
        "who": "N",
        "kind": "question",
        "text": "What does Emma do on Wednesday evenings?",
-       "start": 27.615,
-       "sec": 2.685
+       "start": 27.472,
+       "sec": 2.687
       }
      ]
     }
@@ -10015,43 +10015,43 @@
    "audio": {
     "main": {
      "file": "audio/sz1-067.m4a",
-     "sec": 32.063,
-     "bytes": 163754,
-     "sha256": "ac50eeb64b3fd4f1c171f977ea5179d8502c94f235b71fbd0881ff500ae751de",
+     "sec": 31.11,
+     "bytes": 156550,
+     "sha256": "6ac7e23fa4c7baa92861fab49ce777843786fc702295b63de12025c498abc742",
      "segments": [
       {
        "who": "B",
        "kind": "dialog",
        "text": "Yuki, it's very cold today. I forgot my jacket at home.",
        "start": 0.2,
-       "sec": 5.292
+       "sec": 5.293
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "You can use mine. I have another one in my locker.",
-       "start": 6.142,
-       "sec": 4.881
+       "start": 6.143,
+       "sec": 4.887
       },
       {
        "who": "B",
        "kind": "dialog",
        "text": "Thank you. Can I also use your umbrella? It's raining hard.",
-       "start": 11.673,
+       "start": 11.68,
        "sec": 5.59
       },
       {
        "who": "A",
        "kind": "dialog",
        "text": "Sorry, I have only one umbrella. But Ms. Tanaka has some for students in the teachers' room.",
-       "start": 17.913,
-       "sec": 8.175
+       "start": 17.92,
+       "sec": 7.216
       },
       {
        "who": "N",
        "kind": "question",
        "text": "What will Yuki lend to Lisa?",
-       "start": 29.889,
+       "start": 28.936,
        "sec": 1.974
       }
      ]
@@ -10615,9 +10615,9 @@
    "audio": {
     "q": {
      "file": "audio/sz2-001_q.m4a",
-     "sec": 24.287,
-     "bytes": 100738,
-     "sha256": "a3d7f15d41bc5867598b6d9ee94a5e989e59c88d4384aa42fdb0403f6b675eb3",
+     "sec": 24.29,
+     "bytes": 101451,
+     "sha256": "6ae1ceb59883b8cacc810fd601e523ed83ef5a303a6294e36c428f514f500c2c",
      "segments": [
       {
        "who": "N",
@@ -10638,22 +10638,22 @@
        "kind": "question",
        "text": "Question 3. Why will Yui help her grandmother longer this year?",
        "start": 18.809,
-       "sec": 5.278
+       "sec": 5.282
       }
      ]
     },
     "speech": {
      "file": "audio/sz2-001_speech.m4a",
-     "sec": 59.288,
-     "bytes": 280973,
-     "sha256": "3a39a73b601f1bd1d08e7d33ba7c7d904da2b06c243446f891ee600295fe27b8",
+     "sec": 57.579,
+     "bytes": 268074,
+     "sha256": "031a8cd29099c0a338cc41b7406c3abeb2d51e22ff9352ebded47c4c3341e871",
      "segments": [
       {
        "who": "S",
        "kind": "speech",
        "text": "My grandmother has a tea farm in Shizuoka. Every May, I help her pick tea leaves. Last year, I worked with her for three days. It was hard work under the hot sun. My back hurt every night. But my grandmother never looked tired. She told me that she loves her tea. She wants many people to enjoy it. After that, I made a website for her farm. Now people in other cities buy her tea. Last month, my grandmother hurt her leg. So this year, I will help her for two weeks. Thank you for listening.",
        "start": 0.2,
-       "sec": 58.888
+       "sec": 57.179
       }
      ]
     }
@@ -10858,45 +10858,45 @@
    "audio": {
     "q": {
      "file": "audio/sz2-003_q.m4a",
-     "sec": 21.523,
-     "bytes": 83291,
-     "sha256": "e8fc9d50327e2c9d1f5a4bdd25da5be597bf7f6c7aaacb309e111842f816a9a8",
+     "sec": 21.524,
+     "bytes": 83025,
+     "sha256": "16485f5492bb8808287e147be1490e66bc6d4fb34aa2a16f682db21f339854e7",
      "segments": [
       {
        "who": "N",
        "kind": "question",
        "text": "Question 1. When did Hana join a volunteer group?",
        "start": 0.2,
-       "sec": 4.276
+       "sec": 4.273
       },
       {
        "who": "N",
        "kind": "question",
        "text": "Question 2. What did the librarian tell Hana to do?",
-       "start": 8.575,
-       "sec": 4.356
+       "start": 8.573,
+       "sec": 4.357
       },
       {
        "who": "N",
        "kind": "question",
        "text": "Question 3. Why did the children look bored at first?",
-       "start": 17.032,
-       "sec": 4.292
+       "start": 17.03,
+       "sec": 4.295
       }
      ]
     },
     "speech": {
      "file": "audio/sz2-003_speech.m4a",
-     "sec": 56.252,
-     "bytes": 269660,
-     "sha256": "581fb36e68d04672632ae65677a93a4f5792fba3b37eaebc916759c7b2539008",
+     "sec": 54.701,
+     "bytes": 260023,
+     "sha256": "48c3399633589b70d344e7e56cfc63ea9c4dd06541dc8716ea9d6b7e5d9c01e9",
      "segments": [
       {
        "who": "S",
        "kind": "speech",
        "text": "I like reading books very much. Last summer, I joined a volunteer group at our city library. We read picture books to small children. At first, I read too fast, so the children looked bored. A librarian gave me some advice. She told me to watch their faces. The next time, I read slowly. I also changed my voice for each animal. The children laughed a lot this time. One girl asked me to come back soon. I'm going to visit the library again next month. Thank you for listening.",
        "start": 0.2,
-       "sec": 55.852
+       "sec": 54.301
       }
      ]
     }
@@ -10979,9 +10979,9 @@
    "audio": {
     "q": {
      "file": "audio/sz2-004_q.m4a",
-     "sec": 23.344,
-     "bytes": 95858,
-     "sha256": "858cf47681e6f60e55feee91b839d908fe9075e53a15ac21d8b0dfb0f6b5330e",
+     "sec": 23.345,
+     "bytes": 94073,
+     "sha256": "e236a58a6ca89233749b8fa605cb7e4bf5235cb1afb4dd30e4ed1956fbd53d5e",
      "segments": [
       {
        "who": "N",
@@ -10995,29 +10995,29 @@
        "kind": "question",
        "text": "Question 2. What did Mr. Brown talk to Riku about one day?",
        "start": 8.891,
-       "sec": 5.258
+       "sec": 5.259
       },
       {
        "who": "N",
        "kind": "question",
        "text": "Question 3. Why couldn't Riku talk to Mr. Brown at first?",
-       "start": 18.249,
+       "start": 18.25,
        "sec": 4.895
       }
      ]
     },
     "speech": {
      "file": "audio/sz2-004_speech.m4a",
-     "sec": 59.839,
-     "bytes": 275322,
-     "sha256": "c4e303f096a7f8b210e2ca82d11acd2441cdda2903080ebe74d303ec7a8594f3",
+     "sec": 59.847,
+     "bytes": 275883,
+     "sha256": "1ba3747bee1cc798559c8d2d4d71e24138c8ba3e60af48f795dc8f5655306138",
      "segments": [
       {
        "who": "S",
        "kind": "speech",
        "text": "We have an English teacher from Australia. His name is Mr. Brown, and he came to our school last April. At first, I couldn't talk to him. He always looked very busy. One day, he talked to me about soccer. He likes soccer, and so do I. We talked about our favorite players. He also told me about his hometown. I used easy words, but he understood me. Now I talk with him every day. My English is getting better. Someday, I want to watch a soccer game in Australia. Thank you for listening.",
        "start": 0.2,
-       "sec": 59.439
+       "sec": 59.447
       }
      ]
     }
@@ -11098,9 +11098,9 @@
    "audio": {
     "q": {
      "file": "audio/sz2-005_q.m4a",
-     "sec": 21.879,
-     "bytes": 85694,
-     "sha256": "f4e8df7a3b52ae4019a4ffd625f2b3f8126ccca8ea29c25184553470f2955798",
+     "sec": 21.883,
+     "bytes": 85246,
+     "sha256": "b13682191002d163f1c57f1b97970643efc403bda5ac271417457b8fbfac4b8b",
      "segments": [
       {
        "who": "N",
@@ -11114,29 +11114,29 @@
        "kind": "question",
        "text": "Question 2. What did Mei do this year?",
        "start": 8.9,
-       "sec": 3.339
+       "sec": 3.338
       },
       {
        "who": "N",
        "kind": "question",
        "text": "Question 3. Why did Mei practice every weekend in April?",
-       "start": 16.338,
-       "sec": 5.34
+       "start": 16.339,
+       "sec": 5.344
       }
      ]
     },
     "speech": {
      "file": "audio/sz2-005_speech.m4a",
-     "sec": 58.526,
-     "bytes": 283535,
-     "sha256": "1f3002183206cf0dac2a57843b7f98018b91adac24bf83b750194bd57cc92211",
+     "sec": 57.798,
+     "bytes": 277384,
+     "sha256": "ce46aacc391f3fc50c2b40df676ffdbc8716116411f374744f6dd162bd5779a1",
      "segments": [
       {
        "who": "S",
        "kind": "speech",
        "text": "Every May, my town has a big kite festival. Many people fly huge kites at the beach. My father is a member of a kite team. This year, I joined his team for the first time. We practiced every weekend in April. We had to, because flying a big kite is difficult. On the day of the festival, the wind was strong. Our kite went up high into the sky. Everyone on the team shouted with joy. I felt that working together is important. Next year, I will invite my friends to the team. Thank you for listening.",
        "start": 0.2,
-       "sec": 58.126
+       "sec": 57.398
       }
      ]
     }
@@ -11335,9 +11335,9 @@
    "audio": {
     "q": {
      "file": "audio/sz2-007_q.m4a",
-     "sec": 21.766,
-     "bytes": 85256,
-     "sha256": "2a721ba0d1cbabca285df35b305f56fdc2687eec5e6a6325359fed8282ab0035",
+     "sec": 21.769,
+     "bytes": 85032,
+     "sha256": "833306f2ae7792aae7018966241d00ae4b495b4473be484d25743c4c67d1dce3",
      "segments": [
       {
        "who": "N",
@@ -11358,22 +11358,22 @@
        "kind": "question",
        "text": "Question 3. Why is Emi going to visit Saki next winter?",
        "start": 16.448,
-       "sec": 5.118
+       "sec": 5.121
       }
      ]
     },
     "speech": {
      "file": "audio/sz2-007_speech.m4a",
-     "sec": 56.976,
-     "bytes": 282291,
-     "sha256": "6374e1191077a9e49248c70e395f64767895097b507bce7a59ffdf8291dfa2c0",
+     "sec": 56.269,
+     "bytes": 276751,
+     "sha256": "136b77bc66568c5ab623a2c90afe8e55e7d4d1fe1a8167e1e4f0fafc7758bf12",
      "segments": [
       {
        "who": "S",
        "kind": "speech",
        "text": "My best friend, Saki, moved to Canada two years ago. I was very sad when she left. We decided to write letters to each other. Her letters always have pictures of Canada. Last winter, she sent me a picture of a big lake. The lake was frozen, and people were skating on it. I never saw anything like that before. In my letters, I write about my school life. Saki says that my letters make her smile. Next winter, I'm going to visit her, because I want to skate on the lake with her. Thank you for listening.",
        "start": 0.2,
-       "sec": 56.576
+       "sec": 55.869
       }
      ]
     }
@@ -11575,45 +11575,45 @@
    "audio": {
     "q": {
      "file": "audio/sz2-009_q.m4a",
-     "sec": 23.559,
-     "bytes": 97804,
-     "sha256": "8259a0ae886e43699266fa2df23574b957f1045ca55eb215771ce7db168c7132",
+     "sec": 23.562,
+     "bytes": 97008,
+     "sha256": "b7de0ba4f5e469cf4958dab32c0d750afb0eb8d8a73911e11f586d4aae0d9f6b",
      "segments": [
       {
        "who": "N",
        "kind": "question",
        "text": "Question 1. How long does Rina practice the piano every day?",
        "start": 0.2,
-       "sec": 5.351
+       "sec": 5.35
       },
       {
        "who": "N",
        "kind": "question",
        "text": "Question 2. How long has Rina played, and what place did she play at?",
-       "start": 9.651,
+       "start": 9.65,
        "sec": 5.946
       },
       {
        "who": "N",
        "kind": "question",
        "text": "Question 3. Why was Rina very glad?",
-       "start": 19.697,
-       "sec": 3.662
+       "start": 19.696,
+       "sec": 3.666
       }
      ]
     },
     "speech": {
      "file": "audio/sz2-009_speech.m4a",
-     "sec": 54.818,
-     "bytes": 262764,
-     "sha256": "2203d36644e1dfa2f81ae9b8ce155279b2feaae0a91b48cf33ccdb2b02d1ba73",
+     "sec": 54.101,
+     "bytes": 253359,
+     "sha256": "d12202eb71688f1d90aab0e8eb8e36b782c394cc6477102a4e4f4c89dc6068a8",
      "segments": [
       {
        "who": "S",
        "kind": "speech",
        "text": "I have played the piano for eight years. I practice for two hours every day. Last month, I played at a hospital near my house. Many people were waiting in the hall. Before I started, my hands were shaking. I made a mistake in the first song. But the people listened quietly and clapped. After the concert, an old man came to me. He said my music made him feel better. I was very glad to hear his words. Now I want to be a music teacher. Thank you for listening.",
        "start": 0.2,
-       "sec": 54.418
+       "sec": 53.701
       }
      ]
     }
@@ -11695,9 +11695,9 @@
    "audio": {
     "q": {
      "file": "audio/sz2-010_q.m4a",
-     "sec": 21.065,
-     "bytes": 81332,
-     "sha256": "7e7201e1be1348be5868d69d62b4cc39da38c452818ceae5dcf506bc1193ddf0",
+     "sec": 21.089,
+     "bytes": 81088,
+     "sha256": "ae71e90f2c19639c9b47b3ec7f5ec6dd468241508a567ccce8accc99d23ed6c5",
      "segments": [
       {
        "who": "N",
@@ -11711,29 +11711,29 @@
        "kind": "question",
        "text": "Question 2. What did Kaito's father tell him to do?",
        "start": 8.711,
-       "sec": 4.301
+       "sec": 4.321
       },
       {
        "who": "N",
        "kind": "question",
        "text": "Question 3. Why did Kaito want to go back?",
-       "start": 17.112,
-       "sec": 3.753
+       "start": 17.132,
+       "sec": 3.757
       }
      ]
     },
     "speech": {
      "file": "audio/sz2-010_speech.m4a",
-     "sec": 54.739,
-     "bytes": 260757,
-     "sha256": "85670b7c4a29beb19060cbcc6c19e772d3c79815dc18adb65b2164bef83f1239",
+     "sec": 54.72,
+     "bytes": 260299,
+     "sha256": "66192845ed2db788a501680f78599c1619e29532cce253ac93746c34b12484f9",
      "segments": [
       {
        "who": "S",
        "kind": "speech",
        "text": "Last August, I climbed Mt. Fuji with my father. We started at night to see the sunrise. Near the top, my legs hurt a lot, and I wanted to go back. My father told me to walk slowly with him. We took a short rest every thirty minutes. At last, we got to the top before five. The sunrise was more beautiful than I expected. I will never forget that moment. I learned that I can do difficult things. Next year, I want to climb it with my friends. Thank you for listening.",
        "start": 0.2,
-       "sec": 54.339
+       "sec": 54.32
       }
      ]
     }
@@ -11813,45 +11813,45 @@
    "audio": {
     "q": {
      "file": "audio/sz2-011_q.m4a",
-     "sec": 25.246,
-     "bytes": 105925,
-     "sha256": "87c57100a814f3f751ace038f37cbb97a5af3a7e999f829cde77fa7ed84517d7",
+     "sec": 25.222,
+     "bytes": 107557,
+     "sha256": "0634cf2ab7e456fbf110825858be6029994506d01a4ebcc1a998079729373c69",
      "segments": [
       {
        "who": "N",
        "kind": "question",
        "text": "Question 1. When did Sakura go to Tokyo on her school trip?",
        "start": 0.2,
-       "sec": 5.171
+       "sec": 5.166
       },
       {
        "who": "N",
        "kind": "question",
        "text": "Question 2. Where did Sakura go on the second day, and with whom?",
-       "start": 9.471,
-       "sec": 5.672
+       "start": 9.466,
+       "sec": 5.644
       },
       {
        "who": "N",
        "kind": "question",
        "text": "Question 3. Why did Sakura and the others get on the wrong train?",
-       "start": 19.243,
-       "sec": 5.803
+       "start": 19.21,
+       "sec": 5.812
       }
      ]
     },
     "speech": {
      "file": "audio/sz2-011_speech.m4a",
-     "sec": 58.862,
-     "bytes": 276377,
-     "sha256": "4c1d736147d586769e8c00e97cb9558531f277fb1a62e12bcbbeb4ac89f12b94",
+     "sec": 55.606,
+     "bytes": 255125,
+     "sha256": "5fe45804a960279c4744765699d3267fe0c65e6f7769eee46ac5f78ac1f4bc14",
      "segments": [
       {
        "who": "S",
        "kind": "speech",
        "text": "Last October, we went to Tokyo on our school trip. On the second day, I visited a museum with my group. After that, we were talking too much. So we got on the wrong train. We didn't know what to do. Then a woman spoke to us in English. She thought that we were foreign students! We laughed and asked her the way in Japanese. She walked with us to the right station. It took about twenty minutes. I learned that a kind action can save people. Now I want to help people in my town, too. Thank you for listening.",
        "start": 0.2,
-       "sec": 58.462
+       "sec": 55.206
       }
      ]
     }
@@ -12057,45 +12057,45 @@
    "audio": {
     "q": {
      "file": "audio/sz2-013_q.m4a",
-     "sec": 21.313,
-     "bytes": 81900,
-     "sha256": "8bf23a30a1a7861b77cf357192b83f8cae7abe499c78a4b65db8a9452724e7b9",
+     "sec": 21.316,
+     "bytes": 81383,
+     "sha256": "30bac1c4ff1bdf188113587669a357c69e3f22bc7f8be8a049779521cb0ff3f1",
      "segments": [
       {
        "who": "N",
        "kind": "question",
        "text": "Question 1. When did Mei visit her grandmother in the hospital?",
        "start": 0.2,
-       "sec": 5.172
+       "sec": 5.171
       },
       {
        "who": "N",
        "kind": "question",
        "text": "Question 2. What does Mei do now for her dream?",
-       "start": 9.472,
+       "start": 9.471,
        "sec": 3.761
       },
       {
        "who": "N",
        "kind": "question",
        "text": "Question 3. Why did Mei decide to be a nurse?",
-       "start": 17.333,
-       "sec": 3.78
+       "start": 17.332,
+       "sec": 3.784
       }
      ]
     },
     "speech": {
      "file": "audio/sz2-013_speech.m4a",
-     "sec": 55.613,
-     "bytes": 266751,
-     "sha256": "15bb1414ede70924eda467a7bcd4a0ebe6d7714c63a122854e94915308c3eceb",
+     "sec": 54.925,
+     "bytes": 260572,
+     "sha256": "781771e251f89457924b7e34192494737aaeeb619f14e2f63f85c90b3cfae442",
      "segments": [
       {
        "who": "S",
        "kind": "speech",
        "text": "I want to be a nurse in the future. Two years ago, my grandmother was in the hospital. I visited her every Sunday with my mother. One nurse was always kind to her. She listened to my grandmother's stories with a smile. My grandmother said that the nurse was like her friend. After a month, she was able to go home. Then I decided to be a nurse like her. Now I study science hard every night. I also read books about the human body. I will do my best. Thank you for listening.",
        "start": 0.2,
-       "sec": 55.213
+       "sec": 54.525
       }
      ]
     }
@@ -12297,45 +12297,45 @@
    "audio": {
     "q": {
      "file": "audio/sz2-015_q.m4a",
-     "sec": 21.492,
-     "bytes": 83110,
-     "sha256": "a61993f5a0b936b4880843b4855bb77a2e06b4859cc23986ba315c42f6722ace",
+     "sec": 21.516,
+     "bytes": 83294,
+     "sha256": "b48b70f40f91177f2b1c39645ad0d3215c11d71f1e2e043ba47fb7f8d0461daf",
      "segments": [
       {
        "who": "N",
        "kind": "question",
        "text": "Question 1. How long did Kate stay at Yui's house?",
        "start": 0.2,
-       "sec": 4.272
+       "sec": 4.271
       },
       {
        "who": "N",
        "kind": "question",
        "text": "Question 2. How old was Kate, and where was she from?",
-       "start": 8.572,
-       "sec": 4.487
+       "start": 8.571,
+       "sec": 4.508
       },
       {
        "who": "N",
        "kind": "question",
        "text": "Question 3. Why did Yui try to speak English?",
-       "start": 17.159,
-       "sec": 4.133
+       "start": 17.179,
+       "sec": 4.137
       }
      ]
     },
     "speech": {
      "file": "audio/sz2-015_speech.m4a",
-     "sec": 58.367,
-     "bytes": 275607,
-     "sha256": "0f64b7e24f43ab2600d56bc0f77989507565f5328a110b0c4c1192654d83e50e",
+     "sec": 56.758,
+     "bytes": 263573,
+     "sha256": "aef0f0cf3fce53ba4fbaa5b2a5aeec148021e0bba73d18728073d4f005aa5c21",
      "segments": [
       {
        "who": "S",
        "kind": "speech",
        "text": "Last summer, a girl from Australia stayed at my house. Her name was Kate, and she was fifteen. She stayed with us for ten days. At first, I was very nervous. I couldn't speak English well. But Kate tried to speak Japanese to me. So I tried to speak English to her. We went to a summer festival together. She enjoyed the fireworks very much. On the last day, we both cried at the airport. Now we send messages every week. Someday I want to visit her in Australia. Thank you for listening.",
        "start": 0.2,
-       "sec": 57.967
+       "sec": 56.358
       }
      ]
     }
@@ -12540,22 +12540,22 @@
    "audio": {
     "q": {
      "file": "audio/sz2-017_q.m4a",
-     "sec": 24.614,
-     "bytes": 102593,
-     "sha256": "73ec5b6099a89b8b5f54b719c9f6e5ed8ed43958f12c93416be1e7ec75b804df",
+     "sec": 24.617,
+     "bytes": 102031,
+     "sha256": "96b245821564362810df23af50767b9bf36301ed9f2fc80de6574941d9c7cc97",
      "segments": [
       {
        "who": "N",
        "kind": "question",
        "text": "Question 1. When did Hana get her first red tomato?",
        "start": 0.2,
-       "sec": 4.576
+       "sec": 4.575
       },
       {
        "who": "N",
        "kind": "question",
        "text": "Question 2. How many of Hana's plants fell down, and when?",
-       "start": 8.876,
+       "start": 8.875,
        "sec": 5.135
       },
       {
@@ -12563,22 +12563,22 @@
        "kind": "question",
        "text": "Question 3. Why was Hana a little afraid to eat her first red tomato?",
        "start": 18.11,
-       "sec": 6.304
+       "sec": 6.307
       }
      ]
     },
     "speech": {
      "file": "audio/sz2-017_speech.m4a",
-     "sec": 64.157,
-     "bytes": 310376,
-     "sha256": "3e7b806226475f70ccfc837f938bfac1f2e41ce337dc397c446cdb9b19f5a84c",
+     "sec": 63.428,
+     "bytes": 304280,
+     "sha256": "50eda08c123e5660fadb932db3a8062369907feb1fadbffb13047d0e8b9a4fd1",
      "segments": [
       {
        "who": "S",
        "kind": "speech",
        "text": "This spring, my father gave me some small tomato plants. He said that tomatoes from your own garden taste different. So I decided to grow them at home. Every morning, I gave them water before school. In June, a big storm came to our town. Two of the plants fell down. But the other plants grew well. In July, I finally got my first red tomato. I was a little afraid to eat it, because I didn't like tomatoes. But I ate it. It was very sweet! Now tomatoes are my favorite vegetable, and I want to grow them every year. Thank you for listening.",
        "start": 0.2,
-       "sec": 63.757
+       "sec": 63.028
       }
      ]
     }
@@ -12783,9 +12783,9 @@
    "audio": {
     "q": {
      "file": "audio/sz2-019_q.m4a",
-     "sec": 21.37,
-     "bytes": 81357,
-     "sha256": "d1f2ef93037b909863e5d1855d2a931b94940d42de7ef2a4faf1ae832a37334d",
+     "sec": 21.393,
+     "bytes": 82020,
+     "sha256": "b9316fd527388d77264c33f6959601f42e661721b1b0ab2d470bd13a7bd4ebc1",
      "segments": [
       {
        "who": "N",
@@ -12806,22 +12806,22 @@
        "kind": "question",
        "text": "Question 3. Why was Emi's mother worried?",
        "start": 17.502,
-       "sec": 3.668
+       "sec": 3.691
       }
      ]
     },
     "speech": {
      "file": "audio/sz2-019_speech.m4a",
-     "sec": 59.326,
-     "bytes": 279735,
-     "sha256": "6cdc8be5e5169818fd92dc09cf7ac1ba0e347f7fe34185a14b9a9dd82a36dab4",
+     "sec": 58.635,
+     "bytes": 276656,
+     "sha256": "d98481d65c10e73b150524764d77138b9ea076dbc5f30175c61a40285aedd3b3",
      "segments": [
       {
        "who": "S",
        "kind": "speech",
        "text": "Last spring vacation, I visited my aunt in Hamamatsu. I went there by train without my family. My mother was worried, because I often get lost. She wrote the names of the stations on a card. On the train, I fell asleep. When I woke up, I was at the wrong station! I was scared. I showed the card to a station worker. He helped me find the right train. I got to Hamamatsu one hour late. My aunt laughed and gave me a big hug. Next time, I won't sleep on the train. Thank you for listening.",
        "start": 0.2,
-       "sec": 58.926
+       "sec": 58.235
       }
      ]
     }
@@ -13021,9 +13021,9 @@
    "audio": {
     "q": {
      "file": "audio/sz2-021_q.m4a",
-     "sec": 21.829,
-     "bytes": 86162,
-     "sha256": "56f39ed4739e990b757f721a5b43fe5fdd9f3ef5a214a84f7afe251c0fea9f72",
+     "sec": 21.832,
+     "bytes": 85840,
+     "sha256": "c400a38e1c3d1507ff6043f772055d722c693cdd36335d90579da96df04a6142",
      "segments": [
       {
        "who": "N",
@@ -13044,22 +13044,22 @@
        "kind": "question",
        "text": "Question 3. Why did Saki's class change the song?",
        "start": 17.261,
-       "sec": 4.367
+       "sec": 4.371
       }
      ]
     },
     "speech": {
      "file": "audio/sz2-021_speech.m4a",
-     "sec": 57.363,
-     "bytes": 276390,
-     "sha256": "fb7456b84e837e19b2e8ffd6c67d9c53ae90f2ef3e4196bfce3f1fa51beca5b6",
+     "sec": 56.882,
+     "bytes": 273767,
+     "sha256": "398f25731a295a24299ea8528da107ad19e0e7690cec1417f61e58f5fb6a47c4",
      "segments": [
       {
        "who": "S",
        "kind": "speech",
        "text": "In November, our school had a chorus contest. I was the leader of my class. At first, our class didn't practice well, because some boys didn't sing at all. I didn't know what to do. Then my teacher told me to listen to them. I talked with the boys after school. They said the song was too high for them. So we changed the song to an easier one. After that, everyone sang together every morning. We didn't win the contest, but we got a special prize. I learned that listening is important. Thank you.",
        "start": 0.2,
-       "sec": 56.963
+       "sec": 56.482
       }
      ]
     }
@@ -13265,9 +13265,9 @@
    "audio": {
     "q": {
      "file": "audio/sz2-023_q.m4a",
-     "sec": 26.769,
-     "bytes": 116737,
-     "sha256": "a91dcccf40fbf0cc3c65643fd2c9f070a6a8981135294f34671a1bd251001e69",
+     "sec": 26.773,
+     "bytes": 116643,
+     "sha256": "88237b9ae3ebf5f3c68c5a4d000fe17ea32c0fa0414b5c9ea988142e0d5a551f",
      "segments": [
       {
        "who": "N",
@@ -13281,29 +13281,29 @@
        "kind": "question",
        "text": "Question 2. When did Rina's teacher read her diary, and what did she write?",
        "start": 11.001,
-       "sec": 6.254
+       "sec": 6.255
       },
       {
        "who": "N",
        "kind": "question",
        "text": "Question 3. Why was writing the diary hard for Rina at first?",
        "start": 21.355,
-       "sec": 5.214
+       "sec": 5.217
       }
      ]
     },
     "speech": {
      "file": "audio/sz2-023_speech.m4a",
-     "sec": 59.087,
-     "bytes": 293502,
-     "sha256": "efe413d4e83ae19cfe766a0bed20cb6f07efe207f5acf8a006a855286523429a",
+     "sec": 58.387,
+     "bytes": 286745,
+     "sha256": "fb8044cbd5dd31b2132ed96ad3b616c77187ad76925438e81c2df4978f66b05f",
      "segments": [
       {
        "who": "S",
        "kind": "speech",
        "text": "Last April, my English teacher gave us a notebook. She told us to write three sentences in English every day. At first, it was hard for me, because I didn't know many English words. So I only wrote about the weather. Then I started to write about my favorite things, like music and cats. My teacher read my diary every Friday and wrote comments. Her comments made me happy. Now I can write ten sentences in fifteen minutes. My diary has become my treasure. I want to keep writing it in high school, too. Thank you for listening.",
        "start": 0.2,
-       "sec": 58.687
+       "sec": 57.987
       }
      ]
     }
@@ -13385,45 +13385,45 @@
    "audio": {
     "q": {
      "file": "audio/sz2-024_q.m4a",
-     "sec": 23.746,
-     "bytes": 97261,
-     "sha256": "eddeeacf1aaf4ecc3f8881a86d04ed3c91cd325f59527bd284a72342e8d266e9",
+     "sec": 23.751,
+     "bytes": 97059,
+     "sha256": "426e767254a4706ec449186ae956bb2c6ffe646c35baea7db329c1fc0dd7806a",
      "segments": [
       {
        "who": "N",
        "kind": "question",
        "text": "Question 1. How long did it take to walk to the park?",
        "start": 0.2,
-       "sec": 4.243
+       "sec": 4.244
       },
       {
        "who": "N",
        "kind": "question",
        "text": "Question 2. Which day was Sota in Shizuoka, and how did the woman look?",
-       "start": 8.543,
+       "start": 8.544,
        "sec": 6.231
       },
       {
        "who": "N",
        "kind": "question",
        "text": "Question 3. Why did Sota walk to the park with the woman?",
-       "start": 18.874,
-       "sec": 4.672
+       "start": 18.875,
+       "sec": 4.676
       }
      ]
     },
     "speech": {
      "file": "audio/sz2-024_speech.m4a",
-     "sec": 56.153,
-     "bytes": 262722,
-     "sha256": "45baad578bb8e4c8d1293cd57bd9f70f12a036c7496256e765859e6e5ab603ae",
+     "sec": 56.163,
+     "bytes": 262528,
+     "sha256": "dcdc93c8556d43b396cc0deb18459766331a81ddca215e37c96a104fe5a671b3",
      "segments": [
       {
        "who": "S",
        "kind": "speech",
        "text": "Last Sunday, I was at the station in Shizuoka. A woman from another country looked worried. She had a big map in her hands. I was nervous, but I spoke to her in English. She wanted to go to the castle park. I couldn't explain the way in English. So I walked there with her. It took about fifteen minutes. On the way, she told me about her country, Australia. When we got to the park, she gave me a small present. It was a key chain from her country. I was very glad that I spoke to her.",
        "start": 0.2,
-       "sec": 55.753
+       "sec": 55.763
       }
      ]
     }
@@ -13508,45 +13508,45 @@
    "audio": {
     "q": {
      "file": "audio/sz2-025_q.m4a",
-     "sec": 23.47,
-     "bytes": 95438,
-     "sha256": "5de80762c10bc350a298d261ab6ef709de067f13d27b15541edc640941671ddb",
+     "sec": 23.471,
+     "bytes": 95555,
+     "sha256": "cda4eb3a60b5b0d4266f42cb1a4731cbf404138c37eec214b7dc39d9640f43b4",
      "segments": [
       {
        "who": "N",
        "kind": "question",
        "text": "Question 1. When did Yui's class start the project?",
        "start": 0.2,
-       "sec": 4.368
+       "sec": 4.366
       },
       {
        "who": "N",
        "kind": "question",
        "text": "Question 2. What did the class do daily, and where did they show the results?",
-       "start": 8.668,
+       "start": 8.666,
        "sec": 6.08
       },
       {
        "who": "N",
        "kind": "question",
        "text": "Question 3. Why did many students stop leaving food?",
-       "start": 18.847,
-       "sec": 4.423
+       "start": 18.845,
+       "sec": 4.426
       }
      ]
     },
     "speech": {
      "file": "audio/sz2-025_speech.m4a",
-     "sec": 61.076,
-     "bytes": 291415,
-     "sha256": "fe9a0bd81f18f85e8f1c5e8d8102522508dbbc76074fc3d61f321dfd43279c5b",
+     "sec": 60.345,
+     "bytes": 286683,
+     "sha256": "e555897bd4ff4679a405bfd41ee3738b148ba514bdd9683fd40df48fabf96bc5",
      "segments": [
       {
        "who": "S",
        "kind": "speech",
        "text": "Do you eat all of your school lunch? At our school, a lot of food was left every day. So our class started a project in June. Every day, we checked how much food was left. Once a week, we showed the results on a poster. We also asked the cooks about their work. They get up at five every morning. We wrote this on the poster, too. When students read this, many of them stopped leaving food. Two months later, there was very little food left. The cooks were very happy. I think small actions can change things. Thank you for listening.",
        "start": 0.2,
-       "sec": 60.676
+       "sec": 59.945
       }
      ]
     }
@@ -13749,9 +13749,9 @@
    "audio": {
     "q": {
      "file": "audio/sz2-027_q.m4a",
-     "sec": 23.579,
-     "bytes": 96965,
-     "sha256": "2530bc2b9ef0e02f073e12bed1e734e95857750de7981e0aef84137d41e1e6d5",
+     "sec": 23.581,
+     "bytes": 96212,
+     "sha256": "fafc679e7e35993984ac53584e5dd3773dd5fedb100aebf680801b26dc240cdf",
      "segments": [
       {
        "who": "N",
@@ -13772,22 +13772,22 @@
        "kind": "question",
        "text": "Question 3. Why did Nana make the cake at her grandmother's house?",
        "start": 18.266,
-       "sec": 5.113
+       "sec": 5.115
       }
      ]
     },
     "speech": {
      "file": "audio/sz2-027_speech.m4a",
-     "sec": 56.63,
-     "bytes": 271963,
-     "sha256": "2f4f16953a816c21507097031d4872436131c170d916aff31e8cb9764cc6278e",
+     "sec": 55.288,
+     "bytes": 260982,
+     "sha256": "6eb896e96f4a9f09c2f9739e118c2c829dfafde10ce476d62791e54ff154f0e2",
      "segments": [
       {
        "who": "S",
        "kind": "speech",
        "text": "Last Saturday was my mother's birthday. I wanted to make a cake for her. It was my first time to make a cake. My father bought eggs, milk, and strawberries for me. I made it at my grandmother's house, because our oven was broken. But I put in too much sugar by mistake, so the cake was very sweet. I was sad, and I almost cried. But my mother ate it and smiled. She even ate two pieces. She said it was the best present. Next year, I will make a better cake. Thank you for listening.",
        "start": 0.2,
-       "sec": 56.23
+       "sec": 54.888
       }
      ]
     }
@@ -13995,9 +13995,9 @@
    "audio": {
     "q": {
      "file": "audio/sz2-029_q.m4a",
-     "sec": 24.17,
-     "bytes": 99484,
-     "sha256": "15a55842efc4a3eea6660f6a9402045ba2814beb61dbb38e2bbeeb1e2e34c991",
+     "sec": 24.173,
+     "bytes": 99806,
+     "sha256": "181559dc915f528a74f2ef098f5e4e33abba37228193fe43355ab6a65b2274f6",
      "segments": [
       {
        "who": "N",
@@ -14018,22 +14018,22 @@
        "kind": "question",
        "text": "Question 3. Why is the junior high school a safe place?",
        "start": 19.239,
-       "sec": 4.731
+       "sec": 4.734
       }
      ]
     },
     "speech": {
      "file": "audio/sz2-029_speech.m4a",
-     "sec": 60.287,
-     "bytes": 287913,
-     "sha256": "901e399ea05a64eb095b6ac994868d868801d4fc2c779c42a79a8fb6f371995e",
+     "sec": 59.592,
+     "bytes": 283087,
+     "sha256": "33cd2e62fc0f5d810460edd9d373a1d90c2a2118e460a78e918688bcf74ce25d",
      "segments": [
       {
        "who": "S",
        "kind": "speech",
        "text": "Last September, our town had a disaster drill. Many people came. I joined it with my family for the first time. We walked to the junior high school. It is a safe place, because it is on a hill. It took twenty minutes. Some old people walked slowly, so I helped them. At the school, we learned how to cook rice in plastic bags. It was easy and fun. After the drill, my family decided to keep water and food at home. Now we check them every month. I hope we never need them. Thank you for listening.",
        "start": 0.2,
-       "sec": 59.887
+       "sec": 59.192
       }
      ]
     }
@@ -14114,45 +14114,45 @@
    "audio": {
     "q": {
      "file": "audio/sz2-030_q.m4a",
-     "sec": 22.776,
-     "bytes": 92135,
-     "sha256": "fd0623172a406ab5911488151026837bb6f84008b14d006100d2d80d8bbdca8f",
+     "sec": 22.782,
+     "bytes": 91306,
+     "sha256": "2d379d36f3cc86f4a1d8f79eddee72445b66bef578837daf9eb80745358473c1",
      "segments": [
       {
        "who": "N",
        "kind": "question",
        "text": "Question 1. When did Yuki's family move to Fuji?",
        "start": 0.2,
-       "sec": 4.318
+       "sec": 4.32
       },
       {
        "who": "N",
        "kind": "question",
        "text": "Question 2. Where did Yuki move from, and when did a boy speak to him?",
-       "start": 8.618,
+       "start": 8.62,
        "sec": 5.889
       },
       {
        "who": "N",
        "kind": "question",
        "text": "Question 3. Why did Yuki say yes to the boy?",
-       "start": 18.607,
-       "sec": 3.97
+       "start": 18.609,
+       "sec": 3.973
       }
      ]
     },
     "speech": {
      "file": "audio/sz2-030_speech.m4a",
-     "sec": 59.141,
-     "bytes": 281245,
-     "sha256": "1df0a859278e765d81321c3b1926b87f912d03eb1543b340abf7da44de70790d",
+     "sec": 58.179,
+     "bytes": 274737,
+     "sha256": "640dd1773598b456f0a4ccc6f0a029d90196cab53a913f48de3a78597ee6227d",
      "segments": [
       {
        "who": "S",
        "kind": "speech",
        "text": "Last spring, my family moved from Tokyo to Fuji. On my first day at the new school, I was very nervous. On the third day, a boy named Ken spoke to me. He was very kind and funny. He asked me to join the basketball club. I played basketball in Tokyo, so I said yes. Now Ken and I practice together after school every day. Our team has a game next month. From my room, I can see Mt. Fuji every morning. It is very beautiful. I love my new town. Thank you for listening.",
        "start": 0.2,
-       "sec": 58.741
+       "sec": 57.779
       }
      ]
     }
@@ -14244,21 +14244,21 @@
     "q": {
      "file": "audio/sz2-031_q.m4a",
      "sec": 22.796,
-     "bytes": 91829,
-     "sha256": "bed7856800222f0751d863609a6e9f1c286f3e06a410d5411ec29df2be1cbf2c",
+     "bytes": 91239,
+     "sha256": "3e5c23231e95872b3f00f87e09d33eadeecc880ad12b2415f57d655680ca5637",
      "segments": [
       {
        "who": "N",
        "kind": "question",
        "text": "Question 1. How long did it take to finish the map?",
        "start": 0.2,
-       "sec": 4.158
+       "sec": 4.157
       },
       {
        "who": "N",
        "kind": "question",
        "text": "Question 2. Who drew the pictures, and where did they give the maps?",
-       "start": 8.458,
+       "start": 8.457,
        "sec": 5.442
       },
       {
@@ -14266,22 +14266,22 @@
        "kind": "question",
        "text": "Question 3. Why did the woman from Australia look sad?",
        "start": 17.999,
-       "sec": 4.596
+       "sec": 4.597
       }
      ]
     },
     "speech": {
      "file": "audio/sz2-031_speech.m4a",
-     "sec": 57.2,
-     "bytes": 275420,
-     "sha256": "cc58cf2bf44425eeecc6a1bcef66ce35e487b9c1eea7fa07512ec6b6dfd7467e",
+     "sec": 56.719,
+     "bytes": 271491,
+     "sha256": "f1cf50821680620fcda9c81e136a83263b6003a39600c2b58b89798afd66998f",
      "segments": [
       {
        "who": "S",
        "kind": "speech",
        "text": "Last summer, I joined a volunteer group in my town. We made a town map for people from other countries. I wrote the names of shops in English. My friend Rina drew pictures of them. It took three weeks to finish the map. Then we gave the maps to a hotel near the station. One day, a woman from Australia came to my mother's shop. She had our map, but she looked sad. She said that it didn't show any places to eat. I felt sorry about that. So next year, we will add restaurants to the map. Thank you.",
        "start": 0.2,
-       "sec": 56.8
+       "sec": 56.319
       }
      ]
     }
@@ -14372,22 +14372,22 @@
    "audio": {
     "q": {
      "file": "audio/sz2-032_q.m4a",
-     "sec": 22.365,
-     "bytes": 89639,
-     "sha256": "2be06c43ab6bfb19eeb6cbb0327d3ddce3ebf2eda92b7a04a121e55a85841973",
+     "sec": 22.37,
+     "bytes": 90085,
+     "sha256": "63a1c3ae2c87152280baea52a233480ed936254c31dbaa7492ea70059a323c79",
      "segments": [
       {
        "who": "N",
        "kind": "question",
        "text": "Question 1. Where does Kaito's grandmother live?",
        "start": 0.2,
-       "sec": 4.083
+       "sec": 4.084
       },
       {
        "who": "N",
        "kind": "question",
        "text": "Question 2. Which train did Kaito plan to take, and what did they eat?",
-       "start": 8.383,
+       "start": 8.384,
        "sec": 5.941
       },
       {
@@ -14395,22 +14395,22 @@
        "kind": "question",
        "text": "Question 3. Why did Kaito miss his train?",
        "start": 18.425,
-       "sec": 3.74
+       "sec": 3.744
       }
      ]
     },
     "speech": {
      "file": "audio/sz2-032_speech.m4a",
-     "sec": 68.084,
-     "bytes": 314353,
-     "sha256": "5f9ad2995edf6358f0dcef8a598bae75e3431f2d697eaa5b1fb660476bfb405f",
+     "sec": 68.305,
+     "bytes": 314863,
+     "sha256": "d0310c158f9675fb3851a07647a2cc3ae9bf45321a1870b8afd843c06520a6e1",
      "segments": [
       {
        "who": "S",
        "kind": "speech",
        "text": "Last summer, I went to see my grandmother alone. She lives in Numazu. It was my first trip without my parents. I planned to take the nine o'clock train. On the way to the station, an old man asked me for help. His bags were very heavy. I carried them to the bus stop for him. So I missed my train. I called my grandmother and said sorry. I took the next train, one hour later. When I arrived, my grandmother was waiting at the station. She said that she was proud of me. We ate watermelon together that evening. It was a wonderful summer. Thank you.",
        "start": 0.2,
-       "sec": 67.684
+       "sec": 67.905
       }
      ]
     }
@@ -14491,45 +14491,45 @@
    "audio": {
     "q": {
      "file": "audio/sz2-033_q.m4a",
-     "sec": 25.087,
-     "bytes": 105974,
-     "sha256": "76fbb3f2b8528052bfd94ee3c81356a024e86ee2c34096e339d430baed37aaac",
+     "sec": 25.09,
+     "bytes": 105745,
+     "sha256": "4fed0c987c653e1b188d9165e92997954a0c255998c9cc76a78f5083e05cd02b",
      "segments": [
       {
        "who": "N",
        "kind": "question",
        "text": "Question 1. For how many years has Emi's aunt danced at the festival?",
        "start": 0.2,
-       "sec": 5.713
+       "sec": 5.712
       },
       {
        "who": "N",
        "kind": "question",
        "text": "Question 2. In which month did they practice, and what did they eat?",
-       "start": 10.013,
+       "start": 10.012,
        "sec": 5.544
       },
       {
        "who": "N",
        "kind": "question",
        "text": "Question 3. Why did Emi and her aunt practice in the park?",
-       "start": 19.657,
-       "sec": 5.231
+       "start": 19.656,
+       "sec": 5.234
       }
      ]
     },
     "speech": {
      "file": "audio/sz2-033_speech.m4a",
-     "sec": 58.251,
-     "bytes": 280088,
-     "sha256": "e9e1e489a3e958b9a796452da6e21986befd52e64e2c8af5ea00b3ba65b8027f",
+     "sec": 56.592,
+     "bytes": 271738,
+     "sha256": "a9803e88c08f7cf00b194cc9e9efe3a8872d54ce4d39040b22cbad22bd90af8b",
      "segments": [
       {
        "who": "S",
        "kind": "speech",
        "text": "Every year, my town has a dance festival. This year, I danced in it for the first time. My aunt taught me the dance. She has danced at the festival for twenty years. I practiced with her every evening in July. We practiced in the park, because my little brother was studying at home. On the day of the festival, I was very nervous. But when the music started, I enjoyed dancing. Many people clapped for us. After the festival, we ate curry at my aunt's house. I want to dance again next year. Thank you.",
        "start": 0.2,
-       "sec": 57.851
+       "sec": 56.192
       }
      ]
     }
@@ -14742,45 +14742,45 @@
    "audio": {
     "q": {
      "file": "audio/sz2-035_q.m4a",
-     "sec": 22.993,
-     "bytes": 92297,
-     "sha256": "eb1034215a1b555eb497743a69a8c1954a0d2d627f0290a1cffcd80585233bba",
+     "sec": 22.995,
+     "bytes": 92653,
+     "sha256": "2e9f28f6602d557686fc92562ca70a72dd47361056c03dd8558eb8d47bdf6667",
      "segments": [
       {
        "who": "N",
        "kind": "question",
        "text": "Question 1. How long did Sakura stay in Canada?",
        "start": 0.2,
-       "sec": 4.259
+       "sec": 4.26
       },
       {
        "who": "N",
        "kind": "question",
        "text": "Question 2. What was her host mother's job, and where did they walk?",
-       "start": 8.559,
-       "sec": 5.496
+       "start": 8.56,
+       "sec": 5.495
       },
       {
        "who": "N",
        "kind": "question",
        "text": "Question 3. Why was Sakura surprised on the first day?",
        "start": 18.155,
-       "sec": 4.638
+       "sec": 4.64
       }
      ]
     },
     "speech": {
      "file": "audio/sz2-035_speech.m4a",
-     "sec": 57.627,
-     "bytes": 270871,
-     "sha256": "1fb5806b22032d17d0bf59603746cb09a25063ead6634b0fa13edbaa67210f89",
+     "sec": 56.238,
+     "bytes": 262185,
+     "sha256": "47989b5116c5b1b1dd9419b7c52a2b0f9f4613470e7762460104d29e2beffc0b",
      "segments": [
       {
        "who": "S",
        "kind": "speech",
        "text": "Last August, I stayed with a host family in Canada. I was there for two weeks. My host mother was a music teacher. On the first day, I was surprised. The family ate dinner at five in the evening. In Japan, my family eats at about seven. After dinner, we often walked by a lake. One day, I made rice balls for them. They liked them very much. My host mother wanted to learn how to make them. We still write to each other. I want to visit them again someday. Thank you.",
        "start": 0.2,
-       "sec": 57.227
+       "sec": 55.838
       }
      ]
     }
@@ -14993,9 +14993,9 @@
    "audio": {
     "q": {
      "file": "audio/sz2-037_q.m4a",
-     "sec": 24.201,
-     "bytes": 100479,
-     "sha256": "de4eb319900f2be2ccfbba742239a53b66362301f1c9b0551e6f1907423f3417",
+     "sec": 24.203,
+     "bytes": 100361,
+     "sha256": "e770df0c95b1089fd185f7aa3768c79174c81ff9752d2ca002cbc22479140767",
      "segments": [
       {
        "who": "N",
@@ -15009,29 +15009,29 @@
        "kind": "question",
        "text": "Question 2. Where was Lucy from, and how many hours did they pick leaves?",
        "start": 9.43,
-       "sec": 6.31
+       "sec": 6.312
       },
       {
        "who": "N",
        "kind": "question",
        "text": "Question 3. Why was Rina surprised that day?",
-       "start": 19.84,
+       "start": 19.842,
        "sec": 4.161
       }
      ]
     },
     "speech": {
      "file": "audio/sz2-037_speech.m4a",
-     "sec": 57.311,
-     "bytes": 276386,
-     "sha256": "652d5093c67b8bd440d260ac031caa0f56598d90ef7a37f410d9dcd857a8fad4",
+     "sec": 54.892,
+     "bytes": 259319,
+     "sha256": "0ad11070dae0a386486374524a5014fdc87456ac669994d9cea83326d66f35fe",
      "segments": [
       {
        "who": "S",
        "kind": "speech",
        "text": "My grandmother has a tea farm in Shizuoka. Every May, I help her pick the new tea leaves. This year, my friend Lucy from Australia came with me. It was her first time on a tea farm. We picked leaves for three hours. We wore big hats, because it was very sunny. After that, my grandmother made green tea for us. Lucy said it was sweet. I was surprised to hear that. Before she went home, she bought some tea for her family. Now I want to tell more people about Shizuoka tea. Thank you.",
        "start": 0.2,
-       "sec": 56.911
+       "sec": 54.492
       }
      ]
     }
@@ -15232,45 +15232,45 @@
    "audio": {
     "q": {
      "file": "audio/sz2-039_q.m4a",
-     "sec": 23.939,
-     "bytes": 98852,
-     "sha256": "d80a81a07f7e65e504f071c939d8e813271635eec87aef9fdc907bf5e9eacc60",
+     "sec": 23.937,
+     "bytes": 98916,
+     "sha256": "617b4a62ddc473177cce35b775b6408419c36698bf29833fd54f730acca932f2",
      "segments": [
       {
        "who": "N",
        "kind": "question",
        "text": "Question 1. When did Saki's family start the new rule?",
        "start": 0.2,
-       "sec": 4.688
+       "sec": 4.689
       },
       {
        "who": "N",
        "kind": "question",
        "text": "Question 2. Where do they put their phones, and what does her grandmother talk about?",
-       "start": 8.988,
-       "sec": 6.304
+       "start": 8.989,
+       "sec": 6.303
       },
       {
        "who": "N",
        "kind": "question",
        "text": "Question 3. Why did Saki's family start the rule?",
-       "start": 19.391,
-       "sec": 4.347
+       "start": 19.392,
+       "sec": 4.345
       }
      ]
     },
     "speech": {
      "file": "audio/sz2-039_speech.m4a",
-     "sec": 60.073,
-     "bytes": 291662,
-     "sha256": "25714816909f72a38469dcad39b7a2cdce30860aec4aa519fc139e453d111e6a",
+     "sec": 59.337,
+     "bytes": 287486,
+     "sha256": "7cbbaf5e1f2b4c9a1d19445a0876c784072545b3e063e1065a6816349d67a25a",
      "segments": [
       {
        "who": "S",
        "kind": "speech",
        "text": "Last November, my family started a new rule. We don't use our phones at dinner. It started because of my little brother. One night, his phone fell into his soup. Everyone laughed, but my mother was not happy. My father said that we should put our phones in a box at dinner. At first, I didn't like the idea. But now we always put our phones in the box, and we talk a lot more. My grandmother tells us stories about her trip to Canada. My brother talks about his soccer team. I think dinner is more fun now. Thank you for listening.",
        "start": 0.2,
-       "sec": 59.673
+       "sec": 58.937
       }
      ]
     }
@@ -15355,45 +15355,45 @@
    "audio": {
     "q": {
      "file": "audio/sz2-040_q.m4a",
-     "sec": 24.453,
-     "bytes": 101825,
-     "sha256": "f8af86e9217657a6fb690278d9df1a8796a32adcfecfd3a298faac208ad229eb",
+     "sec": 24.455,
+     "bytes": 101185,
+     "sha256": "46641b63beb5b954e7723b658f8506c38974c3df7e7b1c4f6f333827db47f651",
      "segments": [
       {
        "who": "N",
        "kind": "question",
        "text": "Question 1. How old is Riku's pen friend?",
        "start": 0.2,
-       "sec": 3.9
+       "sec": 3.899
       },
       {
        "who": "N",
        "kind": "question",
        "text": "Question 2. How often do they write letters, and what did Riku send in January?",
-       "start": 8.2,
-       "sec": 7.367
+       "start": 8.199,
+       "sec": 7.366
       },
       {
        "who": "N",
        "kind": "question",
        "text": "Question 3. Why is Tom coming to Japan next summer?",
        "start": 19.666,
-       "sec": 4.586
+       "sec": 4.589
       }
      ]
     },
     "speech": {
      "file": "audio/sz2-040_speech.m4a",
-     "sec": 57.271,
-     "bytes": 269287,
-     "sha256": "36f44058df15776df90f6b9a8802610126e7ee663414db4150263b548b1bbcb5",
+     "sec": 55.939,
+     "bytes": 260650,
+     "sha256": "d8934a6003525e1ae0a9e0b7a09e70557ff6f78b1b4850947124bfdad48603fc",
      "segments": [
       {
        "who": "S",
        "kind": "speech",
        "text": "I have a pen friend in Australia. His name is Tom, and he is fourteen. We write letters to each other every month. In January, I sent him a Japanese fan. Tom liked it very much. He used it every day, because it was summer there. In his next letter, he had big news. Next summer, he is going to come to Japan with his family. They are coming, because his father has some work in Tokyo. Tom will stay in Japan for two weeks. I want to take him to Mt. Fuji. Thank you.",
        "start": 0.2,
-       "sec": 56.871
+       "sec": 55.539
       }
      ]
     }
