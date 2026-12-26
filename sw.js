@@ -1,13 +1,13 @@
-// 英語リスニング 本体の Service Worker（04_試作\再生試作\sw.js の作りを引き継いだ）。
+// 英語リスニング 本体の Service Worker。
 // - 画面のファイルは入れたときに保存（eigo-shell-<版>）。問題パックはアプリの「保存する」で eigo-pack-<パック>-<版> に入れる。
-//   頭の eigo- ＝同じオリジンのほかのアプリ（再生試験の shell-v3 など）と消し合わないための接頭辞。
+//   頭の eigo- ＝同じオリジンのほかのアプリの保存と消し合わないための接頭辞。
 // - 保存した音声に Range 要求が来たら、保存した全体から切り出して 206 で返す（iPhone の Safari 対策）。
 //   ふだんの再生はアプリが保存から Blob を作って流す（app.js の audioUrl）。206 はその手前の受け皿。
 // - packs/index.json だけはネットを先に見る（新しい版に気づくため）。つながらなければ保存から。
-const SHELL = "eigo-shell-6df93d4052";
+const SHELL = "eigo-shell-1cb5a075c9";
 const SHELL_FILES = ["./", "index.html", "app.css", "app.js", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
-// 画面のファイルごとの中身の sha256（tools\bump_shell.py と公開の写しの道具が書く）。"./" は index.html と同じ中身
-const SHELL_SHA = {"index.html":"f851bd360835a9ebeee48bb256d8654bbc0e814f0688555069a8a530e5cc00d7","app.css":"2492a4085faedc7e5251706f431cd304264e889a26a9e9fcf142723247abc638","app.js":"5526e6bbc87c03d3303a4f268a41994632a517090e95d77653fd17e9cc03f6ba","manifest.webmanifest":"57bab0ad8a2e0b5b967bb0c4f162d228b585d49a111769e866ea6141a9ed04cc","icon-192.png":"ddadcf2cb2ac0ef24426f83b53596767ca2dd5018bb8ddc246f7aee1e64e55ed","icon-512.png":"4e985a3261b71ac617bec925e31f28858a4d7922e8476e8eba6aae95fd55dbba"};
+// 画面のファイルごとの中身の sha256（公開の前に、道具が書く）。"./" は index.html と同じ中身
+const SHELL_SHA = {"index.html":"457b9e0d0e52891d322151a645b8dc127c9aaba8e54887b2fa23978307dad0f6","app.css":"594f2340c89c0c6e00a090d032628433bd448dfaa70e606feb7db77080492de8","app.js":"70ff3cc524b22f4d679265af45c79ad25c44bed056bc026d7db0f8095a56b88a","manifest.webmanifest":"57bab0ad8a2e0b5b967bb0c4f162d228b585d49a111769e866ea6141a9ed04cc","icon-192.png":"ddadcf2cb2ac0ef24426f83b53596767ca2dd5018bb8ddc246f7aee1e64e55ed","icon-512.png":"4e985a3261b71ac617bec925e31f28858a4d7922e8476e8eba6aae95fd55dbba"};
 const hex = async r => Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", await r.arrayBuffer())), x => x.toString(16).padStart(2, "0")).join("");
 
 self.addEventListener("install", e => {

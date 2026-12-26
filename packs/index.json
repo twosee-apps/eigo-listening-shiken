@@ -3,10 +3,10 @@
   {
    "id": "shizuoka",
    "name": "静岡県 公立高校入試 大問1（放送）",
-   "version": "p-7c795af640f0",
+   "version": "p-5eed500c1522",
    "path": "packs/shizuoka/pack.json",
-   "audio": 150,
-   "bytes": 26548439
+   "audio": 190,
+   "bytes": 34063786
   }
  ]
 }
