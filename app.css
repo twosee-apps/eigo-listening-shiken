@@ -29,6 +29,8 @@ h2{font-size:17px;margin:0;font-weight:700}
 .card{background:var(--s);border-radius:18px;padding:16px;border:1px solid transparent}
 .card.tap{transition:transform .15s}
 .card.tap:active,.btn:active,.choice:active,.play:active{transform:scale(.97)}
+button.chip,.tog,.close{transition:transform .15s}
+button.chip:active,.tog:active,.close:active{transform:scale(.94)}   /* 小さいボタンも、押している間だけ縮む（小さいぶん、縮みを少し強く） */
 .btn{min-height:48px;padding:0 18px;border-radius:24px;border:1px solid var(--line);background:var(--s2);transition:transform .15s}
 .btn.pri{background:var(--ac);color:var(--ac-ink);border-color:var(--ac);font-weight:700}
 .btn.big{min-height:56px;border-radius:28px;font-size:16px;width:100%}
@@ -204,7 +206,16 @@ h2{font-size:17px;margin:0;font-weight:700}
 .play{width:64px;height:64px;border-radius:50%;border:0;background:var(--ac);color:var(--ac-ink);display:grid;place-items:center;transition:transform .15s;padding:0}
 .play svg{width:28px;height:28px}
 .chip{min-width:56px;height:48px;border-radius:24px;border:1px solid var(--line);background:var(--s2);font:600 13.5px/1.3 var(--f);font-variant-numeric:tabular-nums;padding:0 10px;word-break:keep-all}
+/* 問題を解いている間の段＝頭から聞くボタン（角の丸い四角）が、左の列いっぱいに広がる。対話（solo）は1つ・質問のあるスピーチ（duo）は同じ大きさで2つ */
+.bar3.solo,.bar3.duo{grid-template-columns:minmax(max-content,1fr) auto minmax(min-content,1fr)}   /* 入るうちは ▶ が真ん中。文字を大きくして入らないときは、重ねずに ▶ を少し右へ */
+.bar3.solo .l,.bar3.duo .l{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
 .bar3 .l .chip{max-width:100%}
+.bar3 .chip.top{min-width:0;border-radius:14px;padding:0 1px;font-size:13px;line-height:1.25;white-space:nowrap}   /* 余白は、字を大きくしたときのために小さく */
+.bar3.duo .chip.top.on{border-color:var(--ac)}   /* ▶ で鳴るほうの印 */
+@media (max-width:411px){.bar3.solo,.bar3.duo,.bar3.duo .l{gap:6px}.bar3.solo .r,.bar3.duo .r{gap:4px}.bar3.solo .r .chip,.bar3.duo .r .chip{min-width:48px;padding:0 4px}}
+@media (max-width:389px){.bar3.duo .chip.top{font-size:12px}}
+@media (max-width:330px){.bar3.solo,.bar3.duo{gap:4px}.bar3.duo .chip.top{font-size:11px}}
+@media (max-width:310px){.bar3.solo .time,.bar3.duo .time{display:none}}
 .wave{display:flex;gap:3px;align-items:flex-end;height:14px;justify-content:center}
 .wave i{width:3px;height:4px;border-radius:2px;background:var(--line)}
 .playing .wave i{background:var(--ac);animation:wv .9s ease-in-out infinite}

@@ -1,7 +1,7 @@
 // 英語リスニング（静岡県の公立高校入試の形）の本体。
 // 素の JS（ビルドなし）。audio 要素1つを使い回し、検証済みの音声を Blob で流す。
 "use strict";
-const APP_VER = "1cb5a075c9";
+const APP_VER = "189e3c21f4";
 const KEY = "eigo-listening-v1";
 const DB_NAME = "eigo-listening-db";
 const DB_VER = 1;
@@ -1716,7 +1716,16 @@ function failPlay(msg) {
   toast(msg || "再生できませんでした（もう一度押してください）");
   if (curUrl && curUrl.startsWith("blob:")) URL.revokeObjectURL(curUrl);
   curUrl = null; curFile = null; unlocked = false;
-  finish(false);
+  finish(false); if (V.name === "q") V.st.wait = false;
+}
+// 聞いた回数（右上の丸）＝頭から鳴らすと決めた印（st.wait）があって、本文が本当に鳴り出したときに1つ増やす。鳴り出す前の押し直し・失敗・質問への切り替えでは増えない
+function countPlay() {
+  const st = V.name === "q" && V.st; if (!st || !curFile || au.paused) return;
+  st.on = curFile;   // この回で鳴らした音声（前の回に読んだ音声が残っているだけのときと分ける）
+  if (!st.wait || curFile !== mainFile(curItem())) return;
+  st.wait = false; st.full = false; st.plays++;
+  document.querySelectorAll(".dots i").forEach((x, k) => x.classList.toggle("on", st.plays > k));
+  const g = document.querySelector(".guide"); if (g) g.classList.add("off");
 }
 function stopAudio() { playTok++; loopTok++; endXp(); au.pause(); finish(false); }
 // 区間の終わりの見張り。残りが少なくなったら残り時間ちょうどのタイマーも掛ける（40ミリ秒の刻みの分だけ次の文へはみ出さない）
@@ -1822,9 +1831,12 @@ au.addEventListener("play", () => { progressAt = performance.now(); });
 au.addEventListener("timeupdate", () => {
   if (au.currentTime !== lastT) { lastT = au.currentTime; progressAt = performance.now(); }
   if (segDone()) endSeg();
-  studyTick(); paintPlayer();
+  countPlay(); studyTick(); paintPlayer();
 });
-au.addEventListener("ended", () => { studyTick(); finish(true); paintPlayer(); });
+au.addEventListener("ended", () => {
+  if (V.name === "q" && curFile && curFile === mainFile(curItem())) V.st.full = true;  // 終わりまで聞いた＝次に「最初から再生」を押したら、聞いた回数に数える
+  studyTick(); finish(true); paintPlayer();
+});
 au.addEventListener("error", () => { if (pending) failPlay("音声を読み込めませんでした（もう一度押してください）"); });
 const SILENT = (() => {
   const n = 800, b = new Uint8Array(44 + n), v = new DataView(b.buffer);
@@ -1851,7 +1863,7 @@ function unlockAudio() {
     const p = au.play(); if (p && p.catch) p.catch(() => {});
   } catch (_) {}
 }
-au.addEventListener("playing", () => { studyTick(); paintPlayer(); });
+au.addEventListener("playing", () => { countPlay(); studyTick(); paintPlayer(); });
 au.addEventListener("pause", () => {
   studyTick();
   if (XP && pending && pending.to != null && au.paused && !au.ended && !segDone()) finish(false);   // 解説の「聞く」の途中で、下の一時停止や端末の都合で止まった＝そこで終わり
@@ -2133,7 +2145,7 @@ let scene = 0, sceneAt = -1e9, tapped = null;
 let loadBad = false;   // 問題のファイルを取れなかった＝「読み込み中」と出し続けない（下のタブを押しても、わけが残る）
 const newScene = () => { scene++; sceneAt = performance.now(); };
 const tooSoon = t => performance.now() - t < TWICE;
-function freshQ() { return { at: performance.now(), sel: null, done: false, submitting: false, ansId: fbRid(), plays: 0, qplays: 0, inputs: {}, grade: null, self: {}, paper: !!S.settings.paper, fb: null, flowAsked: false, showJa: false, showFullJa: false, open: {} }; }   // open＝解説の開いた見出し（毎回閉じた所から）
+function freshQ() { return { at: performance.now(), sel: null, done: false, submitting: false, ansId: fbRid(), plays: 0, full: false, wait: false, on: "", qplays: 0, inputs: {}, grade: null, self: {}, paper: !!S.settings.paper, fb: null, flowAsked: false, showJa: false, showFullJa: false, open: {} }; }   // open＝解説の開いた見出し（毎回閉じた所から）
 function fbState() {
   const host = V.name === "q" && V.st ? V.st : V;
   return host.fb || (host.fb = { open: false, kind: "", text: "" });
@@ -3370,7 +3382,7 @@ function sz2Score(it, st) {
 }
 
 // ----- 下のプレイヤー -----
-// 問題：答える前＝「答える」の段と、−5秒・▶・時間と速さの段／答えたあと＝▶・時間・速さ・次へ の1段だけ（解説を読む所を広くする）。
+// 問題：答える前＝「答える」の段と、頭から聞くボタン・▶・時間と速さの段（対話＝「最初から再生」／質問のあるスピーチ＝「質問から」と「スピーチから」。本番で流れる順）。−5秒 は、長く流す流し聞きだけ／答えたあと＝▶・時間・速さ・次へ の1段だけ（解説を読む所を広くする）。
 // 波の飾りは、本番と流し聞きだけ。「質問を聞く」は、質問の見出しの横（qHead）
 function vPlayer() {
   const wave = `<div class="wave" aria-hidden="true">${"<i></i>".repeat(14)}</div>`;
@@ -3399,7 +3411,9 @@ function vPlayer() {
   // 答えを送るボタン＝横に「答える」の見出し。対話は絵を選んだら出る・記述は1つ書いてから押せる（紙に書くときは押せる）
   const talk = it.type === "sz1-pick", paper = !talk && st.paper, off = !isOwner || st.submitting || (!talk && !paper && !hasSz2Input(st)) ? " disabled" : "";
   const decide = talk && !st.sel ? "" : `<div class="decide"><span class="dhead">${paper ? "答えを見る" : "答える"}：<br>自信は？</span><button class="btn" data-act="answer" data-c="maybe"${off}>たぶん</button><button class="btn sure" data-act="answer" data-c="sure"${off}>自信あり</button></div>`;
-  return `<div class="player" id="player"><div class="in">${rateBox}${decide}<div class="bar3"><div class="l"><button class="chip" data-act="back5">−5秒</button></div>${play}<div class="r">${time}${rateChip}</div></div></div></div>`;
+  const left = talk ? `<button class="chip top" data-act="fromTop" aria-label="最初から再生">最初から<br>再生</button>`
+    : `<button class="chip top" data-act="playQ" aria-label="質問を最初から再生">質問<br>から</button><button class="chip top" data-act="fromTop" aria-label="スピーチを最初から再生">スピーチ<br>から</button>`;
+  return `<div class="player" id="player"><div class="in">${rateBox}${decide}<div class="bar3 ${talk ? "solo" : "duo"}"><div class="l">${left}</div>${play}<div class="r">${time}${rateChip}</div></div></div></div>`;
 }
 const playIcon = () => `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>`;
 const pauseIcon = () => `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>`;
@@ -3411,7 +3425,8 @@ function paintPlayer() {
   const b = p.querySelector('[data-act="play"]');
   if (b) b.innerHTML = (isLoopView() ? !V.paused : playing) ? pauseIcon() : playIcon();
   const t = document.getElementById("ptime");
-  const mine = (V.name === "q" || V.name === "flowPlay") && curFile && Object.values(curItem().audio || {}).some(a => a.file === curFile);
+  const mine = (V.name === "q" ? !!V.st.on : V.name === "flowPlay") && curFile && Object.values(curItem().audio || {}).some(a => a.file === curFile);
+  p.querySelectorAll(".duo .top").forEach(e => e.classList.toggle("on", !!mine && (curFile === mainFile(curItem()) || au.ended) === (e.dataset.act === "fromTop")));   // ▶ で鳴るほうの縁に色＝いま聞いているほう。質問が終わったら、次に鳴るスピーチへ移す
   if (!t) return;
   if (V.name === "exam") { t.textContent = V.finished ? TXT.examNotYet : V.cue || ""; t.classList.toggle("fin", !!V.finished); }
   else if (V.name === "flowPlay") t.textContent = `${V.i + 1} / ${V.ids.length}　` + (mine ? fmt(au.currentTime) + " / " + fmt(au.duration) : "");
@@ -3885,12 +3900,21 @@ const ACT = {
     if (!au.paused && curFile) { au.pause(); return; }   // curFile が空＝解錠の無音が鳴っているだけ（止めずに問題の音声へ）
     const it = curItem(), st = V.st;
     const file = mainFile(it);
-    // 途中で止めた続き（文のタップのあとは続きではなく頭から）
-    if (curFile === file && !lastSeg && au.currentTime > 0 && !au.ended && au.currentTime < (au.duration || 1e9) - 0.2) { au.play().catch(playErr); return; }
-    st.plays++; render();
+    const onQ = !!it.audio.q && curFile === it.audio.q.file;
+    // 途中で止めた続き（文のタップのあとは続きではなく頭から）。質問を途中で止めたときは、その質問の続き（終わりまで聞いたあとは、スピーチへ進む）
+    if (st.on && !lastSeg && au.currentTime > 0 && !au.ended && (onQ || (curFile === file && au.currentTime < (au.duration || 1e9) - 0.2))) { au.play().catch(playErr); return; }
+    if (!onQ || !st.plays || st.full) st.wait = true;   // 質問からスピーチへ進むときの数え方は「スピーチから」（fromTop）と同じ
     await playFile(file);
   },
-  async playQ() { const it = curItem(); V.st.qplays++; await playFile(it.audio.q.file); },
+  // 最初から再生・スピーチから＝いつ押しても、本文（対話かスピーチ）の頭から鳴らす（止まっているとき・鳴り終わったあとも）。質問の頭からは「質問から」（playQ）。
+  // 聞いた回数（右上の丸）に数えるのは、はじめてのときと、終わりまで聞いたあとだけ＝途中で頭に戻しただけでは増やさない
+  async fromTop() {
+    if (V.name !== "q" || V.review || V.st.done) return;
+    const st = V.st, file = mainFile(curItem());
+    if (!st.plays || st.full) st.wait = true;
+    await playFile(file);
+  },
+  async playQ() { const it = curItem(); V.st.qplays++; V.st.wait = false; await playFile(it.audio.q.file); },
   back5() {   // いまの問題の音声を鳴らしているときだけ
     const it = curItem();
     if (!curFile || !Object.values(it.audio || {}).some(a => a.file === curFile)) return;
